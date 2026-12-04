@@ -1,6 +1,44 @@
 (() => {
   const $ = (selector) => document.querySelector(selector);
   const modals = [...document.querySelectorAll('.nav-modal')];
+  
+  function enableGuideTouchScroll(element){
+    let lastY=0,lastTime=0,velocity=0,dragging=false,frame=0;
+    const stopMomentum=()=>{if(frame)cancelAnimationFrame(frame);frame=0;velocity=0;};
+    const momentum=()=>{
+      element.scrollTop+=velocity*16;
+      velocity*=.94;
+      const max=element.scrollHeight-element.clientHeight;
+      if(Math.abs(velocity)>.15&&element.scrollTop>0&&element.scrollTop<max){frame=requestAnimationFrame(momentum);}
+      else{frame=0;velocity=0;}
+    };
+    element.addEventListener('touchstart',event=>{
+      if(event.touches.length!==1||element.scrollHeight<=element.clientHeight+1){dragging=false;return;}
+      stopMomentum();
+      lastY=event.touches[0].clientY;
+      lastTime=performance.now();
+      dragging=true;
+    },{passive:true});
+    element.addEventListener('touchmove',event=>{
+      if(!dragging||event.touches.length!==1)return;
+      const now=performance.now(),y=event.touches[0].clientY,delta=lastY-y,elapsed=Math.max(1,now-lastTime);
+      element.scrollTop+=delta;
+      velocity=delta/elapsed;
+      lastY=y;
+      lastTime=now;
+      if(event.cancelable)event.preventDefault();
+    },{passive:false});
+    const finish=()=>{
+      if(!dragging)return;
+      dragging=false;
+      if(Math.abs(velocity)>.08)frame=requestAnimationFrame(momentum);
+      else velocity=0;
+    };
+    element.addEventListener('touchend',finish,{passive:true});
+    element.addEventListener('touchcancel',()=>{dragging=false;stopMomentum();},{passive:true});
+  }
+  
+  document.querySelectorAll('.guide-dialog').forEach(enableGuideTouchScroll);
 
   const openModal = (modal) => {
     if (!modal) return;
@@ -11,7 +49,7 @@
     });
 
     const dialog = modal.querySelector('.dialog');
-    if (dialog) dialog.scrollTop = 0;
+    if (dialog) requestAnimationFrame(() => { dialog.scrollTop = 0; });
 
     if (modal.id === 'ranking-modal') {
       let stats = { trash: 0, shells: 0 };
