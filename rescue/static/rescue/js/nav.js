@@ -9,7 +9,8 @@
       item.setAttribute('aria-hidden', String(!open));
     });
     if (modal.id === 'ranking-modal') {
-      $('#nav-best-score').textContent = Number(localStorage.getItem('otter-rescue-high-score') || 0).toLocaleString('es-AR');
+      const bestScore = $('#stat-best');
+      if (bestScore) bestScore.textContent = Number(localStorage.getItem('otter-rescue-high-score') || 0).toLocaleString('es-AR');
     }
     if (modal.id === 'sound-modal') syncSoundSettings();
   };
