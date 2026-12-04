@@ -95,7 +95,7 @@ footer{max-width:1175px;margin:auto;padding:25px 32px;background:transparent;col
 .podium{display:flex;align-items:end;justify-content:center;gap:10px;margin:15px 0 24px;color:#fff}.podium>*{background:#68c8b3;width:100px;height:82px;display:grid;place-items:center;font:800 28px 'Baloo 2';border-radius:14px 14px 0 0}.podium strong{height:130px;background:var(--yellow);color:var(--ink);font-size:40px}.podium small{display:block;font:800 11px Nunito;text-align:center}.player-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 13px}.player-stats span{padding:9px 5px;border-radius:11px;background:#e7f3f1;color:#638394;text-align:center;font-size:10px;font-weight:900;text-transform:uppercase}.player-stats b{display:block;margin-top:2px;color:var(--ink);font-size:16px}.rank-list p{display:flex;gap:16px;align-items:center;background:#fff;padding:11px 14px;margin:7px 0;border-radius:12px;font-weight:800}.rank-list p span{margin-left:auto}.rank-note{margin:14px 0 0;color:#638394;font-size:12px;font-weight:800;text-align:center}.rank-list p:first-child b{color:#f4a929}
 
 /* Desktop-only setup modal: shared dimensions, without internal scrolling. */
-dialog.setup-dialog{width:560px;min-height:620px;height:auto;max-height:none;overflow:visible;display:flex;flex-direction:column;justify-content:center}
+dialog.setup-dialog{width:560px;min-height:620px;height:auto;max-height:none;overflow:visible}
 dialog.setup-dialog form{width:100%}
 .otter-name-field{grid-column:1/-1;margin:0 0 2px}
 .otter-name-field label{display:block;margin:0 0 6px;font-size:14px;font-weight:900}
