@@ -34,13 +34,23 @@
   };
 
   document.querySelectorAll('[data-nav-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', (event) => {
+    trigger.addEventListener('click', () => {
       openModal($('#' + trigger.dataset.navModal));
+      if (trigger.dataset.navModal === 'guide-modal') {
+        requestAnimationFrame(() => window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth'
+        }));
+      }
     });
   });
 
-  document.querySelectorAll('[data-close-nav-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', () => closeModal(trigger.closest('.modal')));
+  document.querySelectorAll('.modal .close').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeModal(trigger.closest('.modal'));
+    });
   });
 
   modals.forEach((modal) => {
