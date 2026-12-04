@@ -35,7 +35,6 @@
 
   document.querySelectorAll('[data-nav-modal]').forEach((trigger) => {
     trigger.addEventListener('click', (event) => {
-      event.preventDefault();
       openModal($('#' + trigger.dataset.navModal));
     });
   });
