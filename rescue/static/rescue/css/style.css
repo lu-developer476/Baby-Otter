@@ -79,7 +79,7 @@ footer{max-width:1175px;margin:auto;padding:25px 32px;background:transparent;col
 .sound-intro{margin:-10px 0 22px;color:#628095;font-size:14px;font-weight:700;line-height:1.45}
 .sound-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #d9e8e6;cursor:pointer}
 .sound-toggle b,.sound-toggle small{display:block}
-.sound-toggle b{font-size:15px}
+.sound-toggle b{font-size:15px;font-weight:900}
 .sound-toggle small{margin-top:3px;color:#658197;font-size:12px;font-weight:700}
 .sound-toggle input{position:absolute;opacity:0}
 .sound-toggle i{position:relative;width:46px;height:27px;flex:none;border-radius:99px;background:#bdd7d4;transition:.2s}
@@ -88,7 +88,7 @@ footer{max-width:1175px;margin:auto;padding:25px 32px;background:transparent;col
 .sound-toggle input:checked+i:after{transform:translateX(19px)}
 .sound-toggle input:focus-visible+i{outline:3px solid rgba(255,118,95,.4);outline-offset:3px}
 .sound-range{display:block;margin:2px 0 16px;font-size:13px;font-weight:900}
-.sound-range span{display:flex;justify-content:space-between}
+.sound-range span{display:flex;justify-content:space-between;font-weight:900}
 .sound-range output{color:#218d85}
 .sound-range input{width:100%;margin-top:9px;accent-color:var(--coral)}
 .sound-preview{margin-top:5px;width:100%}
