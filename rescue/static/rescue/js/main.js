@@ -6,21 +6,72 @@ const pauseButton = $('#pause-game');
 const soundToggle = $('#sound-toggle'); const soundVolume = $('#sound-volume'); const soundVolumeValue = $('#sound-volume-value');
 const sound = {
   enabled: localStorage.getItem('otter-rescue-sound-enabled') !== 'false',
-  volume: Number(localStorage.getItem('otter-rescue-sound-volume') || 70), context: null,
-  unlock() { if (!this.context) this.context = new (window.AudioContext || window.webkitAudioContext)(); if (this.context.state === 'suspended') this.context.resume(); },
-  play(notes, type = 'sine') {
-    if (!this.enabled || !window.AudioContext && !window.webkitAudioContext) return;
-    this.unlock(); const start = this.context.currentTime;
+  volume: Number(localStorage.getItem('otter-rescue-sound-volume') ?? 60),
+  musicEnabled: localStorage.getItem('otter-rescue-music-enabled') !== 'false',
+  musicVolume: Number(localStorage.getItem('otter-rescue-music-volume') ?? 35),
+  context: null,
+  musicTimer: null,
+  musicNote: 0,
+  unlock() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    if (!this.context) this.context = new AudioContext();
+    if (this.context.state === 'suspended') this.context.resume();
+  },
+  play(notes, type = 'sine', group = 'effects') {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext || (group === 'music' ? !this.musicEnabled : !this.enabled)) return;
+    this.unlock();
+    if (!this.context) return;
+    const start = this.context.currentTime;
+    const amplitude = group === 'music' ? this.musicVolume / 2200 : this.volume / 1000;
     notes.forEach(([frequency, offset = 0, duration = .12]) => {
-      const oscillator = this.context.createOscillator(); const gain = this.context.createGain();
-      oscillator.type = type; oscillator.frequency.setValueAtTime(frequency, start + offset);
-      gain.gain.setValueAtTime(0.0001, start + offset); gain.gain.exponentialRampToValueAtTime(Math.max(.001, this.volume / 1000), start + offset + .015);
-      gain.gain.exponentialRampToValueAtTime(.0001, start + offset + duration); oscillator.connect(gain).connect(this.context.destination);
-      oscillator.start(start + offset); oscillator.stop(start + offset + duration + .02);
+      const oscillator = this.context.createOscillator();
+      const gain = this.context.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, start + offset);
+      gain.gain.setValueAtTime(0.0001, start + offset);
+      gain.gain.exponentialRampToValueAtTime(Math.max(.001, amplitude), start + offset + .015);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + offset + duration);
+      oscillator.connect(gain).connect(this.context.destination);
+      oscillator.start(start + offset);
+      oscillator.stop(start + offset + duration + .02);
     });
   },
+  startMusic() {
+    this.unlock();
+    if (!this.context || !this.musicEnabled || this.musicTimer !== null) return;
+    const melody = [262, 330, 392, 330, 294, 349, 440, 392];
+    const play = () => {
+      if (!world.playing || world.paused || !this.musicEnabled) return;
+      this.play([[melody[this.musicNote++ % melody.length], 0, .55]], 'triangle', 'music');
+    };
+    play();
+    this.musicTimer = window.setInterval(play, 750);
+  },
+  stopMusic() {
+    if (this.musicTimer !== null) {
+      window.clearInterval(this.musicTimer);
+      this.musicTimer = null;
+    }
+  },
+  sync() {
+    if (world.playing && !world.paused && this.musicEnabled) this.startMusic();
+    else this.stopMusic();
+  },
 };
-function updateSoundControls() { soundToggle.setAttribute('aria-pressed', String(sound.enabled)); soundToggle.textContent = sound.enabled ? '♬ Sonido: sí' : '♬ Sonido: no'; soundVolume.value = sound.volume; soundVolumeValue.textContent = `${sound.volume}%`; }
+function updateSoundControls() {
+  soundToggle.setAttribute('aria-pressed', String(sound.enabled));
+  soundToggle.textContent = sound.enabled ? '♬ Sonido: sí' : '♬ Sonido: no';
+  soundVolume.value = sound.volume;
+  soundVolumeValue.textContent = `${sound.volume}%`;
+  $('#music-enabled').checked = sound.musicEnabled;
+  $('#music-volume').value = sound.musicVolume;
+  $('#music-output').textContent = `${sound.musicVolume}%`;
+  $('#effects-enabled').checked = sound.enabled;
+  $('#effects-volume').value = sound.volume;
+  $('#effects-output').textContent = `${sound.volume}%`;
+}
 const world = { width: canvas.width, height: canvas.height, keys: {}, playing: false, paused: false, mode: 'En equipo', difficulty: 'Curiosa', scene: 'Delta al atardecer', tick: 0, level: 1, spawn: 0 };
 let player, trash, shells, enemies, currents, home, dam, bonuses, animation;
 const random = (min, max) => Math.random() * (max - min) + min;
@@ -96,17 +147,24 @@ function drawBonus(i){context.save();context.translate(i.x,i.y);context.fillStyl
 function drawOtter(){const {x,y,radius}=player;context.save();context.translate(x,y);if(player.invincible>0&&Math.floor(player.invincible/5)%2)context.globalAlpha=.45;context.fillStyle='#704a36';context.beginPath();context.ellipse(8,7,radius*1.35,radius*.78,0,0,Math.PI*2);context.fill();context.fillStyle='#8c6246';context.beginPath();context.arc(-13,-5,radius*.78,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(-22,-7,3.5,0,Math.PI*2);context.arc(-8,-7,3.5,0,Math.PI*2);context.fill();if(player.shield>0){context.strokeStyle='#ffe476';context.lineWidth=4;context.beginPath();context.arc(0,0,42,0,Math.PI*2);context.stroke();}context.restore();}
 function movePlayer(){const speed=(world.difficulty==='Guardiana'?3.2:4)*(player.shield>0?1.08:1);if(world.keys.ArrowUp||world.keys.w)player.y-=speed;if(world.keys.ArrowDown||world.keys.s)player.y+=speed;if(world.keys.ArrowLeft||world.keys.a)player.x-=speed;if(world.keys.ArrowRight||world.keys.d)player.x+=speed;player.x=Math.max(player.radius,Math.min(930,player.x));player.y=Math.max(player.radius,Math.min(513,player.y));}
 function hit(message){if(player.invincible>0||player.shield>0)return;player.health--;player.invincible=80;sound.play([[180,0,.17],[130,.1,.22]], 'sawtooth');updateHud(message);if(!player.health)endGame('La nutria necesita descansar. Tocá Reiniciar para intentarlo de nuevo.');}
-function endGame(message){world.playing=false;const best=Math.max(highScore(),player.score);localStorage.setItem('otter-rescue-high-score',best);updateBest(best);updateHud(message);}
+function endGame(message){world.playing=false;sound.stopMusic();const best=Math.max(highScore(),player.score);localStorage.setItem('otter-rescue-high-score',best);updateBest(best);updateHud(message);}
 function finishMission(){const bonus=player.shells===shells.length?100:0;player.score+=bonus;sound.play([[523,0,.12],[659,.13,.12],[784,.26,.28]], 'triangle');hud.goal.textContent=bonus?'¡Colección completa! +100 puntos':'Volvé a explorar para encontrar las conchas';endGame(`¡Misión cumplida! ${bonus?'¡Bonus de exploradora!':'La nutria volvió con su familia.'} 🦦`);}
 function updateExplore(){const level=1+Math.floor(world.tick/720);if(level>world.level){world.level=level;enemies.push(roamingEnemy(enemies.length+level));sound.play([[330,0,.14],[440,.12,.16]], 'triangle');updateHud(`¡El humedal cambia! Nivel de desafío ${level}.`);}currents.forEach(c=>{if(distance(player,c)<c.radius){player.x+=c.dx;player.y+=c.dy;}});trash.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.collected++;player.score+=20;sound.play([[294,0,.09],[392,.08,.13]], 'sine');updateHud('¡Residuo rescatado! +20 puntos');}});shells.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.shells++;player.score+=15;sound.play([[659,0,.1],[880,.09,.16]], 'triangle');updateHud('¡Concha encontrada! +15 puntos');}});enemies.forEach(i=>{i.x+=i.speed*(1+(world.level-1)*.12)*i.direction;i.y+=Math.sin((world.tick+i.x)/25)*.55;if(i.x<35||i.x>925)i.direction*=-1;if(distance(player,i)<player.radius+i.radius)hit('¡Un invasor te bloqueó el paso!');});if(player.collected===trash.length&&distance(player,home)<player.radius+home.radius)finishMission();}
 function updateDefence(){spawnDefence(); enemies.forEach(i=>{i.x-=i.speed;i.y+=Math.sin((world.tick+i.wave)/18)*.7;if(distance(player,i)<player.radius+i.radius){i.x=1000;player.score+=12;dam.branches++;sound.play([[440,0,.1],[587,.1,.14]], 'square');updateHud('¡Atajaste una amenaza! +12 puntos');}if(i.x<i.radius+72){i.x=1000;dam.health-=i.kind==='beaver'?18:11;sound.play([[160,0,.2]], 'sawtooth');updateHud('¡La represa recibió un golpe!');}});bonuses.forEach(i=>{i.x-=i.speed;if(distance(player,i)<player.radius+i.radius){i.x=-40;if(i.kind==='branch'){dam.branches++;dam.health=Math.min(100,dam.health+12);player.score+=18;sound.play([[392,0,.1],[523,.1,.14]], 'triangle');updateHud('¡Rama entregada! Represa reparada.');}else{player.health=Math.min(3,player.health+1);player.shield=220;sound.play([[523,0,.1],[659,.1,.16]], 'sine');updateHud('¡Corazón de río! Escudo temporal.');}}});enemies=enemies.filter(i=>i.x>-50&&i.x<1030);bonuses=bonuses.filter(i=>i.x>-40);if(dam.health<=0)endGame('La represa cedió. Reuní ramas y atajá las amenazas más temprano.');}
 function update(){if(!world.playing||world.paused)return;world.tick++;movePlayer();isDefence()?updateDefence():updateExplore();if(player.invincible>0)player.invincible--;if(player.shield>0)player.shield--;}
 function render(){drawBackground();if(isDefence())drawDam();else{currents.forEach(c=>{context.strokeStyle='rgba(234,255,253,.8)';context.lineWidth=4;context.setLineDash([9,9]);context.beginPath();context.ellipse(c.x,c.y,c.radius,c.radius*.52,0,0,Math.PI*2);context.stroke();context.setLineDash([]);});drawHome();trash.filter(i=>!i.taken).forEach(drawTrash);shells.filter(i=>!i.taken).forEach(drawShell);}bonuses.forEach(drawBonus);enemies.forEach(drawEnemy);drawOtter();}
-function loop(){render();update();animation=requestAnimationFrame(loop);} function beginGame(){sound.unlock();sound.play([[392,0,.1],[523,.1,.16]], 'triangle');cancelAnimationFrame(animation);resetGame();loop();}
-function togglePause(){if(!world.playing)return;world.paused=!world.paused;sound.play(world.paused?[[330,0,.12]]:[[440,0,.12]], 'sine');pauseButton.textContent=world.paused?'▶ Reanudar':'Ⅱ Pausar';pauseButton.setAttribute('aria-pressed',String(world.paused));hud.message.textContent=world.paused?'Partida pausada.':'¡Seguimos!';}
+function loop(){render();update();animation=requestAnimationFrame(loop);} function beginGame(){sound.unlock();sound.play([[392,0,.1],[523,.1,.16]], 'triangle');cancelAnimationFrame(animation);resetGame();sound.sync();loop();}
+function togglePause(){if(!world.playing)return;world.paused=!world.paused;sound.sync();sound.play(world.paused?[[330,0,.12]]:[[440,0,.12]], 'sine');pauseButton.textContent=world.paused?'▶ Reanudar':'Ⅱ Pausar';pauseButton.setAttribute('aria-pressed',String(world.paused));hud.message.textContent=world.paused?'Partida pausada.':'¡Seguimos!';}
 function clearMovement(){['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].forEach(k=>world.keys[k]=false);} function setCanvasDirection(x,y){clearMovement();if(Math.abs(x)<12&&Math.abs(y)<12)return;world.keys[Math.abs(x)>Math.abs(y)?(x>0?'ArrowRight':'ArrowLeft'):(y>0?'ArrowDown':'ArrowUp')]=true;}
 document.querySelectorAll('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>modal.showModal?.()));$('[data-close-modal]').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
 window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='p'&&!e.repeat){togglePause();e.preventDefault();}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(k)){world.keys[k]=true;e.preventDefault();}});window.addEventListener('keyup',e=>world.keys[e.key.length===1?e.key.toLowerCase():e.key]=false);window.addEventListener('blur',clearMovement);
 document.querySelectorAll('[data-direction]').forEach(b=>{const k=({up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'})[b.dataset.direction];b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);world.keys[k]=true;e.preventDefault();});['pointerup','pointercancel','lostpointercapture'].forEach(name=>b.addEventListener(name,e=>{world.keys[k]=false;e.preventDefault();}));});let touch;canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;touch={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(touch?.id===e.pointerId)setCanvasDirection(e.clientX-touch.x,e.clientY-touch.y);});['pointerup','pointercancel','lostpointercapture'].forEach(name=>canvas.addEventListener(name,()=>{touch=null;clearMovement();}));
 pauseButton.addEventListener('click',togglePause);$('#restart-game').addEventListener('click',beginGame);$('#start-game').addEventListener('click',()=>{readyModal.close();beginGame();});gameForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(gameForm);world.mode=f.get('mode');world.difficulty=f.get('difficulty');world.scene=f.get('scene');hud.summary.textContent=`${world.mode}, ${world.scene}. Dificultad inicial: ${world.difficulty}; el desafío aumenta con el tiempo.`;game.hidden=false;modal.close();game.scrollIntoView({behavior:'smooth',block:'start'});game.focus({preventScroll:true});resetGame();render();readyModal.showModal?.();});updateBest();
-soundToggle.addEventListener('click',()=>{sound.enabled=!sound.enabled;localStorage.setItem('otter-rescue-sound-enabled',sound.enabled);if(sound.enabled){sound.unlock();sound.play([[523,0,.1],[659,.1,.14]], 'triangle');}updateSoundControls();});soundVolume.addEventListener('input',()=>{sound.volume=Number(soundVolume.value);localStorage.setItem('otter-rescue-sound-volume',sound.volume);updateSoundControls();});updateSoundControls();
+soundToggle.addEventListener('click',()=>{sound.enabled=!sound.enabled;localStorage.setItem('otter-rescue-sound-enabled',sound.enabled);if(sound.enabled){sound.unlock();sound.play([[523,0,.1],[659,.1,.14]], 'triangle');}updateSoundControls();});
+soundVolume.addEventListener('input',()=>{sound.volume=Number(soundVolume.value);localStorage.setItem('otter-rescue-sound-volume',sound.volume);updateSoundControls();});
+$('#music-enabled').addEventListener('change',event=>{sound.musicEnabled=event.target.checked;localStorage.setItem('otter-rescue-music-enabled',sound.musicEnabled);sound.unlock();sound.sync();updateSoundControls();});
+$('#music-volume').addEventListener('input',event=>{sound.musicVolume=Number(event.target.value);localStorage.setItem('otter-rescue-music-volume',sound.musicVolume);updateSoundControls();});
+$('#effects-enabled').addEventListener('change',event=>{sound.enabled=event.target.checked;localStorage.setItem('otter-rescue-sound-enabled',sound.enabled);if(sound.enabled){sound.unlock();sound.play([[523,0,.1],[659,.1,.14]],'triangle');}updateSoundControls();});
+$('#effects-volume').addEventListener('input',event=>{sound.volume=Number(event.target.value);localStorage.setItem('otter-rescue-sound-volume',sound.volume);updateSoundControls();});
+$('.sound-preview').addEventListener('click',()=>{sound.unlock();sound.play([[523,0,.1],[659,.1,.14]],'triangle');});
+updateSoundControls();
