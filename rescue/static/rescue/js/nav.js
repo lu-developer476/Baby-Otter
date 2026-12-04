@@ -14,7 +14,7 @@
       const bestScore = $('#stat-best');
       if (bestScore) {
         bestScore.textContent = Number(
-          localStorage.getItem('otter-rescue-high-score') || 0
+          localStorage.getItem('otter-rescue-high-score') || 255
         ).toLocaleString('es-AR');
       }
     }
