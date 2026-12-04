@@ -75,14 +75,23 @@ footer{max-width:1175px;margin:auto;padding:25px 32px;background:transparent;col
 .guide-dialog strong{color:var(--ink)}
 .personal-record{background:#fff;border-radius:20px;padding:25px;margin:12px 0 24px;display:grid;gap:8px;text-align:center}
 .personal-record span{font-size:13px;font-weight:900;color:#628095}.personal-record strong{font:800 54px/1 'Baloo 2';color:var(--coral)}.personal-record small{font-size:12px;color:#7190a4;font-weight:700}
-.sound-intro{font-weight:700;color:#628095;line-height:1.5}
-.nav-sound-toggle{display:flex!important;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:2px solid #e4eeea;border-radius:16px;padding:14px;margin:18px 0}
-.nav-sound-toggle span{display:grid;gap:3px}.nav-sound-toggle small{font-size:12px;color:#7190a4}
-.nav-sound-toggle input{width:20px;height:20px;accent-color:var(--teal)}
-.sound-range{display:grid;gap:10px;font-weight:900;margin:18px 0}
-.sound-range span{display:flex;justify-content:space-between;gap:10px}.sound-range output{color:#218d85}
-.sound-range input{width:100%;accent-color:var(--teal)}
-.sound-note{font-size:12px;font-weight:700;color:#7190a4}
+.sound-dialog{max-width:510px}
+.sound-intro{margin:-10px 0 22px;color:#628095;font-size:14px;font-weight:700;line-height:1.45}
+.sound-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #d9e8e6;cursor:pointer}
+.sound-toggle b,.sound-toggle small{display:block}
+.sound-toggle b{font-size:15px}
+.sound-toggle small{margin-top:3px;color:#658197;font-size:12px;font-weight:700}
+.sound-toggle input{position:absolute;opacity:0}
+.sound-toggle i{position:relative;width:46px;height:27px;flex:none;border-radius:99px;background:#bdd7d4;transition:.2s}
+.sound-toggle i:after{content:'';position:absolute;top:4px;left:4px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(23,58,94,.3);transition:.2s}
+.sound-toggle input:checked+i{background:var(--mint)}
+.sound-toggle input:checked+i:after{transform:translateX(19px)}
+.sound-toggle input:focus-visible+i{outline:3px solid rgba(255,118,95,.4);outline-offset:3px}
+.sound-range{display:block;margin:2px 0 16px;font-size:13px;font-weight:900}
+.sound-range span{display:flex;justify-content:space-between}
+.sound-range output{color:#218d85}
+.sound-range input{width:100%;margin-top:9px;accent-color:var(--coral)}
+.sound-preview{margin-top:5px;width:100%}
 @media(max-width:760px){
 .topbar{height:auto;padding:15px 20px}.brand{font-size:14px}.brand b{font-size:18px}.brand-mark{width:39px;height:39px;font-size:23px}
 .topbar nav{gap:12px}.topbar nav a{font-size:13px}
