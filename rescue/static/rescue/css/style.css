@@ -20,7 +20,7 @@ body{background:var(--cream);color:var(--ink);font-family:Nunito,sans-serif}
 .primary span{margin-left:15px;font-size:21px}
 .topbar .sound-button{width:40px;height:40px;border:0;border-radius:13px;background:#e7f3f1;color:var(--ink);font:900 21px Nunito;padding:0;box-shadow:none;cursor:pointer;transition:transform .2s,background .2s}.topbar .sound-button:hover,.topbar .sound-button:focus-visible{background:#d5f2f0;transform:translateY(-2px)}
 .hero{max-width:1240px;min-height:515px;margin:auto;padding:54px 32px 0;display:grid;grid-template-columns:46% 54%;gap:0;align-items:start;overflow:hidden;background:transparent}
-.hero h1,.mission h2,.play-card h2,.nav-dialog h2{font:800 clamp(50px,5.6vw,76px)/.91 'Baloo 2';letter-spacing:-2px;margin:0;color:var(--ink)}
+.hero h1,.mission h2,.play-card h2,.dialog h2{font:800 clamp(50px,5.6vw,76px)/.91 'Baloo 2';letter-spacing:-2px;margin:0;color:var(--ink)}
 .hero h1 em,.mission h2 em{font-style:normal;color:var(--coral)}
 .eyebrow{color:#218d85;font-weight:900;text-transform:uppercase;letter-spacing:1.8px;font-size:12px;margin:0 0 13px}
 .eyebrow i{display:inline-block;width:17px;height:3px;background:var(--coral);vertical-align:middle;margin-right:8px;border-radius:4px}
