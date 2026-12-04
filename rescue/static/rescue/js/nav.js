@@ -10,13 +10,18 @@
       item.setAttribute('aria-hidden', String(!open));
     });
 
+    const dialog = modal.querySelector('.dialog');
+    if (dialog) dialog.scrollTop = 0;
+
     if (modal.id === 'ranking-modal') {
+      let stats = { trash: 0, shells: 0 };
+      try { stats = { ...stats, ...JSON.parse(localStorage.getItem('otter-rescue-stats') || '{}') }; } catch {}
       const bestScore = $('#stat-best');
-      if (bestScore) {
-        bestScore.textContent = Number(
-          localStorage.getItem('otter-rescue-high-score') || 255
-        ).toLocaleString('es-AR');
-      }
+      const trash = $('#stat-trash');
+      const shells = $('#stat-shells');
+      if (bestScore) bestScore.textContent = Number(localStorage.getItem('otter-rescue-high-score') || 0).toLocaleString('es-AR');
+      if (trash) trash.textContent = Number(stats.trash || 0).toLocaleString('es-AR');
+      if (shells) shells.textContent = Number(stats.shells || 0).toLocaleString('es-AR');
     }
   };
 
