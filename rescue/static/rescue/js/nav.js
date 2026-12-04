@@ -12,8 +12,6 @@
       item.setAttribute('aria-hidden', String(!open));
     });
 
-    const dialog = modal.querySelector('.dialog');
-    if (dialog) requestAnimationFrame(() => { dialog.scrollTop = 0; });
 
     if (modal.id === 'ranking-modal') {
       let stats = { trash: 0, shells: 0 };
