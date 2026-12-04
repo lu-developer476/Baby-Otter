@@ -40,7 +40,7 @@
   });
 
   document.querySelectorAll('[data-close-nav-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', () => closeModal(trigger.closest('.nav-modal')));
+    trigger.addEventListener('click', () => closeModal(trigger.closest('.modal')));
   });
 
   modals.forEach((modal) => {
