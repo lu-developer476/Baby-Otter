@@ -18,13 +18,13 @@ const sound = {
     if (!this.context) this.context = new AudioContext();
     if (this.context.state === 'suspended') this.context.resume();
   },
-  play(notes, type = 'sine', group = 'effects') {
+  play(notes, type = 'sine', group = 'effects', level = 1) {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext || (group === 'music' ? !this.musicEnabled : !this.enabled)) return;
     this.unlock();
     if (!this.context) return;
     const start = this.context.currentTime;
-    const amplitude = group === 'music' ? this.musicVolume / 2200 : this.volume / 1000;
+    const amplitude = (group === 'music' ? this.musicVolume / 2200 : this.volume / 1000) * level;
     notes.forEach(([frequency, offset = 0, duration = .12]) => {
       const oscillator = this.context.createOscillator();
       const gain = this.context.createGain();
@@ -167,5 +167,5 @@ $('#music-volume').addEventListener('input',event=>{sound.musicVolume=Number(eve
 $('#effects-enabled').addEventListener('change',event=>{sound.enabled=event.target.checked;localStorage.setItem('otter-rescue-sound-enabled',sound.enabled);if(sound.enabled){sound.unlock();sound.play([[523,0,.1],[659,.1,.14]],'triangle');}updateSoundControls();});
 $('#effects-volume').addEventListener('input',event=>{sound.volume=Number(event.target.value);localStorage.setItem('otter-rescue-sound-volume',sound.volume);updateSoundControls();});
 $('.sound-preview').addEventListener('click',()=>{sound.unlock();sound.play([[523,0,.1],[659,.1,.14]],'triangle');});
-document.querySelectorAll('button, [data-nav-modal]').forEach(button=>button.addEventListener('click',()=>{if(!button.closest('#sound-modal'))sound.play([[620,0,.07]],'sine');}));
+document.querySelectorAll('button, [data-nav-modal]').forEach(button=>button.addEventListener('click',()=>{if(!button.closest('#sound-modal'))sound.play([[620,.05,.07]],'sine','effects',.7);}));
 updateSoundControls();
