@@ -66,8 +66,8 @@ body{background:var(--cream);color:var(--ink);font-family:Nunito,sans-serif}
 footer{max-width:1175px;margin:auto;padding:25px 32px;background:transparent;color:#638394;font-weight:800;font-size:13px;text-align:center;display:block}
 .nav-modal{position:fixed;z-index:30;inset:0;background:rgba(17,51,77,.52);display:none;align-items:center;justify-content:center;padding:20px}
 .nav-modal.show{display:flex}
-.dialog{position:relative;background:var(--cream);color:var(--ink);width:min(93vw,560px);border-radius:29px;padding:35px;box-shadow:0 20px 60px rgba(8,40,60,.3);max-height:93vh;overflow:auto}
-.dialog h2{font-size:45px;line-height:1;margin:0 0 25px}
+.dialog{position:relative;background:var(--cream);width:min(93vw,560px);border-radius:29px;padding:35px;box-shadow:0 20px 60px rgba(8,40,60,.3);max-height:93vh;overflow:auto}
+.dialog h2{font-size:45px;line-height:1;margin-bottom:25px}
 .dialog .close{position:absolute;right:20px;top:16px;border:0;background:#e6f3f0;color:var(--ink);border-radius:50%;font-size:26px;width:34px;height:34px;cursor:pointer;padding:0}
 .guide-dialog ol{list-style:none;margin:0 0 26px;padding:0}
 .guide-dialog li{display:flex;gap:14px;margin:17px 0;color:#58758c;font-weight:700;line-height:1.4}
