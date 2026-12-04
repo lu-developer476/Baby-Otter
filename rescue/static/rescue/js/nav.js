@@ -32,14 +32,9 @@
   };
 
   document.querySelectorAll('[data-nav-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
       openModal($('#' + trigger.dataset.navModal));
-      if (trigger.dataset.navModal === 'guide-modal') {
-        requestAnimationFrame(() => window.scrollTo({
-          top: document.documentElement.scrollHeight,
-          behavior: 'smooth'
-        }));
-      }
     });
   });
 
