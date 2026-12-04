@@ -1,6 +1,6 @@
 (() => {
   const $ = (selector) => document.querySelector(selector);
-  const modals = [...document.querySelectorAll('.nav-modal')];
+  const modals = [...document.querySelectorAll('.modal')];
   
   function enableGuideTouchScroll(element){
     let lastY=0,lastTime=0,velocity=0,dragging=false,frame=0;
