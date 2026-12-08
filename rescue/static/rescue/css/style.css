@@ -564,3 +564,80 @@ dialog .close{
 .scene-wrap .river{z-index:1}
 .scene-wrap .reeds{z-index:2}
 .scene-wrap .scene-otter{z-index:3}
+
+
+/* Landscape balance — shallow wetland channel with layered marsh margins. */
+.scene-wrap{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse 74% 23% at 52% 56%,rgba(234,255,230,.2),transparent 78%),
+    linear-gradient(180deg,#bde9e5 0%,#d4ebd8 42%,#a8ce9c 72%,#7db78b 100%);
+}
+.scene-wrap .hills{z-index:0;border-radius:0}
+.scene-wrap .h1{
+  left:-8%;top:167px;width:116%;height:166px;
+  clip-path:polygon(0 55%,8% 48%,17% 50%,25% 42%,34% 46%,43% 37%,53% 45%,63% 39%,73% 47%,83% 40%,92% 47%,100% 43%,100% 100%,0 100%);
+  background:
+    radial-gradient(ellipse 23px 27px at 9% 48%,#4d8e70 0 65%,transparent 69%),
+    radial-gradient(ellipse 32px 24px at 17% 43%,#6aa77d 0 65%,transparent 69%),
+    radial-gradient(ellipse 25px 28px at 29% 49%,#4c916f 0 65%,transparent 69%),
+    radial-gradient(ellipse 34px 25px at 43% 42%,#6daa80 0 65%,transparent 69%),
+    radial-gradient(ellipse 24px 28px at 57% 49%,#4e9271 0 65%,transparent 69%),
+    radial-gradient(ellipse 34px 26px at 73% 43%,#6ca980 0 65%,transparent 69%),
+    radial-gradient(ellipse 25px 27px at 88% 49%,#4b8c6d 0 65%,transparent 69%),
+    linear-gradient(180deg,#9acb9d 0%,#80bd91 65%,#699f7c 100%);
+}
+.scene-wrap .h2{
+  left:-3%;right:auto;top:203px;width:108%;height:143px;
+  clip-path:polygon(0 45%,9% 39%,18% 44%,27% 34%,37% 42%,47% 33%,57% 41%,67% 34%,77% 43%,88% 35%,100% 44%,100% 100%,0 100%);
+  background:
+    radial-gradient(ellipse 37px 18px at 12% 48%,#4f966f 0 65%,transparent 69%),
+    radial-gradient(ellipse 44px 20px at 31% 43%,#70b480 0 65%,transparent 69%),
+    radial-gradient(ellipse 39px 19px at 53% 49%,#4a916d 0 65%,transparent 69%),
+    radial-gradient(ellipse 43px 20px at 75% 43%,#6eaf7d 0 65%,transparent 69%),
+    radial-gradient(ellipse 34px 18px at 92% 49%,#4e946e 0 65%,transparent 69%),
+    linear-gradient(180deg,#91c99b 0%,#78b78c 58%,#609d7e 100%);
+}
+.scene-wrap .river{
+  z-index:2;height:166px;
+  background:
+    radial-gradient(ellipse 155px 28px at 49% 25%,rgba(236,255,245,.45) 0%,rgba(192,245,228,.16) 42%,transparent 78%),
+    radial-gradient(ellipse 180px 78px at 74% 73%,rgba(5,94,104,.23) 0%,transparent 74%),
+    radial-gradient(ellipse 150px 68px at 18% 68%,rgba(139,229,210,.18) 0%,transparent 76%),
+    linear-gradient(180deg,#8bd8ca 0%,#62c4ba 34%,#3ba8a9 70%,#247f91 100%);
+  clip-path:polygon(0 13%,10% 10%,20% 14%,30% 11%,40% 13%,50% 9%,61% 12%,71% 10%,82% 13%,93% 9%,100% 12%,100% 100%,0 100%);
+  filter:drop-shadow(0 -6px 0 rgba(113,94,60,.46));
+  isolation:isolate;overflow:hidden;
+}
+.scene-wrap .river:before{
+  content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 64px 10px at 19% 30%,rgba(246,255,244,.42) 0 43%,transparent 78%),
+    radial-gradient(ellipse 75px 11px at 78% 48%,rgba(238,255,246,.29) 0 42%,transparent 78%),
+    radial-gradient(ellipse 50px 8px at 43% 79%,rgba(239,255,246,.21) 0 40%,transparent 78%),
+    repeating-linear-gradient(169deg,transparent 0 23px,rgba(240,255,249,.1) 24px 26px,transparent 27px 52px);
+}
+.scene-wrap .river:after{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  left:0;right:0;top:0;height:18px;border:0;border-radius:0;
+  background:linear-gradient(180deg,rgba(91,82,54,.46) 0%,rgba(166,144,91,.48) 34%,rgba(215,198,139,.2) 60%,transparent 100%);
+}
+.scene-wrap .river .water-lily,.scene-wrap .river .water-fish{z-index:2}
+.scene-wrap .reeds{
+  z-index:3;bottom:2px;width:54px;height:151px;border:0;transform:skew(-8deg);
+  background:
+    repeating-linear-gradient(96deg,transparent 0 8px,#4c9369 9px 11px,transparent 12px 18px),
+    linear-gradient(180deg,transparent 0%,rgba(51,125,83,.14) 100%);
+}
+.scene-wrap .reeds:before{
+  content:"";position:absolute;top:17px;left:26px;width:9px;height:32px;border-radius:8px;
+  background:linear-gradient(90deg,#694a32,#9a7044 55%,#62432f);
+  box-shadow:-22px 19px 0 -2px #76533a;
+}
+.scene-wrap .reeds:after{
+  top:4px;left:7px;width:9px;height:37px;border-radius:8px;
+  background:linear-gradient(90deg,#694a32,#a07849 55%,#62432f);
+}
+.scene-wrap .reeds.left{left:25px;transform:skew(-8deg)}
+.scene-wrap .reeds.right{right:19px;transform:scaleX(-1) skew(-8deg)}
+.scene-wrap .scene-otter{z-index:4}
