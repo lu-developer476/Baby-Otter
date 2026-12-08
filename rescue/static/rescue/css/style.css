@@ -691,31 +691,45 @@ dialog .close{
 }
 .scene-wrap .scene-otter .otter-nose{left:33px;top:2px}
 .scene-wrap .scene-otter .otter-mouth{left:37px;top:15px}
+/* Three fine whisker strokes on each cheek, anchored to the muzzle itself. */
 .scene-wrap .scene-otter .otter-whiskers{
-  top:28px;
-  width:38px;
-  height:13px;
+  position:absolute;
+  display:block;
+  top:23px;
+  width:36px;
+  height:0;
   z-index:7;
-  border-top:1.5px solid rgba(93,62,46,.75);
+  border-top:1.5px solid rgba(77,54,42,.82);
+  pointer-events:none;
 }
 .scene-wrap .scene-otter .otter-whiskers.left{
-  left:-27px;
+  left:-29px;
   right:auto;
-  transform:rotate(7deg);
+  transform:none;
 }
 .scene-wrap .scene-otter .otter-whiskers.right{
-  right:-27px;
+  right:-29px;
   left:auto;
-  transform:scaleX(-1) rotate(7deg);
+  transform:scaleX(-1);
 }
 .scene-wrap .scene-otter .otter-whiskers:before,
 .scene-wrap .scene-otter .otter-whiskers:after{
-  left:1px;
+  content:"";
+  position:absolute;
+  left:0;
   width:36px;
-  border-top:1.5px solid rgba(93,62,46,.62);
+  height:0;
+  border-top:1.5px solid rgba(77,54,42,.72);
+  transform-origin:right center;
 }
-.scene-wrap .scene-otter .otter-whiskers:before{top:5px;transform:rotate(10deg)}
-.scene-wrap .scene-otter .otter-whiskers:after{top:10px;transform:rotate(-9deg)}
+.scene-wrap .scene-otter .otter-whiskers:before{
+  top:-6px;
+  transform:rotate(-13deg);
+}
+.scene-wrap .scene-otter .otter-whiskers:after{
+  top:5px;
+  transform:rotate(13deg);
+}
 .scene-wrap .scene-otter .otter-paw{
   top:139px;
   width:39px;
@@ -765,7 +779,7 @@ dialog .close{
   gap:5px;
   color:rgba(48,88,91,.82);
   pointer-events:none;
-  animation:otter-sky-flock 18s ease-in-out infinite alternate;
+  animation:water-fish-drift 6s ease-in-out infinite alternate;
 }
 .scene-wrap .sky-flock i{
   position:relative;
@@ -787,12 +801,8 @@ dialog .close{
 .scene-wrap .sky-flock i:after{right:0;transform:rotate(-22deg)}
 .scene-wrap .sky-flock i:nth-child(2){translate:0 4px;scale:.82}
 .scene-wrap .sky-flock i:nth-child(3){translate:0 -2px;scale:.72}
-.scene-wrap .sky-flock.flock-one{left:13%;top:106px}
-.scene-wrap .sky-flock.flock-two{left:60%;top:138px;scale:.78;animation-delay:-9s}
-@keyframes otter-sky-flock{
-  from{translate:0 0}
-  to{translate:14px -4px}
-}
+.scene-wrap .sky-flock.flock-one{left:27%;top:112px}
+.scene-wrap .sky-flock.flock-two{left:55%;top:139px;scale:.78;animation-delay:-2.7s}
 
 /* A little marsh frog rests at the edge of the water. */
 .scene-wrap .water-frog{
