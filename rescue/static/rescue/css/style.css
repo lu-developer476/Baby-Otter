@@ -122,3 +122,205 @@ form.setup-form{display:flex;flex-direction:column;gap:16px;width:100%;margin:0}
 .sound-dialog{width:510px;height:460px;min-height:460px;max-height:none;overflow:visible}
 .modal .setup-dialog,dialog.setup-dialog{width:560px;height:620px;min-height:620px;max-height:none;overflow:visible;padding:34px 36px;border-radius:28px}
 .setup-dialog>.eyebrow{margin-bottom:13px}
+
+
+/* Character redesign — Baby Otter, preserving the original wetland landscape. */
+.scene-wrap .scene-otter{
+  position:absolute;
+  z-index:3;
+  left:35%;
+  top:35%;
+  width:220px;
+  height:188px;
+  filter:drop-shadow(0 10px 5px rgba(22,62,67,.18));
+}
+.scene-wrap .otter-tail{
+  position:absolute;
+  z-index:0;
+  left:139px;
+  top:111px;
+  width:73px;
+  height:39px;
+  border-radius:35% 75% 75% 35%;
+  background:linear-gradient(145deg,#8c6042,#63412f);
+  transform:rotate(-19deg);
+}
+.scene-wrap .otter-ear{
+  position:absolute;
+  z-index:2;
+  top:9px;
+  width:46px;
+  height:48px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#956b4d,#69452f);
+  box-shadow:inset 3px 3px 0 rgba(255,255,255,.13);
+}
+.scene-wrap .otter-ear:after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border-radius:50%;
+  background:#d59d87;
+  opacity:.9;
+}
+.scene-wrap .otter-ear.left{left:39px}
+.scene-wrap .otter-ear.right{left:132px}
+.scene-wrap .scene-body{
+  position:absolute;
+  z-index:2;
+  left:28px;
+  top:76px;
+  width:158px;
+  height:91px;
+  border-radius:52% 48% 45% 45%;
+  background:linear-gradient(145deg,#936747 0%,#704a36 72%,#583b2d 100%);
+  box-shadow:inset -7px -7px 0 rgba(44,27,20,.12),inset 6px 5px 0 rgba(255,255,255,.1);
+}
+.scene-wrap .otter-belly{
+  position:absolute;
+  z-index:3;
+  left:63px;
+  top:104px;
+  width:91px;
+  height:61px;
+  border-radius:52% 48% 47% 48%;
+  background:linear-gradient(145deg,#f3d9bd,#dcb895);
+}
+.scene-wrap .scene-head{
+  position:absolute;
+  z-index:4;
+  left:35px;
+  top:22px;
+  width:133px;
+  height:118px;
+  border-radius:49% 51% 47% 47%;
+  background:linear-gradient(145deg,#a77a57 0%,#8b6044 70%,#704a36 100%);
+  box-shadow:inset -6px -7px 0 rgba(54,34,24,.1),inset 5px 5px 0 rgba(255,255,255,.12);
+}
+.scene-wrap .otter-eye{
+  position:absolute;
+  top:52px;
+  width:10px;
+  height:13px;
+  border-radius:50%;
+  background:#1c2928;
+}
+.scene-wrap .otter-eye:after{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:2px;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#fff;
+}
+.scene-wrap .otter-eye.left{left:34px}
+.scene-wrap .otter-eye.right{right:34px}
+.scene-wrap .otter-muzzle{
+  position:absolute;
+  z-index:5;
+  left:65px;
+  top:87px;
+  width:79px;
+  height:48px;
+  border-radius:52% 52% 48% 48%;
+  background:linear-gradient(145deg,#f5dfc7,#e7c6a5);
+  box-shadow:inset 0 -3px 0 rgba(113,75,51,.08);
+}
+.scene-wrap .otter-muzzle:before,
+.scene-wrap .otter-muzzle:after{
+  content:"";
+  position:absolute;
+  top:8px;
+  width:37px;
+  height:29px;
+  border-radius:50%;
+  background:rgba(255,245,229,.42);
+}
+.scene-wrap .otter-muzzle:before{left:2px}
+.scene-wrap .otter-muzzle:after{right:2px}
+.scene-wrap .otter-nose{
+  position:absolute;
+  z-index:2;
+  left:32px;
+  top:2px;
+  width:15px;
+  height:11px;
+  border-radius:48% 48% 60% 60%;
+  background:#30221d;
+  box-shadow:inset 2px 2px 0 rgba(255,255,255,.22);
+}
+.scene-wrap .otter-mouth{
+  position:absolute;
+  z-index:3;
+  left:36px;
+  top:15px;
+  width:9px;
+  height:10px;
+  border-right:2px solid #694232;
+  border-bottom:2px solid #694232;
+  border-radius:0 0 7px 0;
+  transform:rotate(22deg);
+}
+.scene-wrap .otter-whiskers{
+  position:absolute;
+  z-index:2;
+  left:8px;
+  top:26px;
+  width:20px;
+  height:9px;
+  border-top:1.5px solid rgba(100,66,48,.65);
+  transform:rotate(10deg);
+}
+.scene-wrap .otter-whiskers:after{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:5px;
+  width:21px;
+  border-top:1.5px solid rgba(100,66,48,.55);
+  transform:rotate(-15deg);
+}
+.scene-wrap .otter-paw{
+  position:absolute;
+  z-index:6;
+  top:130px;
+  width:39px;
+  height:32px;
+  border-radius:55% 55% 45% 45%;
+  background:linear-gradient(145deg,#f1d2b5,#dcb292);
+  box-shadow:inset 0 -3px 0 rgba(103,64,43,.1);
+}
+.scene-wrap .otter-paw:after{
+  content:"";
+  position:absolute;
+  left:12px;
+  top:17px;
+  width:15px;
+  height:4px;
+  border-radius:50%;
+  background:rgba(132,83,58,.38);
+}
+.scene-wrap .otter-paw.left{left:48px;transform:rotate(-12deg)}
+.scene-wrap .otter-paw.right{left:143px;transform:rotate(12deg)}
+
+
+/* Shared close-button dimensions across every open modal in both games. */
+.dialog .close,
+dialog .close{
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  min-width:36px;
+  min-height:36px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#e6f3f0;
+  color:var(--ink);
+  font:700 27px/1 Nunito,sans-serif;
+  line-height:1;
+}
