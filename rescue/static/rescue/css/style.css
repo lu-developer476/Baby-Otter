@@ -660,32 +660,33 @@ dialog .close{
 .scene-wrap .scene-otter .otter-nose{left:33px;top:2px}
 .scene-wrap .scene-otter .otter-mouth{left:37px;top:15px}
 /* Rebuilt from zero: exactly five whisker strokes per side, attached to the cream muzzle edge. */
+/* Whisker roots are embedded inside the cream muzzle, then each line projects outward. */
 .scene-wrap .scene-otter .otter-whisker-fan{
   position:absolute;
-  top:15px;
-  width:40px;
-  height:30px;
+  top:10px;
+  width:42px;
+  height:34px;
   z-index:7;
   display:block;
   pointer-events:none;
 }
-.scene-wrap .scene-otter .otter-whisker-fan.left{left:-38px;right:auto}
-.scene-wrap .scene-otter .otter-whisker-fan.right{right:-38px;left:auto;transform:scaleX(-1)}
+.scene-wrap .scene-otter .otter-whisker-fan.left{left:-22px;right:auto}
+.scene-wrap .scene-otter .otter-whisker-fan.right{right:-22px;left:auto;transform:scaleX(-1)}
 .scene-wrap .scene-otter .otter-whisker-fan i{
   position:absolute;
   right:0;
   display:block;
-  width:40px;
+  width:42px;
   height:0;
   border:0;
-  border-top:1.6px solid rgba(77,54,42,.82);
+  border-top:1.5px solid rgba(77,54,42,.82);
   transform-origin:right center;
 }
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(1){top:0;transform:rotate(18deg)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(2){top:6px;transform:rotate(9deg)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(3){top:12px;transform:rotate(0)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(4){top:18px;transform:rotate(-9deg)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(5){top:24px;transform:rotate(-18deg)}
+.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(1){top:1px;transform:rotate(-22deg)}
+.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(2){top:8px;transform:rotate(-11deg)}
+.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(3){top:15px;transform:rotate(0)}
+.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(4){top:22px;transform:rotate(11deg)}
+.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(5){top:29px;transform:rotate(22deg)}
 .scene-wrap .scene-otter .otter-paw{
   top:139px;
   width:39px;
@@ -727,111 +728,273 @@ dialog .close{
 }
 .scene-wrap .reeds,.scene-wrap .grass{z-index:8}
 
+/* Flying waterfowl — side profile, stretched body, forward head, spread wings and trailing legs. */
 .scene-wrap .sky-flock{
   position:absolute;
   z-index:1;
   display:flex;
-  align-items:center;
-  gap:5px;
-  color:rgba(48,88,91,.82);
+  align-items:flex-start;
+  gap:2px;
   pointer-events:none;
+  filter:drop-shadow(0 2px 2px rgba(45,72,54,.13));
   animation:water-fish-drift 6s ease-in-out infinite alternate;
 }
-.scene-wrap .sky-flock i{
+.scene-wrap .sky-flock .flock-bird{
   position:relative;
   display:block;
-  width:16px;
-  height:11px;
+  flex:0 0 51px;
+  width:51px;
+  height:35px;
 }
-.scene-wrap .sky-flock i:before,
-.scene-wrap .sky-flock i:after{
+.scene-wrap .sky-flock .flock-body{
+  position:absolute;
+  z-index:2;
+  left:10px;
+  top:13px;
+  width:27px;
+  height:12px;
+  border-radius:60% 48% 48% 55%;
+  background:linear-gradient(145deg,#fffef7 0%,#f7eedc 70%,#dfcfb4 100%);
+  box-shadow:inset -2px -2px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.7);
+}
+.scene-wrap .sky-flock .flock-neck{
+  position:absolute;
+  z-index:3;
+  left:31px;
+  top:9px;
+  width:11px;
+  height:11px;
+  border-radius:45% 55% 40% 50%;
+  background:linear-gradient(145deg,#fffef7,#f1e5cc);
+}
+.scene-wrap .sky-flock .flock-head{
+  position:absolute;
+  z-index:5;
+  left:34px;
+  top:4px;
+  width:14px;
+  height:13px;
+  border-radius:54% 48% 48% 52%;
+  background:linear-gradient(145deg,#fffef8 0%,#f1e4c9 100%);
+  box-shadow:inset -1px -1px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.7);
+}
+.scene-wrap .sky-flock .flock-eye{
+  position:absolute;
+  z-index:6;
+  left:44px;
+  top:8px;
+  width:2.5px;
+  height:2.5px;
+  border-radius:50%;
+  background:#253342;
+}
+.scene-wrap .sky-flock .flock-beak{
+  position:absolute;
+  z-index:7;
+  left:46px;
+  top:9px;
+  width:9px;
+  height:5px;
+  background:linear-gradient(180deg,#ffc06b,#ed8737);
+  clip-path:polygon(0 0,100% 42%,10% 100%);
+}
+.scene-wrap .sky-flock .flock-tail{
+  position:absolute;
+  z-index:1;
+  left:1px;
+  top:14px;
+  width:13px;
+  height:10px;
+  background:#e8d7b5;
+  clip-path:polygon(100% 50%,0 0,28% 52%,0 100%);
+}
+.scene-wrap .sky-flock .flock-wing{
+  position:absolute;
+  width:25px;
+  height:17px;
+  border-radius:82% 12% 78% 18%;
+  clip-path:polygon(0 8%,45% 0,100% 28%,83% 62%,100% 100%,48% 82%,13% 100%);
+  transform-origin:82% 88%;
+}
+.scene-wrap .sky-flock .wing-far{
+  z-index:1;
+  left:14px;
+  top:2px;
+  background:linear-gradient(145deg,#d9c7a5,#bfa981);
+  animation:bird-flight-flap .58s ease-in-out -0.2s infinite alternate;
+}
+.scene-wrap .sky-flock .wing-near{
+  z-index:4;
+  left:17px;
+  top:0;
+  width:27px;
+  height:19px;
+  background:linear-gradient(145deg,#f7e7c9 0%,#d9c49d 100%);
+  animation:bird-flight-flap .58s ease-in-out infinite alternate;
+}
+.scene-wrap .sky-flock .flock-leg{
+  position:absolute;
+  z-index:1;
+  width:14px;
+  height:1.6px;
+  border-radius:2px;
+  background:#b77b46;
+  transform-origin:right center;
+}
+.scene-wrap .sky-flock .leg-far{left:10px;top:25px;transform:rotate(11deg)}
+.scene-wrap .sky-flock .leg-near{left:13px;top:27px;transform:rotate(-5deg)}
+.scene-wrap .sky-flock .flock-leg:after{
   content:"";
   position:absolute;
-  top:4px;
-  width:10px;
-  height:6px;
-  border-top:2px solid currentColor;
-  border-radius:100% 100% 0 0;
+  left:-3px;
+  top:-2px;
+  width:5px;
+  height:4px;
+  border-left:1.3px solid #b77b46;
+  border-bottom:1.3px solid #b77b46;
+  transform:rotate(-20deg);
 }
-.scene-wrap .sky-flock i:before{left:0;transform:rotate(22deg)}
-.scene-wrap .sky-flock i:after{right:0;transform:rotate(-22deg)}
-.scene-wrap .sky-flock i:nth-child(2){translate:0 4px;scale:.82}
-.scene-wrap .sky-flock i:nth-child(3){translate:0 -2px;scale:.72}
-.scene-wrap .sky-flock.flock-one{left:35%;top:102px;animation:water-fish-drift 6s ease-in-out infinite alternate}
-.scene-wrap .sky-flock.flock-two{left:48%;top:128px;scale:.78;animation:water-fish-drift 6s ease-in-out -2.7s alternate}
+.scene-wrap .sky-flock .flock-bird:nth-child(2){translate:0 7px;scale:.88}
+.scene-wrap .sky-flock .flock-bird:nth-child(3){translate:0 -3px;scale:.76}
+.scene-wrap .sky-flock.flock-one{left:18%;top:88px;animation:water-fish-drift 6s ease-in-out infinite alternate}
+.scene-wrap .sky-flock.flock-two{left:61%;top:68px;scale:.8;animation:water-fish-drift 6s ease-in-out -2.7s alternate}
+@keyframes bird-flight-flap{
+  from{transform:rotate(-43deg) scaleY(.82)}
+  to{transform:rotate(-13deg) scaleY(1.08)}
+}
 
-/* A little marsh frog rests at the edge of the water. */
+/* A recognizable marsh frog: broad torso, raised eyes, folded powerful hind legs and slim forelegs. */
 .scene-wrap .water-frog{
   position:absolute;
   z-index:7;
-  left:68%;
-  top:386px;
-  width:46px;
-  height:26px;
+  left:66%;
+  top:374px;
+  width:78px;
+  height:51px;
   filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));
   animation:frog-drift 7s ease-in-out infinite alternate;
+}
+.scene-wrap .water-frog .frog-hind-thigh{
+  position:absolute;
+  z-index:1;
+  width:27px;
+  height:19px;
+  border-radius:60% 48% 52% 48%;
+  background:linear-gradient(145deg,#a6d77b,#5c9656);
+}
+.scene-wrap .water-frog .hind-far{left:4px;top:21px;transform:rotate(-19deg);opacity:.9}
+.scene-wrap .water-frog .hind-near{left:2px;top:25px;transform:rotate(9deg)}
+.scene-wrap .water-frog .frog-hind-shin{
+  position:absolute;
+  z-index:1;
+  width:20px;
+  height:5px;
+  border-radius:5px;
+  background:linear-gradient(90deg,#6f9f5c,#a5cf71);
+  transform-origin:left center;
+}
+.scene-wrap .water-frog .hind-far.frog-hind-shin{left:4px;top:36px;transform:rotate(20deg)}
+.scene-wrap .water-frog .hind-near.frog-hind-shin{left:4px;top:40px;transform:rotate(7deg)}
+.scene-wrap .water-frog .frog-hind-shin:after{
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:-2px;
+  width:9px;
+  height:7px;
+  border-radius:60% 40% 60% 40%;
+  background:#6d9f5f;
+  box-shadow:-3px 2px 0 -1px #6d9f5f;
+}
+.scene-wrap .water-frog .frog-front-leg{
+  position:absolute;
+  z-index:3;
+  width:6px;
+  height:16px;
+  border-radius:5px;
+  background:linear-gradient(90deg,#609456,#9fca70);
+  transform-origin:top center;
+}
+.scene-wrap .water-frog .front-far{left:43px;top:29px;transform:rotate(-8deg);opacity:.9}
+.scene-wrap .water-frog .front-near{left:51px;top:29px;transform:rotate(9deg)}
+.scene-wrap .water-frog .frog-front-leg:after{
+  content:"";
+  position:absolute;
+  left:-4px;
+  bottom:-1px;
+  width:13px;
+  height:4px;
+  border-radius:60%;
+  background:#78aa60;
+}
+.scene-wrap .water-frog .frog-body{
+  position:absolute;
+  z-index:2;
+  left:14px;
+  top:18px;
+  width:48px;
+  height:25px;
+  border-radius:55% 52% 48% 48%;
+  background:linear-gradient(145deg,#a6d77b 0%,#76b461 62%,#4f8c56 100%);
+  box-shadow:inset -3px -3px 0 rgba(37,94,53,.12),inset 3px 2px 0 rgba(236,255,188,.3);
+}
+.scene-wrap .water-frog .frog-throat{
+  position:absolute;
+  z-index:3;
+  left:42px;
+  top:28px;
+  width:20px;
+  height:12px;
+  border-radius:48%;
+  background:linear-gradient(145deg,#d2e69a,#a6ce76);
+}
+.scene-wrap .water-frog .frog-head{
+  position:absolute;
+  z-index:4;
+  left:29px;
+  top:10px;
+  width:38px;
+  height:23px;
+  border-radius:55% 55% 46% 48%;
+  background:linear-gradient(145deg,#b3df80 0%,#83b966 72%,#629a58 100%);
+  box-shadow:inset -2px -2px 0 rgba(41,91,51,.1),inset 2px 2px 0 rgba(244,255,205,.3);
+}
+.scene-wrap .water-frog .frog-eye{
+  position:absolute;
+  z-index:5;
+  top:3px;
+  width:12px;
+  height:13px;
+  border-radius:52% 52% 48% 48%;
+  background:radial-gradient(circle at 52% 48%,#233b2d 0 2px,#d5e9a1 2.5px 4px,#77a85e 4.5px 100%);
+}
+.scene-wrap .water-frog .eye-left{left:35px}
+.scene-wrap .water-frog .eye-right{left:51px}
+.scene-wrap .water-frog .frog-mouth{
+  position:absolute;
+  z-index:6;
+  left:48px;
+  top:27px;
+  width:15px;
+  height:5px;
+  border-bottom:1.4px solid rgba(48,87,47,.85);
+  border-radius:0 0 60% 50%;
+  transform:rotate(-3deg);
 }
 .scene-wrap .water-frog:after{
   content:"";
   position:absolute;
   z-index:-1;
-  left:-4px;
-  bottom:-5px;
-  width:55px;
+  left:2px;
+  bottom:-4px;
+  width:72px;
   height:13px;
   border-top:2px solid rgba(235,255,246,.55);
   border-radius:50%;
 }
-.scene-wrap .water-frog .frog-body{
-  position:absolute;
-  left:8px;
-  top:11px;
-  width:29px;
-  height:14px;
-  border-radius:55% 55% 50% 50%;
-  background:linear-gradient(145deg,#93c978,#548f59);
-}
-.scene-wrap .water-frog .frog-head{
-  position:absolute;
-  left:9px;
-  top:3px;
-  width:27px;
-  height:17px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#a8d780,#6ca45e);
-}
-.scene-wrap .water-frog .frog-eye{
-  position:absolute;
-  z-index:2;
-  top:1px;
-  width:8px;
-  height:9px;
-  border-radius:50%;
-  background:#b7df84;
-}
-.scene-wrap .water-frog .frog-eye:after{
-  content:"";
-  position:absolute;
-  left:3px;
-  top:3px;
-  width:2px;
-  height:2px;
-  border-radius:50%;
-  background:#253b31;
-}
-.scene-wrap .water-frog .eye-left{left:13px}
-.scene-wrap .water-frog .eye-right{left:26px}
-.scene-wrap .water-frog .frog-leg{
-  position:absolute;
-  left:1px;
-  top:18px;
-  width:14px;
-  height:7px;
-  border-radius:50%;
-  background:#6d9f5f;
-}
-.scene-wrap .water-frog .leg-right{left:31px}
 @keyframes frog-drift{
   from{translate:0 0}
+  to{translate:3px -2px}
+}
   to{translate:3px -2px}
 }
