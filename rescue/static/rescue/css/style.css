@@ -897,3 +897,15 @@ dialog .close{
 .scene-wrap .water-frog .frog-head{top:14px!important}
 .scene-wrap .water-frog .frog-eye{top:17px!important}
 .scene-wrap .water-frog .frog-mouth{top:35px!important}
+
+
+/* Frog fully in the marsh water: only its complete head is visible. */
+.scene-wrap .water-frog{top:288px!important;z-index:5!important;height:58px}
+.scene-wrap .water-frog .frog-hind-thigh,
+.scene-wrap .water-frog .frog-hind-shin,
+.scene-wrap .water-frog .frog-front-leg,
+.scene-wrap .water-frog .frog-body,
+.scene-wrap .water-frog .frog-throat{display:none!important}
+.scene-wrap .water-frog .frog-head{top:0!important;z-index:4!important}
+.scene-wrap .water-frog .frog-eye{top:3px!important}
+.scene-wrap .water-frog .frog-mouth{top:21px!important}
