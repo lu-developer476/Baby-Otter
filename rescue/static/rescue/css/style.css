@@ -324,3 +324,60 @@ dialog .close{
   font:700 27px/1 Nunito,sans-serif;
   line-height:1;
 }
+
+
+/* Wetland water refinement — deeper jade tones, soft reflections and gentle rings. */
+.scene-wrap .river{
+  height:238px;
+  background:
+    radial-gradient(ellipse 155px 30px at 48% 6%,rgba(236,255,245,.5) 0%,rgba(192,245,228,.18) 42%,transparent 78%),
+    radial-gradient(ellipse 180px 78px at 74% 73%,rgba(5,94,104,.24) 0%,transparent 74%),
+    radial-gradient(ellipse 150px 68px at 18% 68%,rgba(139,229,210,.2) 0%,transparent 76%),
+    linear-gradient(180deg,#9be2d7 0%,#62c9c7 32%,#39aeb5 68%,#218a9d 100%);
+  clip-path:polygon(14% 0,86% 0,93% 13%,100% 100%,0 100%,7% 13%);
+  isolation:isolate;
+  overflow:hidden;
+}
+.scene-wrap .river:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 64px 10px at 19% 31%,rgba(246,255,244,.42) 0 43%,transparent 78%),
+    radial-gradient(ellipse 75px 11px at 78% 48%,rgba(238,255,246,.3) 0 42%,transparent 78%),
+    radial-gradient(ellipse 50px 8px at 43% 79%,rgba(239,255,246,.22) 0 40%,transparent 78%),
+    repeating-linear-gradient(169deg,transparent 0 23px,rgba(240,255,249,.12) 24px 26px,transparent 27px 52px);
+  opacity:.95;
+}
+.scene-wrap .river:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+  left:16%;
+  right:15%;
+  top:12%;
+  height:34px;
+  border-top:3px solid rgba(245,255,247,.35);
+  border-radius:50%;
+  filter:blur(.35px);
+}
+.scene-wrap .scene-otter:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:24px;
+  right:4px;
+  bottom:-10px;
+  height:23px;
+  border:3px solid rgba(235,255,247,.6);
+  border-top-color:transparent;
+  border-radius:50%;
+  box-shadow:0 5px 0 -2px rgba(17,110,127,.18);
+  pointer-events:none;
+}
+.scene-wrap .scene-lily{
+  text-shadow:0 3px 0 rgba(20,105,88,.17);
+}
