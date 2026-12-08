@@ -897,14 +897,14 @@ dialog .close{
   0%{left:-48px}
   12%{left:22%}
   33%{left:22%}
-  84%{left:calc(100% + 55px)}
+  79%{left:calc(100% + 55px)}
   100%{left:calc(100% + 55px)}
 }
 @keyframes scene-flock-cycle{
   0%{left:-175px}
   12%{left:19%}
   33%{left:19%}
-  84%{left:calc(100% + 175px)}
+  79%{left:calc(100% + 175px)}
   100%{left:calc(100% + 175px)}
 }
 
