@@ -876,3 +876,49 @@ dialog .close{
 .scene-wrap .water-frog .frog-mouth{position:absolute;z-index:6;left:61px;top:35px;width:18px;height:6px;border-bottom:1.5px solid rgba(48,87,47,.88);border-radius:0 0 65% 50%;transform:rotate(-2deg)}
 .scene-wrap .water-frog:after{content:"";position:absolute;z-index:-1;left:4px;bottom:-4px;width:82px;height:13px;border-top:2px solid rgba(235,255,246,.55);border-radius:50%}
 @keyframes frog-drift{from{translate:0 0}to{translate:4px -2px}}
+
+
+/* Independent wildlife cycles: enter from the left, pause, cross, leave, then repeat. */
+.scene-wrap{overflow:hidden}
+.scene-wrap .river .water-fish{
+  left:-48px!important;right:auto!important;
+  animation:scene-creature-cycle 24s linear infinite!important;
+  will-change:left;
+}
+.scene-wrap .river .fish-left{animation-delay:-2s!important}
+.scene-wrap .river .fish-right{animation-delay:-13s!important}
+.scene-wrap .sky-flock{
+  left:-175px!important;right:auto!important;
+  animation:scene-flock-cycle 25s linear infinite!important;
+  will-change:left;
+}
+.scene-wrap .sky-flock.flock-two{animation-delay:-12.5s!important}
+@keyframes scene-creature-cycle{
+  0%{left:-48px}
+  12%{left:22%}
+  33%{left:22%}
+  84%{left:calc(100% + 55px)}
+  100%{left:calc(100% + 55px)}
+}
+@keyframes scene-flock-cycle{
+  0%{left:-175px}
+  12%{left:19%}
+  33%{left:19%}
+  84%{left:calc(100% + 175px)}
+  100%{left:calc(100% + 175px)}
+}
+
+
+/* The frog is swimming fully submerged: only its crown, eyes and mouth break the surface. */
+.scene-wrap .water-frog{top:286px!important;overflow:visible}
+.scene-wrap .water-frog .frog-hind-thigh,
+.scene-wrap .water-frog .frog-hind-shin,
+.scene-wrap .water-frog .frog-front-leg,
+.scene-wrap .water-frog .frog-body,
+.scene-wrap .water-frog .frog-throat{display:none!important}
+.scene-wrap .water-frog .frog-head{
+  top:15px!important;
+  clip-path:inset(0 0 45% 0 round 55% 55% 46% 48%)!important;
+}
+.scene-wrap .water-frog .frog-eye{top:3px!important}
+.scene-wrap .water-frog .frog-mouth{top:26px!important}
