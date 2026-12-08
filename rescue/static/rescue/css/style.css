@@ -659,18 +659,23 @@ dialog .close{
 }
 .scene-wrap .scene-otter .otter-nose{left:33px;top:2px}
 .scene-wrap .scene-otter .otter-mouth{left:37px;top:15px}
-/* Each whisker begins inside the cream muzzle; five unconnected strokes fan outward on each cheek. */
-.scene-wrap .scene-otter .otter-whisker-fan{position:absolute;top:9px;width:35px;height:32px;z-index:7;display:block;pointer-events:none}
-.scene-wrap .scene-otter .otter-whisker-fan.left{left:-24px;right:auto}
-.scene-wrap .scene-otter .otter-whisker-fan.right{right:-24px;left:auto}
-.scene-wrap .scene-otter .otter-whisker-fan i{position:absolute;display:block;width:34px;height:0;border:0;border-top:1.5px solid rgba(77,54,42,.82)}
+/* Five separate vibrissae per cheek. Their roots sit well inside the cream muzzle, not on its rim. */
+.scene-wrap .scene-otter .otter-whisker-fan{position:absolute;top:4px;width:50px;height:42px;z-index:7;display:block;pointer-events:none}
+.scene-wrap .scene-otter .otter-whisker-fan.left{left:-16px;right:auto}
+.scene-wrap .scene-otter .otter-whisker-fan.right{right:-16px;left:auto}
+.scene-wrap .scene-otter .otter-whisker-fan i{position:absolute;display:block;width:50px;height:0;border:0;border-top:1.6px solid rgba(77,54,42,.86)}
 .scene-wrap .scene-otter .otter-whisker-fan.left i{right:0;transform-origin:right center}
 .scene-wrap .scene-otter .otter-whisker-fan.right i{left:0;transform-origin:left center}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(1){top:1px;transform:rotate(-24deg)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(2){top:8px;transform:rotate(-12deg)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(3){top:15px;transform:rotate(0)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(4){top:22px;transform:rotate(12deg)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(5){top:29px;transform:rotate(24deg)}
+.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(1){top:2px;transform:rotate(24deg)}
+.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(2){top:11px;transform:rotate(12deg)}
+.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(3){top:20px;transform:rotate(0)}
+.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(4){top:29px;transform:rotate(-12deg)}
+.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(5){top:38px;transform:rotate(-24deg)}
+.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(1){top:2px;transform:rotate(-24deg)}
+.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(2){top:11px;transform:rotate(-12deg)}
+.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(3){top:20px;transform:rotate(0)}
+.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(4){top:29px;transform:rotate(12deg)}
+.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(5){top:38px;transform:rotate(24deg)}
 .scene-wrap .scene-otter .otter-paw{
   top:139px;
   width:39px;
@@ -848,8 +853,8 @@ dialog .close{
   to{transform:rotate(-13deg) scaleY(1.08)}
 }
 
-/* Marsh frog in side profile: raised eyes, broad torso, folded hind legs and splayed webbed toes. */
-.scene-wrap .water-frog{position:absolute;z-index:7;left:65%;top:369px;width:91px;height:58px;filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));animation:frog-drift 7s ease-in-out infinite alternate}
+/* Marsh frog floating at the waterline: eyes and head above the surface, torso and folded limbs below. */
+.scene-wrap .water-frog{position:absolute;z-index:5;left:65%;top:276px;width:91px;height:58px;filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));animation:frog-drift 7s ease-in-out infinite alternate}
 .scene-wrap .water-frog .frog-hind-thigh{position:absolute;z-index:1;width:30px;height:22px;border-radius:62% 48% 52% 48%;background:linear-gradient(145deg,#b4df83 0%,#83bb68 58%,#5a9454 100%);box-shadow:inset -2px -2px 0 rgba(37,94,53,.12),inset 2px 2px 0 rgba(236,255,188,.3)}
 .scene-wrap .water-frog .hind-far{left:4px;top:27px;transform:rotate(-22deg) scale(.94);opacity:.9}
 .scene-wrap .water-frog .hind-near{left:1px;top:30px;transform:rotate(12deg)}
