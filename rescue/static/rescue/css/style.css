@@ -659,34 +659,18 @@ dialog .close{
 }
 .scene-wrap .scene-otter .otter-nose{left:33px;top:2px}
 .scene-wrap .scene-otter .otter-mouth{left:37px;top:15px}
-/* Rebuilt from zero: exactly five whisker strokes per side, attached to the cream muzzle edge. */
-/* Whisker roots are embedded inside the cream muzzle, then each line projects outward. */
-.scene-wrap .scene-otter .otter-whisker-fan{
-  position:absolute;
-  top:10px;
-  width:42px;
-  height:34px;
-  z-index:7;
-  display:block;
-  pointer-events:none;
-}
-.scene-wrap .scene-otter .otter-whisker-fan.left{left:-22px;right:auto}
-.scene-wrap .scene-otter .otter-whisker-fan.right{right:-22px;left:auto;transform:scaleX(-1)}
-.scene-wrap .scene-otter .otter-whisker-fan i{
-  position:absolute;
-  right:0;
-  display:block;
-  width:42px;
-  height:0;
-  border:0;
-  border-top:1.5px solid rgba(77,54,42,.82);
-  transform-origin:right center;
-}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(1){top:1px;transform:rotate(-22deg)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(2){top:8px;transform:rotate(-11deg)}
+/* Each whisker begins inside the cream muzzle; five unconnected strokes fan outward on each cheek. */
+.scene-wrap .scene-otter .otter-whisker-fan{position:absolute;top:9px;width:35px;height:32px;z-index:7;display:block;pointer-events:none}
+.scene-wrap .scene-otter .otter-whisker-fan.left{left:-24px;right:auto}
+.scene-wrap .scene-otter .otter-whisker-fan.right{right:-24px;left:auto}
+.scene-wrap .scene-otter .otter-whisker-fan i{position:absolute;display:block;width:34px;height:0;border:0;border-top:1.5px solid rgba(77,54,42,.82)}
+.scene-wrap .scene-otter .otter-whisker-fan.left i{right:0;transform-origin:right center}
+.scene-wrap .scene-otter .otter-whisker-fan.right i{left:0;transform-origin:left center}
+.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(1){top:1px;transform:rotate(-24deg)}
+.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(2){top:8px;transform:rotate(-12deg)}
 .scene-wrap .scene-otter .otter-whisker-fan i:nth-child(3){top:15px;transform:rotate(0)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(4){top:22px;transform:rotate(11deg)}
-.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(5){top:29px;transform:rotate(22deg)}
+.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(4){top:22px;transform:rotate(12deg)}
+.scene-wrap .scene-otter .otter-whisker-fan i:nth-child(5){top:29px;transform:rotate(24deg)}
 .scene-wrap .scene-otter .otter-paw{
   top:139px;
   width:39px;
@@ -864,136 +848,26 @@ dialog .close{
   to{transform:rotate(-13deg) scaleY(1.08)}
 }
 
-/* A recognizable marsh frog: broad torso, raised eyes, folded powerful hind legs and slim forelegs. */
-.scene-wrap .water-frog{
-  position:absolute;
-  z-index:7;
-  left:66%;
-  top:374px;
-  width:78px;
-  height:51px;
-  filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));
-  animation:frog-drift 7s ease-in-out infinite alternate;
-}
-.scene-wrap .water-frog .frog-hind-thigh{
-  position:absolute;
-  z-index:1;
-  width:27px;
-  height:19px;
-  border-radius:60% 48% 52% 48%;
-  background:linear-gradient(145deg,#a6d77b,#5c9656);
-}
-.scene-wrap .water-frog .hind-far{left:4px;top:21px;transform:rotate(-19deg);opacity:.9}
-.scene-wrap .water-frog .hind-near{left:2px;top:25px;transform:rotate(9deg)}
-.scene-wrap .water-frog .frog-hind-shin{
-  position:absolute;
-  z-index:1;
-  width:20px;
-  height:5px;
-  border-radius:5px;
-  background:linear-gradient(90deg,#6f9f5c,#a5cf71);
-  transform-origin:left center;
-}
-.scene-wrap .water-frog .hind-far.frog-hind-shin{left:4px;top:36px;transform:rotate(20deg)}
-.scene-wrap .water-frog .hind-near.frog-hind-shin{left:4px;top:40px;transform:rotate(7deg)}
-.scene-wrap .water-frog .frog-hind-shin:after{
-  content:"";
-  position:absolute;
-  left:-7px;
-  top:-2px;
-  width:9px;
-  height:7px;
-  border-radius:60% 40% 60% 40%;
-  background:#6d9f5f;
-  box-shadow:-3px 2px 0 -1px #6d9f5f;
-}
-.scene-wrap .water-frog .frog-front-leg{
-  position:absolute;
-  z-index:3;
-  width:6px;
-  height:16px;
-  border-radius:5px;
-  background:linear-gradient(90deg,#609456,#9fca70);
-  transform-origin:top center;
-}
-.scene-wrap .water-frog .front-far{left:43px;top:29px;transform:rotate(-8deg);opacity:.9}
-.scene-wrap .water-frog .front-near{left:51px;top:29px;transform:rotate(9deg)}
-.scene-wrap .water-frog .frog-front-leg:after{
-  content:"";
-  position:absolute;
-  left:-4px;
-  bottom:-1px;
-  width:13px;
-  height:4px;
-  border-radius:60%;
-  background:#78aa60;
-}
-.scene-wrap .water-frog .frog-body{
-  position:absolute;
-  z-index:2;
-  left:14px;
-  top:18px;
-  width:48px;
-  height:25px;
-  border-radius:55% 52% 48% 48%;
-  background:linear-gradient(145deg,#a6d77b 0%,#76b461 62%,#4f8c56 100%);
-  box-shadow:inset -3px -3px 0 rgba(37,94,53,.12),inset 3px 2px 0 rgba(236,255,188,.3);
-}
-.scene-wrap .water-frog .frog-throat{
-  position:absolute;
-  z-index:3;
-  left:42px;
-  top:28px;
-  width:20px;
-  height:12px;
-  border-radius:48%;
-  background:linear-gradient(145deg,#d2e69a,#a6ce76);
-}
-.scene-wrap .water-frog .frog-head{
-  position:absolute;
-  z-index:4;
-  left:29px;
-  top:10px;
-  width:38px;
-  height:23px;
-  border-radius:55% 55% 46% 48%;
-  background:linear-gradient(145deg,#b3df80 0%,#83b966 72%,#629a58 100%);
-  box-shadow:inset -2px -2px 0 rgba(41,91,51,.1),inset 2px 2px 0 rgba(244,255,205,.3);
-}
-.scene-wrap .water-frog .frog-eye{
-  position:absolute;
-  z-index:5;
-  top:3px;
-  width:12px;
-  height:13px;
-  border-radius:52% 52% 48% 48%;
-  background:radial-gradient(circle at 52% 48%,#233b2d 0 2px,#d5e9a1 2.5px 4px,#77a85e 4.5px 100%);
-}
-.scene-wrap .water-frog .eye-left{left:35px}
-.scene-wrap .water-frog .eye-right{left:51px}
-.scene-wrap .water-frog .frog-mouth{
-  position:absolute;
-  z-index:6;
-  left:48px;
-  top:27px;
-  width:15px;
-  height:5px;
-  border-bottom:1.4px solid rgba(48,87,47,.85);
-  border-radius:0 0 60% 50%;
-  transform:rotate(-3deg);
-}
-.scene-wrap .water-frog:after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  left:2px;
-  bottom:-4px;
-  width:72px;
-  height:13px;
-  border-top:2px solid rgba(235,255,246,.55);
-  border-radius:50%;
-}
-@keyframes frog-drift{
-  from{translate:0 0}
-  to{translate:3px -2px}
-}
+/* Marsh frog in side profile: raised eyes, broad torso, folded hind legs and splayed webbed toes. */
+.scene-wrap .water-frog{position:absolute;z-index:7;left:65%;top:369px;width:91px;height:58px;filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));animation:frog-drift 7s ease-in-out infinite alternate}
+.scene-wrap .water-frog .frog-hind-thigh{position:absolute;z-index:1;width:30px;height:22px;border-radius:62% 48% 52% 48%;background:linear-gradient(145deg,#b4df83 0%,#83bb68 58%,#5a9454 100%);box-shadow:inset -2px -2px 0 rgba(37,94,53,.12),inset 2px 2px 0 rgba(236,255,188,.3)}
+.scene-wrap .water-frog .hind-far{left:4px;top:27px;transform:rotate(-22deg) scale(.94);opacity:.9}
+.scene-wrap .water-frog .hind-near{left:1px;top:30px;transform:rotate(12deg)}
+.scene-wrap .water-frog .frog-hind-shin{position:absolute;z-index:1;width:23px;height:6px;border-radius:5px;background:linear-gradient(90deg,#659b59,#a5cf71);transform-origin:left center}
+.scene-wrap .water-frog .hind-far.frog-hind-shin{left:3px;top:43px;transform:rotate(18deg)}
+.scene-wrap .water-frog .hind-near.frog-hind-shin{left:1px;top:47px;transform:rotate(5deg)}
+.scene-wrap .water-frog .frog-hind-shin:after{content:"";position:absolute;left:-8px;top:-3px;width:14px;height:9px;border-radius:70% 35% 65% 45%;background:#77aa60;box-shadow:3px 4px 0 -2px #d5e99a,7px 3px 0 -2px #d5e99a,11px 1px 0 -2px #d5e99a}
+.scene-wrap .water-frog .frog-front-leg{position:absolute;z-index:3;width:6px;height:18px;border-radius:5px;background:linear-gradient(90deg,#609456,#a7cf70);transform-origin:top center}
+.scene-wrap .water-frog .front-far{left:57px;top:37px;transform:rotate(-7deg);opacity:.92}
+.scene-wrap .water-frog .front-near{left:68px;top:37px;transform:rotate(9deg)}
+.scene-wrap .water-frog .frog-front-leg:after{content:"";position:absolute;left:-6px;bottom:-2px;width:17px;height:7px;border-radius:55% 45% 65% 35%;background:#83b765;box-shadow:3px 3px 0 -2px #d5e99a,8px 2px 0 -2px #d5e99a,13px 0 0 -2px #d5e99a}
+.scene-wrap .water-frog .frog-body{position:absolute;z-index:2;left:17px;top:24px;width:53px;height:29px;border-radius:58% 52% 48% 48%;background:linear-gradient(145deg,#b2df80 0%,#7fba65 58%,#4f8c56 100%);box-shadow:inset -3px -3px 0 rgba(37,94,53,.12),inset 3px 2px 0 rgba(236,255,188,.3)}
+.scene-wrap .water-frog .frog-throat{position:absolute;z-index:4;left:59px;top:34px;width:23px;height:15px;border-radius:48% 50% 52% 48%;background:linear-gradient(145deg,#d9eaa5,#a6ce76)}
+.scene-wrap .water-frog .frog-head{position:absolute;z-index:4;left:35px;top:14px;width:46px;height:28px;border-radius:55% 55% 46% 48%;background:linear-gradient(145deg,#c0e58c 0%,#8abd68 68%,#629a58 100%);box-shadow:inset -2px -2px 0 rgba(41,91,51,.1),inset 2px 2px 0 rgba(244,255,205,.3)}
+.scene-wrap .water-frog .frog-eye{position:absolute;z-index:5;top:3px;width:14px;height:16px;border-radius:52% 52% 48% 48%;background:radial-gradient(circle at 48% 46%,#20392a 0 2.5px,#d9e99e 3px 5px,#80b45f 5.5px 100%);box-shadow:0 0 0 1px rgba(70,118,62,.55),inset 1px 1px 0 rgba(245,255,213,.38)}
+.scene-wrap .water-frog .frog-eye:after{content:"";position:absolute;left:3px;top:2px;width:3px;height:3px;border-radius:50%;background:rgba(255,255,235,.9)}
+.scene-wrap .water-frog .eye-left{left:40px}
+.scene-wrap .water-frog .eye-right{left:59px}
+.scene-wrap .water-frog .frog-mouth{position:absolute;z-index:6;left:61px;top:35px;width:18px;height:6px;border-bottom:1.5px solid rgba(48,87,47,.88);border-radius:0 0 65% 50%;transform:rotate(-2deg)}
+.scene-wrap .water-frog:after{content:"";position:absolute;z-index:-1;left:4px;bottom:-4px;width:82px;height:13px;border-top:2px solid rgba(235,255,246,.55);border-radius:50%}
+@keyframes frog-drift{from{translate:0 0}to{translate:4px -2px}}
