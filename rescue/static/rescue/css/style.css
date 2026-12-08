@@ -678,3 +678,129 @@ dialog .close{
   );
   background:linear-gradient(155deg,rgba(255,222,190,.32),rgba(255,222,190,.08) 48%,transparent 82%);
 }
+
+
+/* Otter anatomy rebuild — align all features to a single compact swimming silhouette. */
+.scene-wrap .scene-otter{
+  position:absolute;
+  left:31%;
+  top:30%;
+  width:260px;
+  height:205px;
+  z-index:5;
+  filter:drop-shadow(0 5px 3px rgba(35,76,69,.18));
+}
+.scene-wrap .scene-otter .otter-tail{
+  position:absolute;
+  z-index:1;
+  left:151px;
+  top:119px;
+  width:96px;
+  height:43px;
+  border-radius:38% 82% 82% 38%;
+  background:linear-gradient(155deg,#a77a57 0%,#8c6144 43%,#6d4935 78%,#53382b 100%);
+  clip-path:polygon(0 23%,9% 8%,24% 5%,40% 12%,58% 27%,75% 39%,91% 46%,100% 50%,94% 61%,78% 70%,60% 79%,42% 89%,25% 96%,10% 88%,0 75%);
+  transform:rotate(7deg);
+  filter:drop-shadow(0 2px 2px rgba(48,31,22,.22));
+}
+.scene-wrap .scene-otter .otter-tail:after{
+  content:"";
+  position:absolute;
+  inset:5px 7px 6px 8px;
+  clip-path:inherit;
+  background:linear-gradient(155deg,rgba(255,225,194,.36),rgba(255,225,194,.08) 58%,transparent 86%);
+}
+.scene-wrap .scene-otter .scene-body{
+  left:25px;
+  top:76px;
+  width:165px;
+  height:96px;
+  border-radius:54% 48% 45% 48%;
+  z-index:2;
+  background:linear-gradient(145deg,#a07855 0%,#80563d 46%,#62412f 100%);
+  box-shadow:inset -8px -8px 0 rgba(44,27,20,.13),inset 6px 5px 0 rgba(255,255,255,.13);
+}
+.scene-wrap .scene-otter .otter-belly{
+  left:60px;
+  top:104px;
+  width:96px;
+  height:63px;
+  z-index:3;
+  border-radius:52% 48% 48% 48%;
+  background:linear-gradient(145deg,#f5dfc7 0%,#e5c5a6 78%,#d2a986 100%);
+}
+.scene-wrap .scene-otter .scene-head{
+  left:36px;
+  top:17px;
+  width:138px;
+  height:124px;
+  z-index:4;
+  border-radius:49% 51% 48% 47%;
+  background:linear-gradient(145deg,#ae805d 0%,#906548 68%,#744d38 100%);
+}
+.scene-wrap .scene-otter .otter-ear{
+  top:5px;
+  width:39px;
+  height:40px;
+  z-index:3;
+  border-radius:50%;
+  background:linear-gradient(145deg,#986d4e,#69452f);
+  box-shadow:inset 3px 3px 0 rgba(255,255,255,.14);
+}
+.scene-wrap .scene-otter .otter-ear:after{
+  inset:9px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#e5b8a0,#c98772);
+  opacity:1;
+}
+.scene-wrap .scene-otter .otter-ear.left{left:48px}
+.scene-wrap .scene-otter .otter-ear.right{left:132px}
+.scene-wrap .scene-otter .otter-eye{
+  top:52px;
+}
+.scene-wrap .scene-otter .otter-eye.left{left:35px}
+.scene-wrap .scene-otter .otter-eye.right{right:35px}
+.scene-wrap .scene-otter .otter-muzzle{
+  left:65px;
+  top:88px;
+  width:81px;
+  height:49px;
+  z-index:5;
+  border-radius:52% 52% 48% 48%;
+  background:linear-gradient(145deg,#f7e4cf,#e7c7a7);
+}
+.scene-wrap .scene-otter .otter-nose{left:33px;top:2px}
+.scene-wrap .scene-otter .otter-mouth{left:37px;top:15px}
+.scene-wrap .scene-otter .otter-whiskers{
+  top:28px;
+  width:38px;
+  height:13px;
+  z-index:7;
+  border-top:1.5px solid rgba(93,62,46,.75);
+}
+.scene-wrap .scene-otter .otter-whiskers.left{
+  left:-27px;
+  right:auto;
+  transform:rotate(7deg);
+}
+.scene-wrap .scene-otter .otter-whiskers.right{
+  right:-27px;
+  left:auto;
+  transform:scaleX(-1) rotate(7deg);
+}
+.scene-wrap .scene-otter .otter-whiskers:before,
+.scene-wrap .scene-otter .otter-whiskers:after{
+  left:1px;
+  width:36px;
+  border-top:1.5px solid rgba(93,62,46,.62);
+}
+.scene-wrap .scene-otter .otter-whiskers:before{top:5px;transform:rotate(10deg)}
+.scene-wrap .scene-otter .otter-whiskers:after{top:10px;transform:rotate(-9deg)}
+.scene-wrap .scene-otter .otter-paw{
+  top:139px;
+  width:39px;
+  height:30px;
+  z-index:6;
+}
+.scene-wrap .scene-otter .otter-paw.left{left:54px;transform:rotate(-9deg)}
+.scene-wrap .scene-otter .otter-paw.right{left:137px;transform:rotate(9deg)}
