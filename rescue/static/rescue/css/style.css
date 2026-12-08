@@ -927,5 +927,5 @@ dialog .close{
 /* Frog floating at the waterline: eyes, head and upper body stay visible above the surface. */
 .scene-wrap .water-frog{top:266px!important;overflow:visible}
 .scene-wrap .water-frog .frog-head{top:14px!important}
-.scene-wrap .water-frog .frog-eye{top:3px!important}
+.scene-wrap .water-frog .frog-eye{top:17px!important}
 .scene-wrap .water-frog .frog-mouth{top:35px!important}
