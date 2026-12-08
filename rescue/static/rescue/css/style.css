@@ -265,22 +265,35 @@ form.setup-form{display:flex;flex-direction:column;gap:16px;width:100%;margin:0}
 }
 .scene-wrap .otter-whiskers{
   position:absolute;
-  z-index:2;
-  left:8px;
-  top:26px;
-  width:20px;
-  height:9px;
-  border-top:1.5px solid rgba(100,66,48,.65);
+  z-index:6;
+  top:29px;
+  width:26px;
+  height:12px;
+  border-top:1.6px solid rgba(100,66,48,.72);
+}
+.scene-wrap .otter-whiskers.left{
+  left:-13px;
   transform:rotate(10deg);
 }
+.scene-wrap .otter-whiskers.right{
+  right:-13px;
+  transform:scaleX(-1) rotate(10deg);
+}
+.scene-wrap .otter-whiskers:before,
 .scene-wrap .otter-whiskers:after{
   content:"";
   position:absolute;
   left:2px;
-  top:5px;
-  width:21px;
-  border-top:1.5px solid rgba(100,66,48,.55);
-  transform:rotate(-15deg);
+  width:24px;
+  border-top:1.6px solid rgba(100,66,48,.62);
+}
+.scene-wrap .otter-whiskers:before{
+  top:4px;
+  transform:rotate(12deg);
+}
+.scene-wrap .otter-whiskers:after{
+  top:8px;
+  transform:rotate(-12deg);
 }
 .scene-wrap .otter-paw{
   position:absolute;
@@ -380,4 +393,47 @@ dialog .close{
 }
 .scene-wrap .scene-lily{
   text-shadow:0 3px 0 rgba(20,105,88,.17);
+}
+
+
+/* Baby Otter anatomy alignment — ears, balanced whiskers, front paws and visible tail. */
+.scene-wrap .otter-ear{
+  top:8px;
+  width:42px;
+  height:42px;
+}
+.scene-wrap .otter-ear.left{left:49px}
+.scene-wrap .otter-ear.right{left:125px}
+.scene-wrap .otter-tail{
+  z-index:1;
+  left:164px;
+  top:113px;
+  width:94px;
+  height:48px;
+  border-radius:35% 78% 78% 35%;
+  background:linear-gradient(145deg,#9b6b49 0%,#755039 58%,#58382b 100%);
+  transform:rotate(-12deg);
+}
+.scene-wrap .otter-tail:after{
+  content:"";
+  position:absolute;
+  inset:7px 9px 8px 12px;
+  border-radius:35% 75% 75% 35%;
+  background:linear-gradient(160deg,rgba(255,220,185,.22),transparent 68%);
+}
+.scene-wrap .otter-paw{
+  top:138px;
+  width:38px;
+  height:29px;
+}
+.scene-wrap .otter-paw.left{
+  left:74px;
+  transform:rotate(-8deg);
+}
+.scene-wrap .otter-paw.right{
+  left:127px;
+  transform:rotate(8deg);
+}
+.scene-wrap .scene-lily.lily-b{
+  top:73%;
 }
