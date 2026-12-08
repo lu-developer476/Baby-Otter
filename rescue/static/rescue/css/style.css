@@ -396,48 +396,6 @@ dialog .close{
 }
 
 
-/* Baby Otter anatomy alignment — ears, balanced whiskers, front paws and visible tail. */
-.scene-wrap .otter-ear{
-  top:8px;
-  width:42px;
-  height:42px;
-}
-.scene-wrap .otter-ear.left{left:49px}
-.scene-wrap .otter-ear.right{left:125px}
-.scene-wrap .otter-tail{
-  z-index:1;
-  left:164px;
-  top:113px;
-  width:94px;
-  height:48px;
-  border-radius:35% 78% 78% 35%;
-  background:linear-gradient(145deg,#9b6b49 0%,#755039 58%,#58382b 100%);
-  transform:rotate(-12deg);
-}
-.scene-wrap .otter-tail:after{
-  content:"";
-  position:absolute;
-  inset:7px 9px 8px 12px;
-  border-radius:35% 75% 75% 35%;
-  background:linear-gradient(160deg,rgba(255,220,185,.22),transparent 68%);
-}
-.scene-wrap .otter-paw{
-  top:138px;
-  width:38px;
-  height:29px;
-}
-.scene-wrap .otter-paw.left{
-  left:74px;
-  transform:rotate(-8deg);
-}
-.scene-wrap .otter-paw.right{
-  left:127px;
-  transform:rotate(8deg);
-}
-.scene-wrap .scene-lily.lily-b{
-  top:73%;
-}
-
 /* Wetland details — lily pads, blossoms and tiny fish around the otter. */
 .scene-wrap .river .water-lily{
   position:absolute;
@@ -643,48 +601,12 @@ dialog .close{
 .scene-wrap .scene-otter{z-index:4}
 
 
-/* Character placement — lower the otter into the shallower wetland channel. */
-.scene-wrap .scene-otter{
-  top:38%;
-  left:35%;
-}
 
-/* Tail correction — attach a tapered, muscular tail directly to the rear of the body. */
-.scene-wrap .scene-otter .otter-tail{
-  z-index:1;
-  left:142px;
-  top:122px;
-  width:108px;
-  height:43px;
-  border-radius:30% 82% 82% 30%;
-  background:linear-gradient(155deg,#a77956 0%,#8d6244 38%,#704a35 76%,#523729 100%);
-  clip-path:polygon(
-    0 18%,9% 6%,22% 4%,38% 11%,55% 22%,72% 34%,88% 43%,
-    97% 48%,100% 53%,97% 59%,88% 65%,72% 72%,56% 80%,
-    38% 90%,22% 96%,9% 88%,0 76%
-  );
-  transform:rotate(9deg);
-  filter:drop-shadow(0 3px 2px rgba(49,31,22,.2));
-}
-.scene-wrap .scene-otter .otter-tail:after{
-  content:"";
-  position:absolute;
-  inset:5px 8px 6px 10px;
-  border-radius:inherit;
-  clip-path:polygon(
-    0 18%,9% 6%,22% 4%,38% 11%,55% 22%,72% 34%,88% 43%,
-    97% 48%,100% 53%,97% 59%,88% 65%,72% 72%,56% 80%,
-    38% 90%,22% 96%,9% 88%,0 76%
-  );
-  background:linear-gradient(155deg,rgba(255,222,190,.32),rgba(255,222,190,.08) 48%,transparent 82%);
-}
-
-
-/* Otter anatomy rebuild — align all features to a single compact swimming silhouette. */
+/* Swimming composition — align the otter with the wetland waterline. */
 .scene-wrap .scene-otter{
   position:absolute;
-  left:31%;
-  top:30%;
+  left:34%;
+  top:37%;
   width:260px;
   height:205px;
   z-index:5;
@@ -753,11 +675,9 @@ dialog .close{
   background:linear-gradient(145deg,#e5b8a0,#c98772);
   opacity:1;
 }
-.scene-wrap .scene-otter .otter-ear.left{left:48px}
-.scene-wrap .scene-otter .otter-ear.right{left:132px}
-.scene-wrap .scene-otter .otter-eye{
-  top:52px;
-}
+.scene-wrap .scene-otter .otter-ear.left{left:44px}
+.scene-wrap .scene-otter .otter-ear.right{left:126px}
+.scene-wrap .scene-otter .otter-eye{top:52px}
 .scene-wrap .scene-otter .otter-eye.left{left:35px}
 .scene-wrap .scene-otter .otter-eye.right{right:35px}
 .scene-wrap .scene-otter .otter-muzzle{
@@ -804,3 +724,148 @@ dialog .close{
 }
 .scene-wrap .scene-otter .otter-paw.left{left:54px;transform:rotate(-9deg)}
 .scene-wrap .scene-otter .otter-paw.right{left:137px;transform:rotate(9deg)}
+
+.scene-wrap .water-foreground{
+  position:absolute;
+  z-index:6;
+  left:0;
+  right:0;
+  bottom:0;
+  height:166px;
+  overflow:hidden;
+  clip-path:polygon(0 13%,10% 10%,20% 14%,30% 11%,40% 13%,50% 9%,61% 12%,71% 10%,82% 13%,93% 9%,100% 12%,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(154,235,219,.34) 0%,rgba(67,188,183,.23) 44%,rgba(28,135,151,.19) 100%);
+  pointer-events:none;
+}
+.scene-wrap .water-foreground:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(169deg,transparent 0 22px,rgba(238,255,247,.16) 23px 25px,transparent 26px 49px),
+    radial-gradient(ellipse 90px 12px at 30% 12%,rgba(243,255,247,.33),transparent 75%),
+    radial-gradient(ellipse 105px 13px at 74% 30%,rgba(238,255,247,.24),transparent 75%);
+}
+.scene-wrap .water-foreground:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:20px;
+  background:linear-gradient(180deg,rgba(244,255,247,.38),rgba(203,250,234,.08),transparent);
+}
+.scene-wrap .reeds,.scene-wrap .grass{z-index:8}
+
+.scene-wrap .sky-flock{
+  position:absolute;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:rgba(48,88,91,.82);
+  pointer-events:none;
+  animation:otter-sky-flock 18s ease-in-out infinite alternate;
+}
+.scene-wrap .sky-flock i{
+  position:relative;
+  display:block;
+  width:16px;
+  height:11px;
+}
+.scene-wrap .sky-flock i:before,
+.scene-wrap .sky-flock i:after{
+  content:"";
+  position:absolute;
+  top:4px;
+  width:10px;
+  height:6px;
+  border-top:2px solid currentColor;
+  border-radius:100% 100% 0 0;
+}
+.scene-wrap .sky-flock i:before{left:0;transform:rotate(22deg)}
+.scene-wrap .sky-flock i:after{right:0;transform:rotate(-22deg)}
+.scene-wrap .sky-flock i:nth-child(2){translate:0 4px;scale:.82}
+.scene-wrap .sky-flock i:nth-child(3){translate:0 -2px;scale:.72}
+.scene-wrap .sky-flock.flock-one{left:13%;top:106px}
+.scene-wrap .sky-flock.flock-two{left:60%;top:138px;scale:.78;animation-delay:-9s}
+@keyframes otter-sky-flock{
+  from{translate:0 0}
+  to{translate:14px -4px}
+}
+
+/* A little marsh frog rests at the edge of the water. */
+.scene-wrap .water-frog{
+  position:absolute;
+  z-index:7;
+  left:68%;
+  top:386px;
+  width:46px;
+  height:26px;
+  filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));
+  animation:frog-drift 7s ease-in-out infinite alternate;
+}
+.scene-wrap .water-frog:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:-4px;
+  bottom:-5px;
+  width:55px;
+  height:13px;
+  border-top:2px solid rgba(235,255,246,.55);
+  border-radius:50%;
+}
+.scene-wrap .water-frog .frog-body{
+  position:absolute;
+  left:8px;
+  top:11px;
+  width:29px;
+  height:14px;
+  border-radius:55% 55% 50% 50%;
+  background:linear-gradient(145deg,#93c978,#548f59);
+}
+.scene-wrap .water-frog .frog-head{
+  position:absolute;
+  left:9px;
+  top:3px;
+  width:27px;
+  height:17px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#a8d780,#6ca45e);
+}
+.scene-wrap .water-frog .frog-eye{
+  position:absolute;
+  z-index:2;
+  top:1px;
+  width:8px;
+  height:9px;
+  border-radius:50%;
+  background:#b7df84;
+}
+.scene-wrap .water-frog .frog-eye:after{
+  content:"";
+  position:absolute;
+  left:3px;
+  top:3px;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#253b31;
+}
+.scene-wrap .water-frog .eye-left{left:13px}
+.scene-wrap .water-frog .eye-right{left:26px}
+.scene-wrap .water-frog .frog-leg{
+  position:absolute;
+  left:1px;
+  top:18px;
+  width:14px;
+  height:7px;
+  border-radius:50%;
+  background:#6d9f5f;
+}
+.scene-wrap .water-frog .leg-right{left:31px}
+@keyframes frog-drift{
+  from{translate:0 0}
+  to{translate:3px -2px}
+}
