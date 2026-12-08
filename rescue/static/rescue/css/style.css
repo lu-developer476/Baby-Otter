@@ -526,3 +526,41 @@ dialog .close{
   left:15%;
   top:52%;
 }
+
+
+/* Scenic replacement — low marsh banks, willow clumps and wetland reeds. */
+.scene-wrap .hills{
+  z-index:0;
+  border-radius:0;
+  background:
+    radial-gradient(ellipse 34px 23px at 12% 55%,#5b9c79 0 65%,transparent 68%),
+    radial-gradient(ellipse 42px 29px at 23% 48%,#70b58a 0 65%,transparent 68%),
+    radial-gradient(ellipse 31px 24px at 38% 56%,#4f9474 0 65%,transparent 68%),
+    radial-gradient(ellipse 39px 26px at 70% 49%,#68ae85 0 65%,transparent 68%),
+    radial-gradient(ellipse 32px 24px at 84% 54%,#4f9674 0 65%,transparent 68%),
+    linear-gradient(180deg,#a9d6a5 0%,#82c39a 65%,#5cae91 100%);
+}
+.scene-wrap .h1{
+  left:-8%;
+  top:178px;
+  width:116%;
+  height:183px;
+  clip-path:polygon(0 49%,8% 43%,17% 46%,25% 34%,34% 39%,43% 29%,53% 37%,62% 31%,72% 41%,82% 34%,92% 42%,100% 37%,100% 100%,0 100%);
+}
+.scene-wrap .h2{
+  left:22%;
+  right:auto;
+  top:205px;
+  width:91%;
+  height:154px;
+  clip-path:polygon(0 48%,9% 39%,18% 44%,28% 33%,38% 42%,48% 29%,58% 39%,68% 31%,78% 42%,89% 35%,100% 46%,100% 100%,0 100%);
+  background:
+    radial-gradient(ellipse 25px 20px at 24% 47%,#438c70 0 65%,transparent 68%),
+    radial-gradient(ellipse 34px 26px at 37% 39%,#5ba77f 0 65%,transparent 68%),
+    radial-gradient(ellipse 27px 22px at 52% 47%,#438c70 0 65%,transparent 68%),
+    radial-gradient(ellipse 33px 25px at 72% 42%,#5aa47c 0 65%,transparent 68%),
+    linear-gradient(180deg,#83c39a 0%,#5eaa8b 100%);
+}
+.scene-wrap .river{z-index:1}
+.scene-wrap .reeds{z-index:2}
+.scene-wrap .scene-otter{z-index:3}
