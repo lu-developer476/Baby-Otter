@@ -641,3 +641,40 @@ dialog .close{
 .scene-wrap .reeds.left{left:25px;transform:skew(-8deg)}
 .scene-wrap .reeds.right{right:19px;transform:scaleX(-1) skew(-8deg)}
 .scene-wrap .scene-otter{z-index:4}
+
+
+/* Character placement — lower the otter into the shallower wetland channel. */
+.scene-wrap .scene-otter{
+  top:38%;
+  left:35%;
+}
+
+/* Tail correction — attach a tapered, muscular tail directly to the rear of the body. */
+.scene-wrap .scene-otter .otter-tail{
+  z-index:1;
+  left:142px;
+  top:122px;
+  width:108px;
+  height:43px;
+  border-radius:30% 82% 82% 30%;
+  background:linear-gradient(155deg,#a77956 0%,#8d6244 38%,#704a35 76%,#523729 100%);
+  clip-path:polygon(
+    0 18%,9% 6%,22% 4%,38% 11%,55% 22%,72% 34%,88% 43%,
+    97% 48%,100% 53%,97% 59%,88% 65%,72% 72%,56% 80%,
+    38% 90%,22% 96%,9% 88%,0 76%
+  );
+  transform:rotate(9deg);
+  filter:drop-shadow(0 3px 2px rgba(49,31,22,.2));
+}
+.scene-wrap .scene-otter .otter-tail:after{
+  content:"";
+  position:absolute;
+  inset:5px 8px 6px 10px;
+  border-radius:inherit;
+  clip-path:polygon(
+    0 18%,9% 6%,22% 4%,38% 11%,55% 22%,72% 34%,88% 43%,
+    97% 48%,100% 53%,97% 59%,88% 65%,72% 72%,56% 80%,
+    38% 90%,22% 96%,9% 88%,0 76%
+  );
+  background:linear-gradient(155deg,rgba(255,222,190,.32),rgba(255,222,190,.08) 48%,transparent 82%);
+}
