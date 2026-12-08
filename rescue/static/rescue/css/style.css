@@ -520,3 +520,9 @@ dialog .close{
   from{translate:-3px 0}
   to{translate:5px -2px}
 }
+
+/* Keep the flower outside the clipped lily-pad silhouette. */
+.scene-wrap .river .water-flower.flower-left{
+  left:15%;
+  top:52%;
+}
