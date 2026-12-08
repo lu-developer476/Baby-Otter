@@ -900,7 +900,7 @@ dialog .close{
 
 
 /* Frog fully in the marsh water: only its complete head is visible. */
-.scene-wrap .water-frog{top:296px!important;z-index:5!important;height:58px}
+.scene-wrap .water-frog{top:304px!important;z-index:5!important;height:58px}
 .scene-wrap .water-frog .frog-hind-thigh,
 .scene-wrap .water-frog .frog-hind-shin,
 .scene-wrap .water-frog .frog-front-leg,
