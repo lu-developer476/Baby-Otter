@@ -659,38 +659,6 @@ dialog .close{
 }
 .scene-wrap .scene-otter .otter-nose{left:33px;top:2px}
 .scene-wrap .scene-otter .otter-mouth{left:37px;top:15px}
-/* Whiskers grow from separate points inside the cream muzzle and fan outward. */
-.scene-wrap .scene-otter .otter-whisker-fan{
-  position:absolute;
-  top:0;
-  width:40px;
-  height:49px;
-  z-index:7;
-  display:block;
-  pointer-events:none;
-}
-.scene-wrap .scene-otter .otter-whisker-fan.left{left:-16px;right:auto}
-.scene-wrap .scene-otter .otter-whisker-fan.right{right:-16px;left:auto}
-.scene-wrap .scene-otter .otter-whisker-fan i{
-  position:absolute;
-  display:block;
-  width:40px;
-  height:0;
-  border:0;
-  border-top:1.5px solid rgba(77,54,42,.88);
-}
-.scene-wrap .scene-otter .otter-whisker-fan.left i{right:0;transform-origin:right center}
-.scene-wrap .scene-otter .otter-whisker-fan.right i{left:0;transform-origin:left center}
-.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(1){top:8px;transform:rotate(22deg)}
-.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(2){top:16px;transform:rotate(11deg)}
-.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(3){top:24px;transform:rotate(0)}
-.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(4){top:32px;transform:rotate(-11deg)}
-.scene-wrap .scene-otter .otter-whisker-fan.left i:nth-child(5){top:40px;transform:rotate(-22deg)}
-.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(1){top:8px;transform:rotate(-22deg)}
-.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(2){top:16px;transform:rotate(-11deg)}
-.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(3){top:24px;transform:rotate(0)}
-.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(4){top:32px;transform:rotate(11deg)}
-.scene-wrap .scene-otter .otter-whisker-fan.right i:nth-child(5){top:40px;transform:rotate(22deg)}
 .scene-wrap .scene-otter .otter-paw{
   top:139px;
   width:39px;
@@ -925,7 +893,7 @@ dialog .close{
 
 
 /* Frog floating at the waterline: eyes, head and upper body stay visible above the surface. */
-.scene-wrap .water-frog{top:266px!important;overflow:visible}
+.scene-wrap .water-frog{top:302px!important;overflow:visible}
 .scene-wrap .water-frog .frog-head{top:14px!important}
 .scene-wrap .water-frog .frog-eye{top:17px!important}
 .scene-wrap .water-frog .frog-mouth{top:35px!important}
