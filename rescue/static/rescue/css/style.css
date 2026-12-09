@@ -912,13 +912,12 @@ dialog .close{
 .scene-wrap .c1{animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate!important}
 .scene-wrap .c2{animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate!important}
 
-
-/* Redesigned marsh frog: exactly the upper half of its head remains above the waterline. */
+/* Frog fully in open water: the water surface covers the lower half of its head. */
 .scene-wrap .water-frog{
   position:absolute;
   z-index:5;
-  left:82%!important;
-  top:310px!important;
+  left:76%!important;
+  top:307px!important;
   width:72px;
   height:36px;
   overflow:visible;
