@@ -32,7 +32,7 @@ body{background:var(--cream);color:var(--ink);font-family:Nunito,sans-serif}
 .scene-wrap .cloud{position:absolute;background:#fffdf5;width:85px;height:23px;border-radius:30px}
 .scene-wrap .cloud:before,.scene-wrap .cloud:after{content:'';position:absolute;border-radius:50%;background:inherit}
 .scene-wrap .cloud:before{width:34px;height:34px;left:16px;top:-15px}.scene-wrap .cloud:after{width:25px;height:25px;left:45px;top:-9px}
-.scene-wrap .c1{top:83px;left:75px}.scene-wrap .c2{top:140px;right:24px;transform:scale(.7)}
+.scene-wrap .c1{top:83px;left:75px;animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate}.scene-wrap .c2{top:140px;right:24px;transform:scale(.7);animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate}
 .scene-wrap .hills{position:absolute;border-radius:50% 50% 0 0;background:#a1d8b3;width:380px;height:160px;top:188px}
 .scene-wrap .h1{left:-90px}.scene-wrap .h2{right:-110px;background:#88ca9a;height:130px;top:215px}
 .scene-wrap .river{position:absolute;left:0;right:0;bottom:0;height:225px;background:#44bbcf;clip-path:polygon(14% 0,80% 0,100% 100%,0 100%)}
@@ -826,18 +826,22 @@ dialog .close{
   border-bottom:1.3px solid #b77b46;
   transform:rotate(-20deg);
 }
-.scene-wrap .sky-flock .flock-bird:nth-child(2){translate:0 7px;scale:.88}
-.scene-wrap .sky-flock .flock-bird:nth-child(3){translate:0 -3px;scale:.76}
-.scene-wrap .sky-flock.flock-one{left:18%;top:88px;animation:flock-glide 9s ease-in-out infinite alternate}
-.scene-wrap .sky-flock.flock-two{left:61%;top:68px;scale:.8;animation:flock-glide 11s ease-in-out -4s infinite alternate}
-@keyframes flock-glide{from{translate:-14px 0}to{translate:26px -7px}}
+.scene-wrap .sky-flock .flock-bird:nth-child(1){translate:0 12px;scale:.78}
+.scene-wrap .sky-flock .flock-bird:nth-child(2){translate:0 7px;scale:.86}
+.scene-wrap .sky-flock .flock-bird:nth-child(3){translate:0 2px;scale:.94}
+.scene-wrap .sky-flock .flock-bird:nth-child(4){translate:0 0;scale:1}
+.scene-wrap .sky-flock .flock-bird:nth-child(5){translate:0 7px;scale:.86}
+.scene-wrap .sky-flock .flock-bird:nth-child(6){translate:0 13px;scale:.78}
+.scene-wrap .sky-flock.flock-one{left:15%;top:80px}
+.scene-wrap .sky-flock.solo-one{top:128px;scale:.76}
+.scene-wrap .sky-flock.solo-two{top:205px;scale:.7}
 @keyframes bird-flight-flap{
   from{transform:rotate(-43deg) scaleY(.82)}
   to{transform:rotate(-13deg) scaleY(1.08)}
 }
 
 /* Marsh frog floating at the waterline: eyes and head above the surface, torso and folded limbs below. */
-.scene-wrap .water-frog{position:absolute;z-index:5;left:65%;top:286px;width:91px;height:58px;filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));animation:frog-drift 7s ease-in-out infinite alternate}
+.scene-wrap .water-frog{position:absolute;z-index:5;left:78%;top:286px;width:91px;height:58px;filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));animation:frog-drift 7s ease-in-out infinite alternate}
 .scene-wrap .water-frog .frog-hind-thigh{position:absolute;z-index:1;width:30px;height:22px;border-radius:62% 48% 52% 48%;background:linear-gradient(145deg,#b4df83 0%,#83bb68 58%,#5a9454 100%);box-shadow:inset -2px -2px 0 rgba(37,94,53,.12),inset 2px 2px 0 rgba(236,255,188,.3)}
 .scene-wrap .water-frog .hind-far{left:4px;top:27px;transform:rotate(-22deg) scale(.94);opacity:.9}
 .scene-wrap .water-frog .hind-near{left:1px;top:30px;transform:rotate(12deg)}
@@ -870,12 +874,18 @@ dialog .close{
 }
 .scene-wrap .river .fish-left{animation-delay:-2s!important}
 .scene-wrap .river .fish-right{animation-delay:-13s!important}
-.scene-wrap .sky-flock{
-  left:-175px;right:auto;
-  animation:scene-flock-cycle 25s linear infinite!important;
+.scene-wrap .sky-flock.flock-one{
+  left:-320px;right:auto;
+  animation:scene-flock-cycle 27s linear infinite!important;
   will-change:left;
 }
-.scene-wrap .sky-flock.flock-two{animation-delay:-12.5s!important}
+.scene-wrap .sky-flock.solo-bird{
+  left:-65px;right:auto;
+  animation:solo-bird-flight 22s linear infinite!important;
+  will-change:left;
+}
+.scene-wrap .sky-flock.solo-one{animation-delay:-5s!important}
+.scene-wrap .sky-flock.solo-two{animation-delay:-14s!important}
 @keyframes scene-creature-cycle{
   0%{left:-48px}
   12%{left:22%}
@@ -884,11 +894,15 @@ dialog .close{
   100%{left:calc(100% + 55px)}
 }
 @keyframes scene-flock-cycle{
-  0%{left:-175px}
-  12%{left:19%}
-  33%{left:19%}
-  79%{left:calc(100% + 175px)}
-  100%{left:calc(100% + 175px)}
+  0%{left:-320px}
+  12%{left:15%}
+  35%{left:15%}
+  80%{left:calc(100% + 320px)}
+  100%{left:calc(100% + 320px)}
+}
+@keyframes solo-bird-flight{
+  from{left:-65px}
+  to{left:calc(100% + 65px)}
 }
 
 
@@ -909,3 +923,28 @@ dialog .close{
 .scene-wrap .water-frog .frog-head{top:0!important;z-index:4!important}
 .scene-wrap .water-frog .frog-eye{top:3px!important}
 .scene-wrap .water-frog .frog-mouth{top:21px!important}
+
+
+/* Moving clouds and light wind strokes across the title-scene sky. */
+.scene-wrap .scene-breeze{
+  position:absolute;z-index:1;width:62px;height:29px;pointer-events:none;
+  opacity:0;animation:scene-breeze-drift 7.8s ease-in-out infinite;
+}
+.scene-wrap .scene-breeze i{
+  position:absolute;display:block;height:8px;border-top:2px solid rgba(255,255,255,.82);
+  border-radius:60%;filter:drop-shadow(0 1px 1px rgba(45,97,92,.14));
+}
+.scene-wrap .scene-breeze i:nth-child(1){left:0;top:2px;width:56px}
+.scene-wrap .scene-breeze i:nth-child(2){left:9px;top:10px;width:41px}
+.scene-wrap .scene-breeze i:nth-child(3){left:23px;top:18px;width:25px}
+.scene-wrap .breeze-one{left:32%;top:119px}
+.scene-wrap .breeze-two{right:31%;top:166px;scale:.78;animation-delay:-3.9s}
+@keyframes scene-cloud-drift{
+  from{translate:-6px 0}
+  to{translate:13px -5px}
+}
+@keyframes scene-breeze-drift{
+  0%,100%{translate:-8px 0;opacity:0}
+  18%,82%{opacity:.62}
+  50%{translate:16px -3px;opacity:.8}
+}
