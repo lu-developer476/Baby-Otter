@@ -840,31 +840,6 @@ dialog .close{
   to{transform:rotate(-13deg) scaleY(1.08)}
 }
 
-/* Marsh frog floating at the waterline: eyes and head above the surface, torso and folded limbs below. */
-.scene-wrap .water-frog{position:absolute;z-index:5;left:78%;top:286px;width:91px;height:58px;filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));animation:frog-drift 7s ease-in-out infinite alternate}
-.scene-wrap .water-frog .frog-hind-thigh{position:absolute;z-index:1;width:30px;height:22px;border-radius:62% 48% 52% 48%;background:linear-gradient(145deg,#b4df83 0%,#83bb68 58%,#5a9454 100%);box-shadow:inset -2px -2px 0 rgba(37,94,53,.12),inset 2px 2px 0 rgba(236,255,188,.3)}
-.scene-wrap .water-frog .hind-far{left:4px;top:27px;transform:rotate(-22deg) scale(.94);opacity:.9}
-.scene-wrap .water-frog .hind-near{left:1px;top:30px;transform:rotate(12deg)}
-.scene-wrap .water-frog .frog-hind-shin{position:absolute;z-index:1;width:23px;height:6px;border-radius:5px;background:linear-gradient(90deg,#659b59,#a5cf71);transform-origin:left center}
-.scene-wrap .water-frog .hind-far.frog-hind-shin{left:3px;top:43px;transform:rotate(18deg)}
-.scene-wrap .water-frog .hind-near.frog-hind-shin{left:1px;top:47px;transform:rotate(5deg)}
-.scene-wrap .water-frog .frog-hind-shin:after{content:"";position:absolute;left:-8px;top:-3px;width:14px;height:9px;border-radius:70% 35% 65% 45%;background:#77aa60;box-shadow:3px 4px 0 -2px #d5e99a,7px 3px 0 -2px #d5e99a,11px 1px 0 -2px #d5e99a}
-.scene-wrap .water-frog .frog-front-leg{position:absolute;z-index:3;width:6px;height:18px;border-radius:5px;background:linear-gradient(90deg,#609456,#a7cf70);transform-origin:top center}
-.scene-wrap .water-frog .front-far{left:57px;top:37px;transform:rotate(-7deg);opacity:.92}
-.scene-wrap .water-frog .front-near{left:68px;top:37px;transform:rotate(9deg)}
-.scene-wrap .water-frog .frog-front-leg:after{content:"";position:absolute;left:-6px;bottom:-2px;width:17px;height:7px;border-radius:55% 45% 65% 35%;background:#83b765;box-shadow:3px 3px 0 -2px #d5e99a,8px 2px 0 -2px #d5e99a,13px 0 0 -2px #d5e99a}
-.scene-wrap .water-frog .frog-body{position:absolute;z-index:2;left:17px;top:24px;width:53px;height:29px;border-radius:58% 52% 48% 48%;background:linear-gradient(145deg,#b2df80 0%,#7fba65 58%,#4f8c56 100%);box-shadow:inset -3px -3px 0 rgba(37,94,53,.12),inset 3px 2px 0 rgba(236,255,188,.3)}
-.scene-wrap .water-frog .frog-throat{position:absolute;z-index:4;left:59px;top:34px;width:23px;height:15px;border-radius:48% 50% 52% 48%;background:linear-gradient(145deg,#d9eaa5,#a6ce76)}
-.scene-wrap .water-frog .frog-head{position:absolute;z-index:4;left:35px;top:14px;width:46px;height:28px;border-radius:55% 55% 46% 48%;background:linear-gradient(145deg,#c0e58c 0%,#8abd68 68%,#629a58 100%);box-shadow:inset -2px -2px 0 rgba(41,91,51,.1),inset 2px 2px 0 rgba(244,255,205,.3)}
-.scene-wrap .water-frog .frog-eye{position:absolute;z-index:5;top:3px;width:14px;height:16px;border-radius:52% 52% 48% 48%;background:radial-gradient(circle at 48% 46%,#20392a 0 2.5px,#d9e99e 3px 5px,#80b45f 5.5px 100%);box-shadow:0 0 0 1px rgba(70,118,62,.55),inset 1px 1px 0 rgba(245,255,213,.38)}
-.scene-wrap .water-frog .frog-eye:after{content:"";position:absolute;left:3px;top:2px;width:3px;height:3px;border-radius:50%;background:rgba(255,255,235,.9)}
-.scene-wrap .water-frog .eye-left{left:40px}
-.scene-wrap .water-frog .eye-right{left:59px}
-.scene-wrap .water-frog .frog-mouth{position:absolute;z-index:6;left:61px;top:35px;width:18px;height:6px;border-bottom:1.5px solid rgba(48,87,47,.88);border-radius:0 0 65% 50%;transform:rotate(-2deg)}
-.scene-wrap .water-frog:after{content:"";position:absolute;z-index:-1;left:4px;bottom:-4px;width:82px;height:13px;border-top:2px solid rgba(235,255,246,.55);border-radius:50%}
-@keyframes frog-drift{from{translate:0 0}to{translate:4px -2px}}
-
-
 /* Independent wildlife cycles: enter from the left, pause, cross, leave, then repeat. */
 .scene-wrap{overflow:hidden}
 .scene-wrap .river .water-fish{
@@ -906,25 +881,6 @@ dialog .close{
 }
 
 
-/* Frog floating at the waterline: eyes, head and upper body stay visible above the surface. */
-.scene-wrap .water-frog{top:302px!important;overflow:visible}
-.scene-wrap .water-frog .frog-head{top:14px!important}
-.scene-wrap .water-frog .frog-eye{top:17px!important}
-.scene-wrap .water-frog .frog-mouth{top:35px!important}
-
-
-/* Frog fully in the marsh water: only its complete head is visible. */
-.scene-wrap .water-frog{top:304px!important;z-index:5!important;height:58px}
-.scene-wrap .water-frog .frog-hind-thigh,
-.scene-wrap .water-frog .frog-hind-shin,
-.scene-wrap .water-frog .frog-front-leg,
-.scene-wrap .water-frog .frog-body,
-.scene-wrap .water-frog .frog-throat{display:none!important}
-.scene-wrap .water-frog .frog-head{top:0!important;z-index:4!important}
-.scene-wrap .water-frog .frog-eye{top:3px!important}
-.scene-wrap .water-frog .frog-mouth{top:21px!important}
-
-
 /* Moving clouds and light wind strokes across the title-scene sky. */
 .scene-wrap .scene-breeze{
   position:absolute;z-index:1;width:62px;height:29px;pointer-events:none;
@@ -952,6 +908,59 @@ dialog .close{
 
 /* Final scene composition: one five-bird flock, two independent birds and clear wildlife spacing. */
 .scene-wrap .sky-flock .flock-bird:nth-child(6){display:none!important}
-.scene-wrap .water-frog{left:84%!important;top:304px!important}
+
 .scene-wrap .c1{animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate!important}
 .scene-wrap .c2{animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate!important}
+
+
+/* Redesigned marsh frog: exactly the upper half of its head remains above the waterline. */
+.scene-wrap .water-frog{
+  position:absolute;
+  z-index:5;
+  left:82%!important;
+  top:310px!important;
+  width:72px;
+  height:36px;
+  overflow:visible;
+  filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));
+  animation:frog-drift 7s ease-in-out infinite alternate;
+}
+.scene-wrap .water-frog > :not(.frog-head):not(.frog-eye){display:none!important}
+.scene-wrap .water-frog .frog-head{
+  display:block;
+  position:absolute;
+  z-index:4;
+  left:4px;
+  top:0;
+  width:62px;
+  height:32px;
+  border-radius:56% 56% 42% 42%;
+  background:
+    radial-gradient(ellipse 18px 9px at 50% 13%,rgba(244,255,205,.48),transparent 90%),
+    linear-gradient(145deg,#c7e995 0%,#9bc976 58%,#6b9f5d 100%);
+  box-shadow:inset -2px -3px 0 rgba(41,91,51,.12),inset 2px 2px 0 rgba(244,255,205,.4);
+}
+.scene-wrap .water-frog .frog-eye{
+  display:block;
+  position:absolute;
+  z-index:5;
+  top:-7px;
+  width:17px;
+  height:18px;
+  border-radius:52% 52% 48% 48%;
+  background:radial-gradient(circle at 48% 46%,#20392a 0 3px,#e1efa8 3.5px 6px,#8cbd68 6.5px 100%);
+  box-shadow:0 0 0 1px rgba(70,118,62,.55),inset 1px 1px 0 rgba(245,255,213,.42);
+}
+.scene-wrap .water-frog .frog-eye:after{
+  content:"";
+  position:absolute;
+  left:4px;
+  top:3px;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:rgba(255,255,235,.94);
+}
+.scene-wrap .water-frog .eye-left{left:17px}
+.scene-wrap .water-frog .eye-right{left:40px}
+@keyframes frog-drift{from{translate:0 0}to{translate:4px -2px}}
