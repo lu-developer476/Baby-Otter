@@ -912,17 +912,17 @@ dialog .close{
 .scene-wrap .c1{animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate!important}
 .scene-wrap .c2{animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate!important}
 
-/* Frog at the waterline: only the upper half of its head remains visible. */
+/* Frog surfaces only in deep interior water zones, well below and away from the otter. */
 .scene-wrap .water-frog{
   position:absolute;
   z-index:7;
-  left:24%;
-  top:338px;
+  left:7%;
+  top:412px;
   width:72px;
   height:36px;
   overflow:visible;
   filter:drop-shadow(0 2px 2px rgba(25,76,58,.2));
-  animation:frog-submarine-cycle 32s ease-in-out infinite;
+  animation:frog-deep-basin-cycle 32s ease-in-out infinite;
   will-change:left,top,transform,opacity;
 }
 .scene-wrap .water-frog > :not(.frog-head):not(.frog-eye){display:none!important}
@@ -964,21 +964,25 @@ dialog .close{
 }
 .scene-wrap .water-frog .eye-left{left:17px}
 .scene-wrap .water-frog .eye-right{left:40px}
-@keyframes frog-submarine-cycle{
-  0%{left:24%;top:338px;transform:translateY(38px);opacity:0}
-  3%,20%{left:24%;top:338px;transform:translateY(0);opacity:1}
-  22%{left:24%;top:338px;transform:translateY(24px);opacity:.85}
-  25%{left:42%;top:352px;transform:translateY(38px);opacity:0}
+@keyframes frog-deep-basin-cycle{
+  /* Deep left pocket */
+  0%{left:7%;top:412px;transform:translateY(38px);opacity:0}
+  3%,20%{left:7%;top:412px;transform:translateY(0);opacity:1}
+  22%{left:7%;top:412px;transform:translateY(22px);opacity:.82}
+  25%{left:28%;top:428px;transform:translateY(38px);opacity:0}
 
-  28%,45%{left:42%;top:352px;transform:translateY(0);opacity:1}
-  47%{left:42%;top:352px;transform:translateY(24px);opacity:.85}
-  50%{left:60%;top:366px;transform:translateY(38px);opacity:0}
+  /* Inner left basin */
+  28%,45%{left:28%;top:428px;transform:translateY(0);opacity:1}
+  47%{left:28%;top:428px;transform:translateY(22px);opacity:.82}
+  50%{left:53%;top:430px;transform:translateY(38px);opacity:0}
 
-  53%,70%{left:60%;top:366px;transform:translateY(0);opacity:1}
-  72%{left:60%;top:366px;transform:translateY(24px);opacity:.85}
-  75%{left:76%;top:344px;transform:translateY(38px);opacity:0}
+  /* Deep central basin */
+  53%,70%{left:53%;top:430px;transform:translateY(0);opacity:1}
+  72%{left:53%;top:430px;transform:translateY(22px);opacity:.82}
+  75%{left:82%;top:412px;transform:translateY(38px);opacity:0}
 
-  78%,95%{left:76%;top:344px;transform:translateY(0);opacity:1}
-  97%{left:76%;top:344px;transform:translateY(24px);opacity:.85}
-  100%{left:24%;top:338px;transform:translateY(38px);opacity:0}
+  /* Deep right pocket */
+  78%,95%{left:82%;top:412px;transform:translateY(0);opacity:1}
+  97%{left:82%;top:412px;transform:translateY(22px);opacity:.82}
+  100%{left:7%;top:412px;transform:translateY(38px);opacity:0}
 }
