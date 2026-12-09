@@ -948,3 +948,10 @@ dialog .close{
   18%,82%{opacity:.62}
   50%{translate:16px -3px;opacity:.8}
 }
+
+
+/* Final scene composition: one five-bird flock, two independent birds and clear wildlife spacing. */
+.scene-wrap .sky-flock .flock-bird:nth-child(6){display:none!important}
+.scene-wrap .water-frog{left:84%!important;top:304px!important}
+.scene-wrap .c1{animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate!important}
+.scene-wrap .c2{animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate!important}
