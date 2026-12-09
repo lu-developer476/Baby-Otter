@@ -915,9 +915,9 @@ dialog .close{
 /* Frog at the waterline: only the upper half of its head remains visible. */
 .scene-wrap .water-frog{
   position:absolute;
-  z-index:5;
-  left:36%;
-  top:306px;
+  z-index:7;
+  left:24%;
+  top:338px;
   width:72px;
   height:36px;
   overflow:visible;
@@ -965,20 +965,20 @@ dialog .close{
 .scene-wrap .water-frog .eye-left{left:17px}
 .scene-wrap .water-frog .eye-right{left:40px}
 @keyframes frog-submarine-cycle{
-  0%{left:36%;top:306px;transform:translateY(38px);opacity:0}
-  3%,20%{left:36%;top:306px;transform:translateY(0);opacity:1}
-  22%{left:36%;top:306px;transform:translateY(24px);opacity:.85}
-  25%{left:49%;top:304px;transform:translateY(38px);opacity:0}
+  0%{left:24%;top:338px;transform:translateY(38px);opacity:0}
+  3%,20%{left:24%;top:338px;transform:translateY(0);opacity:1}
+  22%{left:24%;top:338px;transform:translateY(24px);opacity:.85}
+  25%{left:42%;top:352px;transform:translateY(38px);opacity:0}
 
-  28%,45%{left:49%;top:304px;transform:translateY(0);opacity:1}
-  47%{left:49%;top:304px;transform:translateY(24px);opacity:.85}
-  50%{left:62%;top:307px;transform:translateY(38px);opacity:0}
+  28%,45%{left:42%;top:352px;transform:translateY(0);opacity:1}
+  47%{left:42%;top:352px;transform:translateY(24px);opacity:.85}
+  50%{left:60%;top:366px;transform:translateY(38px);opacity:0}
 
-  53%,70%{left:62%;top:307px;transform:translateY(0);opacity:1}
-  72%{left:62%;top:307px;transform:translateY(24px);opacity:.85}
-  75%{left:43%;top:306px;transform:translateY(38px);opacity:0}
+  53%,70%{left:60%;top:366px;transform:translateY(0);opacity:1}
+  72%{left:60%;top:366px;transform:translateY(24px);opacity:.85}
+  75%{left:76%;top:344px;transform:translateY(38px);opacity:0}
 
-  78%,95%{left:43%;top:306px;transform:translateY(0);opacity:1}
-  97%{left:43%;top:306px;transform:translateY(24px);opacity:.85}
-  100%{left:36%;top:306px;transform:translateY(38px);opacity:0}
+  78%,95%{left:76%;top:344px;transform:translateY(0);opacity:1}
+  97%{left:76%;top:344px;transform:translateY(24px);opacity:.85}
+  100%{left:24%;top:338px;transform:translateY(38px);opacity:0}
 }
