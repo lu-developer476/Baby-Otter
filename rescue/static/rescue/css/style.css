@@ -912,10 +912,10 @@ dialog .close{
 .scene-wrap .c1{animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate!important}
 .scene-wrap .c2{animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate!important}
 
-/* Frog fully in open water: the water surface covers the lower half of its head. */
+/* Frog in the inner channel: only the upper half of the head and eyes clears the water. */
 .scene-wrap .water-frog{
   position:absolute;
-  z-index:5;
+  z-index:7;
   left:76%!important;
   top:307px!important;
   width:72px;
@@ -933,7 +933,7 @@ dialog .close{
   top:0;
   width:62px;
   height:32px;
-  border-radius:56% 56% 42% 42%;
+  clip-path:inset(0 0 50% 0 round 56% 56% 0 0);
   background:
     radial-gradient(ellipse 18px 9px at 50% 13%,rgba(244,255,205,.48),transparent 90%),
     linear-gradient(145deg,#c7e995 0%,#9bc976 58%,#6b9f5d 100%);
@@ -962,4 +962,16 @@ dialog .close{
 }
 .scene-wrap .water-frog .eye-left{left:17px}
 .scene-wrap .water-frog .eye-right{left:40px}
+.scene-wrap .water-frog:after{
+  content:"";
+  position:absolute;
+  z-index:7;
+  left:-3px;
+  top:16px;
+  width:70px;
+  height:7px;
+  border-top:2px solid rgba(235,255,247,.78);
+  border-radius:50%;
+  pointer-events:none;
+}
 @keyframes frog-drift{from{translate:0 0}to{translate:4px -2px}}
