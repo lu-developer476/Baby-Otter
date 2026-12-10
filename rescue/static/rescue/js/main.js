@@ -157,7 +157,50 @@ function render(){drawBackground();if(isDefence())drawDam();else{currents.forEac
 function loop(){render();update();animation=requestAnimationFrame(loop);} function beginGame(){sound.unlock();sound.play([[392,0,.1],[523,.1,.16]], 'triangle');cancelAnimationFrame(animation);resetGame();sound.sync();loop();}
 function togglePause(){if(!world.playing)return;world.paused=!world.paused;sound.sync();sound.play(world.paused?[[330,0,.12]]:[[440,0,.12]], 'sine');pauseButton.textContent=world.paused?'▶ Reanudar':'Ⅱ Pausar';pauseButton.setAttribute('aria-pressed',String(world.paused));hud.message.textContent=world.paused?'Partida pausada.':'¡Seguimos!';}
 function clearMovement(){['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].forEach(k=>world.keys[k]=false);}
-document.querySelectorAll('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>modal.showModal?.()));$('[data-close-modal]').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+const homeView = $('#inicio');
+const gameView = $('#game-view');
+const playSection = $('.play-section');
+function setGameView(active, pushHistory = true){
+  homeView.hidden = active;
+  playSection.hidden = active;
+  gameView.hidden = !active;
+  document.body.classList.toggle('game-view-active', active);
+  const target = active ? '#partida' : '#inicio';
+  if(pushHistory && location.hash !== target) history.pushState({screen:active?'game':'home'}, '', target);
+  if(active) window.scrollTo({top:0,behavior:'auto'});
+}
+function returnHomeView(){
+  if(modal.open) modal.close();
+  if(readyModal.open) readyModal.close();
+  world.playing = false;
+  world.paused = false;
+  cancelAnimationFrame(animation);
+  clearMovement();
+  sound.stopMusic();
+  if(location.hash === '#partida' && history.state?.screen === 'game') history.back();
+  else {
+    setGameView(false, false);
+    history.replaceState({screen:'home'}, '', `${location.pathname}${location.search}#inicio`);
+  }
+}
+window.addEventListener('popstate', () => {
+  const active = location.hash === '#partida';
+  setGameView(active, false);
+  if(!active){
+    if(modal.open) modal.close();
+    if(readyModal.open) readyModal.close();
+    world.playing = false;
+    world.paused = false;
+    cancelAnimationFrame(animation);
+    clearMovement();
+    sound.stopMusic();
+  }
+});
+if(location.hash === '#partida') setGameView(true, false);
+document.querySelectorAll('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{setGameView(true);modal.showModal?.();}));
+$('[data-close-modal]').addEventListener('click',()=>{modal.close();returnHomeView();});
+modal.addEventListener('click',e=>{if(e.target===modal){modal.close();returnHomeView();}});
+document.querySelectorAll('[data-home-view]').forEach(b=>b.addEventListener('click',e=>{if(gameView.hidden)return;e.preventDefault();returnHomeView();}));
 window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='p'&&!e.repeat){togglePause();e.preventDefault();}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(k)){world.keys[k]=true;e.preventDefault();}});window.addEventListener('keyup',e=>world.keys[e.key.length===1?e.key.toLowerCase():e.key]=false);window.addEventListener('blur',clearMovement);
 
 pauseButton.addEventListener('click',togglePause);$('#restart-game').addEventListener('click',beginGame);$('#start-game').addEventListener('click',()=>{readyModal.close();beginGame();});gameForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(gameForm);world.otterName=String(f.get('otterName')||'').trim()||'Nala';localStorage.setItem('otter-rescue-name',world.otterName);otterNameInput.value=world.otterName;$('#game-title').textContent=`Guiá a ${world.otterName} a casa`;$('#ready-title').textContent=`${world.otterName}, ¡a explorar!`;world.mode=f.get('mode');world.difficulty=f.get('difficulty');world.scene=f.get('scene');hud.summary.textContent=`${world.otterName} · ${world.mode}, ${world.scene}. Dificultad inicial: ${world.difficulty}; el desafío aumenta con el tiempo.`;game.hidden=false;modal.close();game.scrollIntoView({behavior:'smooth',block:'start'});game.focus({preventScroll:true});resetGame();render();readyModal.showModal?.();});updateBest();
