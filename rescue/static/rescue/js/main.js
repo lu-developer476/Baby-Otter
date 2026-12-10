@@ -197,7 +197,7 @@ window.addEventListener('popstate', () => {
   }
 });
 if(location.hash === '#partida') setGameView(true, false);
-document.querySelectorAll('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{setGameView(true);modal.showModal?.();}));
+document.querySelectorAll('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{world.playing=false;world.paused=false;cancelAnimationFrame(animation);clearMovement();sound.stopMusic();setGameView(true);modal.showModal?.();}));
 $('[data-close-modal]').addEventListener('click',()=>{modal.close();returnHomeView();});
 modal.addEventListener('click',e=>{if(e.target===modal){modal.close();returnHomeView();}});
 document.querySelectorAll('[data-home-view]').forEach(b=>b.addEventListener('click',e=>{if(gameView.hidden)return;e.preventDefault();returnHomeView();}));
