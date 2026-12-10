@@ -983,3 +983,33 @@ dialog .close{
   97%{left:82%;top:412px;transform:translateY(22px);opacity:.82}
   100%{left:7%;top:412px;transform:translateY(38px);opacity:0}
 }
+
+
+/* Dedicated in-site gameplay view: hide landing content, retain shared navigation and footer. */
+#inicio[hidden],.play-section[hidden],#game-view[hidden]{display:none!important}
+#game-view:not([hidden]){
+  display:flex;
+  align-items:center;
+  min-height:calc(100vh - 164px);
+  padding:16px 24px 28px;
+}
+#game-view .game{
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  padding:28px clamp(18px,3vw,38px);
+}
+#game-view .canvas-frame{
+  height:min(54vh,540px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#game-view #otter-canvas{
+  width:auto;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+body.game-view-active{overflow-x:hidden}
