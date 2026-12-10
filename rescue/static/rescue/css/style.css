@@ -629,7 +629,7 @@ dialog .close{
   background:linear-gradient(145deg,#ae805d 0%,#906548 68%,#744d38 100%);
 }
 .scene-wrap .scene-otter .otter-ear{
-  top:5px;
+  top:58px;
   width:39px;
   height:40px;
   z-index:5;
@@ -643,8 +643,8 @@ dialog .close{
   background:linear-gradient(145deg,#e5b8a0,#c98772);
   opacity:1;
 }
-.scene-wrap .scene-otter .otter-ear.left{left:44px}
-.scene-wrap .scene-otter .otter-ear.right{left:126px}
+.scene-wrap .scene-otter .otter-ear.left{left:14px}
+.scene-wrap .scene-otter .otter-ear.right{left:157px}
 .scene-wrap .scene-otter .otter-eye{top:52px}
 .scene-wrap .scene-otter .otter-eye.left{left:35px}
 .scene-wrap .scene-otter .otter-eye.right{right:35px}
