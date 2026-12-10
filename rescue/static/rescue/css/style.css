@@ -574,7 +574,7 @@ dialog .close{
 .scene-wrap .scene-otter{
   position:absolute;
   left:34%;
-  top:37%;
+  top:43%;
   width:260px;
   height:205px;
   z-index:5;
@@ -632,7 +632,7 @@ dialog .close{
   top:5px;
   width:39px;
   height:40px;
-  z-index:3;
+  z-index:5;
   border-radius:50%;
   background:linear-gradient(145deg,#986d4e,#69452f);
   box-shadow:inset 3px 3px 0 rgba(255,255,255,.14);
@@ -851,7 +851,7 @@ dialog .close{
 .scene-wrap .river .fish-right{animation-delay:-13s!important}
 .scene-wrap .sky-flock.flock-one{
   left:-320px;right:auto;
-  animation:scene-flock-cycle 27s linear infinite!important;
+  animation:flock-continuous-flight 22s linear infinite!important;
   will-change:left;
 }
 .scene-wrap .sky-flock.solo-bird{
@@ -868,12 +868,9 @@ dialog .close{
   79%{left:calc(100% + 55px)}
   100%{left:calc(100% + 55px)}
 }
-@keyframes scene-flock-cycle{
-  0%{left:-320px}
-  12%{left:15%}
-  35%{left:15%}
-  80%{left:calc(100% + 320px)}
-  100%{left:calc(100% + 320px)}
+@keyframes flock-continuous-flight{
+  from{left:-320px}
+  to{left:calc(100% + 320px)}
 }
 @keyframes solo-bird-flight{
   from{left:-65px}
