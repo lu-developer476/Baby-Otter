@@ -1028,3 +1028,16 @@ body.game-view-active{overflow-x:hidden}
 #game-view .canvas-frame{width:min(100%,405px,calc(70vh * 9 / 16));aspect-ratio:9/16;height:auto;margin:0 auto;display:block;background:#176f87}
 #game-view #otter-canvas{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill}
 #game-view .keyboard-tip{max-width:540px;margin:12px auto 0}
+
+
+/* Canvas apaisado unificado con Lost Duck: el mundo lógico y su presentación comparten 1000 × 560. */
+#game-view .game{max-width:1240px;padding:18px clamp(18px,3vw,38px)}
+#game-view .canvas-frame{width:min(100%,1000px);aspect-ratio:25/14;height:auto;margin:10px auto 0;display:block}
+#game-view #otter-canvas{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;aspect-ratio:25/14}
+
+/* Five choices per group, arranged compactly without internal modal scrolling. */
+.modal .setup-dialog,dialog.setup-dialog{width:min(92vw,900px);height:620px;min-height:620px;max-height:none;overflow:visible;padding:30px 34px}
+.setup-options{gap:12px}
+.setup-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.setup-choice span{min-height:40px;padding:6px 5px;font-size:11px}
+.setup-choice span b{font-size:12px}
