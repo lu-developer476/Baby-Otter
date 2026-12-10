@@ -136,36 +136,104 @@ function updateHud(message) {
 function drawBackground() {
   const [top, horizon, water, land] = scenePalette();
   context.clearRect(0,0,540,960);
-  const sky = context.createLinearGradient(0,0,0,190); sky.addColorStop(0,top); sky.addColorStop(1,horizon);
-  context.fillStyle = sky; context.fillRect(0,0,540,190);
-  context.fillStyle = world.scene === 'Estuario nocturno' ? '#f6e8af' : '#fff0a8';
-  context.beginPath(); context.arc(world.scene === 'Estuario nocturno' ? 390 : 405,72,world.scene === 'Estuario nocturno' ? 25 : 37,0,Math.PI*2); context.fill();
-  if(world.scene === 'Estuario nocturno'){context.fillStyle='rgba(255,255,230,.82)';for(let i=0;i<40;i++)context.fillRect((i*71)%530,12+(i*43)%128,2,2);}
-  context.fillStyle = land;
-  context.beginPath(); context.moveTo(0,135); context.quadraticCurveTo(110,105,190,153); context.quadraticCurveTo(270,118,350,153); context.quadraticCurveTo(455,100,540,140); context.lineTo(540,960); context.lineTo(0,960); context.closePath(); context.fill();
-  if(world.scene === 'Bosque inundado'){
-    for(let side=0;side<2;side++){for(let i=0;i<5;i++){const x=side===0?28+i*24:512-i*24,y=135+i*12;context.fillStyle='#365c45';context.fillRect(x-7,y,14,210+i*18);context.beginPath();context.arc(x,y,42,0,Math.PI*2);context.fill();}}
-  } else {
-    context.fillStyle = 'rgba(42,94,67,.42)';
-    for(let i=0;i<13;i++){const x=i*45+10;context.beginPath();context.arc(x,155+(i%3)*10,23+(i%2)*8,Math.PI,0);context.fill();}
+
+  // Original wetland sky, sun and distant vegetation remain at the horizon.
+  const sky = context.createLinearGradient(0,0,0,190);
+  sky.addColorStop(0,top);
+  sky.addColorStop(1,horizon);
+  context.fillStyle=sky;
+  context.fillRect(0,0,540,190);
+
+  context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#fff0a8';
+  context.beginPath();
+  context.arc(world.scene==='Estuario nocturno'?405:420,72,world.scene==='Estuario nocturno'?25:37,0,Math.PI*2);
+  context.fill();
+
+  if(world.scene==='Estuario nocturno'){
+    context.fillStyle='rgba(255,255,230,.82)';
+    for(let i=0;i<40;i++)context.fillRect((i*71)%530,12+(i*43)%128,2,2);
   }
-  const depth = context.createLinearGradient(0,145,0,960); depth.addColorStop(0,'#4bb3bd'); depth.addColorStop(.28,water); depth.addColorStop(.68,'#176f87'); depth.addColorStop(1,'#104d6a');
-  // The two water lanes converge at the distant horizon and widen toward the foreground.
-  context.fillStyle = depth; context.beginPath(); context.moveTo(195,145); context.lineTo(345,145); context.bezierCurveTo(405,410,520,730,620,960); context.lineTo(-80,960); context.bezierCurveTo(20,730,135,410,195,145); context.closePath(); context.fill();
-  const leftDepth = context.createLinearGradient(0,150,0,960); leftDepth.addColorStop(0,'rgba(153,237,222,.12)'); leftDepth.addColorStop(1,'rgba(3,45,72,.22)');
-  context.fillStyle=leftDepth;context.beginPath();context.moveTo(195,145);context.lineTo(264,145);context.bezierCurveTo(250,430,235,700,245,960);context.lineTo(-80,960);context.bezierCurveTo(20,730,135,410,195,145);context.closePath();context.fill();
-  context.fillStyle='rgba(89,211,211,.16)';context.beginPath();context.moveTo(276,145);context.lineTo(345,145);context.bezierCurveTo(405,410,520,730,620,960);context.lineTo(295,960);context.bezierCurveTo(305,700,290,430,276,145);context.closePath();context.fill();
-  // Central submerged ridge separates the two swimming lanes.
-  context.fillStyle=world.scene==='Laguna de juncos'?'#507a54':'#467b5d';context.beginPath();context.moveTo(264,145);context.lineTo(276,145);context.bezierCurveTo(290,430,305,700,295,960);context.lineTo(245,960);context.bezierCurveTo(235,700,250,430,264,145);context.closePath();context.fill();
-  context.strokeStyle='rgba(226,255,239,.48)';context.lineWidth=4;context.beginPath();context.moveTo(195,145);context.bezierCurveTo(135,410,20,730,-80,960);context.moveTo(345,145);context.bezierCurveTo(405,410,520,730,620,960);context.stroke();
-  context.strokeStyle='rgba(229,255,242,.35)';context.lineWidth=3;context.beginPath();context.moveTo(264,145);context.bezierCurveTo(250,430,235,700,245,960);context.moveTo(276,145);context.bezierCurveTo(290,430,305,700,295,960);context.stroke();
-  // Layered water-depth bands and ripples make distance readable in both channels.
-  for(let row=0;row<17;row++){const y=175+row*46+((world.tick*.22)%46),depthT=(y-145)/815;for(let lane=0;lane<2;lane++){const x=laneCenter(lane,y),width=18+depthT*48;context.strokeStyle=row%2?'rgba(221,255,247,.22)':'rgba(4,66,88,.14)';context.lineWidth=2+depthT*2;context.beginPath();context.ellipse(x,y,width,4+depthT*7,0,0,Math.PI);context.stroke();}}
-  // Reeds and low vegetation stay along the banks and the center ridge.
-  const reedPositions=[24,54,84,114,426,456,486,516,264,276];
-  context.strokeStyle=world.scene==='Estuario nocturno'?'#6a8f91':'#356b4b';context.lineWidth=3;
-  reedPositions.forEach((x,index)=>{const y=225+(index*83)%690,h=15+(index%4)*7;context.beginPath();context.moveTo(x,y+12);context.lineTo(x+(index%2?7:-6),y-h);context.stroke();});
-  if(world.scene==='Laguna de juncos'){context.strokeStyle='#315f48';context.lineWidth=4;for(let y=205;y<930;y+=74){context.beginPath();context.moveTo(265,y+14);context.lineTo(252,y-19);context.moveTo(275,y+14);context.lineTo(288,y-19);context.stroke();}}
+
+  context.fillStyle=land;
+  if(world.scene==='Bosque inundado'){
+    for(let x=38;x<540;x+=116){
+      context.fillRect(x,105,14,92);
+      context.beginPath();
+      context.arc(x+7,105,38,0,Math.PI*2);
+      context.fill();
+    }
+  }else{
+    context.beginPath();
+    context.ellipse(78,165,145,34,0,0,Math.PI*2);
+    context.ellipse(270,158,170,31,0,0,Math.PI*2);
+    context.ellipse(465,165,145,34,0,0,Math.PI*2);
+    context.fill();
+  }
+
+  // One continuous body of water, deepening toward the foreground.
+  const depth=context.createLinearGradient(0,178,0,960);
+  depth.addColorStop(0,'#4bb3bd');
+  depth.addColorStop(.22,water);
+  depth.addColorStop(.68,'#176f87');
+  depth.addColorStop(1,'#104d6a');
+  context.fillStyle=depth;
+  context.fillRect(0,178,540,782);
+
+  // Two broad swimming lanes converge at the horizon and open toward the player.
+  // The middle separator is a soft current seam, not a new landform or ridge.
+  const laneSpread=y=>54+Math.max(0,Math.min(1,(y-145)/815))*82;
+  const leftOuter=y=>270-laneSpread(y)-48;
+  const rightOuter=y=>270+laneSpread(y)+48;
+  const drawLaneBand=(left,right,fill)=>{
+    context.fillStyle=fill;
+    context.beginPath();
+    context.moveTo(left(178),178);
+    context.bezierCurveTo(left(420),420,left(720),720,left(960),960);
+    context.lineTo(right(960),960);
+    context.bezierCurveTo(right(720),720,right(420),420,right(178),178);
+    context.closePath();
+    context.fill();
+  };
+  drawLaneBand(y=>leftOuter(y),y=>270,'rgba(153,237,222,.055)');
+  drawLaneBand(y=>270,y=>rightOuter(y),'rgba(89,211,211,.065)');
+
+  context.strokeStyle='rgba(226,255,239,.25)';
+  context.lineWidth=3;
+  context.beginPath();
+  context.moveTo(leftOuter(178),178);
+  context.bezierCurveTo(leftOuter(420),420,leftOuter(720),720,leftOuter(960),960);
+  context.moveTo(270,178);
+  context.lineTo(270,960);
+  context.moveTo(rightOuter(178),178);
+  context.bezierCurveTo(rightOuter(420),420,rightOuter(720),720,rightOuter(960),960);
+  context.stroke();
+
+  // Water depth and ripples are repeated in both lanes, growing toward the foreground.
+  for(let row=0;row<18;row++){
+    const y=205+row*43+((world.tick*.22)%43);
+    const depthT=Math.max(0,Math.min(1,(y-178)/782));
+    for(let lane=0;lane<2;lane++){
+      const x=laneCenter(lane,y);
+      const width=17+depthT*45;
+      context.strokeStyle=row%2?'rgba(221,255,247,.22)':'rgba(4,66,88,.14)';
+      context.lineWidth=2+depthT*2;
+      context.beginPath();
+      context.ellipse(x,y,width,4+depthT*7,0,0,Math.PI);
+      context.stroke();
+    }
+  }
+
+  // Preserve the reed motif at the water's far edge in the reed-lagoon scene.
+  if(world.scene==='Laguna de juncos'){
+    context.strokeStyle='#356e4d';
+    context.lineWidth=4;
+    for(let x=18;x<540;x+=34){
+      context.beginPath();
+      context.moveTo(x,190);
+      context.lineTo(x+((x/34)%2?7:-6),160);
+      context.stroke();
+    }
+  }
 }
 function drawDam() {
   context.save();context.translate(dam.x,dam.y);
