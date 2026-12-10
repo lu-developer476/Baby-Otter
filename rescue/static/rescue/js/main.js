@@ -92,7 +92,7 @@ const isFreeExplore = () => world.mode === 'Exploración libre';
 function updateBest(score = highScore()) { hud.best.textContent = `${score} puntos`; }
 function laneCenter(lane, y) {
   const depth = Math.max(0, Math.min(1, (y - 145) / 415));
-  const spread = 108 + depth * 164;
+  const spread = 40 + depth * 210;
   return 500 + (lane === 0 ? -spread : spread);
 }
 
@@ -173,7 +173,7 @@ function drawBackground() {
   depth.addColorStop(0,'#4bb3bd');depth.addColorStop(.22,water);depth.addColorStop(.68,'#176f87');depth.addColorStop(1,'#104d6a');
   context.fillStyle=depth;context.fillRect(0,145,1000,415);
   const progress=y=>Math.max(0,Math.min(1,(y-145)/415));
-  const spread=y=>108+progress(y)*164;
+  const spread=y=>40+progress(y)*210;
   const leftOuter=y=>500-spread(y)-82;
   const rightOuter=y=>500+spread(y)+82;
   const drawLaneBand=(left,right,fill)=>{
@@ -245,7 +245,7 @@ function endGame(message){if(!world.playing)return;world.playing=false;sound.sto
 function finishMission(){const bonus=player.shells===shells.length?100:0;player.score+=bonus;sound.play([[523,0,.12],[659,.13,.12],[784,.26,.28]], 'triangle');hud.goal.textContent=bonus?'¡Colección completa! +100 puntos':'Volvé a explorar para encontrar las conchas';endGame(`¡Misión cumplida! ${bonus?'¡Bonus de exploradora!':`${world.otterName} volvió con su familia.`} 🦦`);}
 function updateExplore(){
   const level=1+Math.floor(world.tick/720);
-  if(level>world.level){world.level=level;enemies.push(roamingEnemy(enemies.length+level));sound.play([[330,0,.14],[440,.12,.16]], 'triangle');updateHud(`¡El humedal cambia! Nivel de desafío ${level}.`);}
+  if(level>world.level){world.level=level;if(!isFreeExplore())enemies.push(roamingEnemy(enemies.length+level));sound.play([[330,0,.14],[440,.12,.16]], 'triangle');updateHud(`¡El humedal cambia! Nivel de desafío ${level}.`);}
   currents.forEach(c=>{if(distance(player,c)<c.radius){player.y+=c.dy;}});
   trash.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.collected++;player.score+=20;sound.play([[294,0,.09],[392,.08,.13]], 'sine');updateHud('¡Residuo rescatado! +20 puntos');}});
   shells.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.shells++;player.score+=15;sound.play([[659,0,.1],[880,.09,.16]], 'triangle');updateHud('¡Concha encontrada! +15 puntos');}});
