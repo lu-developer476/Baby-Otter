@@ -1021,3 +1021,10 @@ dialog .close{
   object-fit:contain;
 }
 body.game-view-active{overflow-x:hidden}
+
+
+/* Portrait gameplay view: a deep wetland with two parallel swimming channels. */
+#game-view .game{max-width:980px;padding:18px clamp(18px,3vw,38px)}
+#game-view .canvas-frame{width:min(100%,405px,calc(70vh * 9 / 16));aspect-ratio:9/16;height:auto;margin:0 auto;display:block;background:#176f87}
+#game-view #otter-canvas{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill}
+#game-view .keyboard-tip{max-width:540px;margin:12px auto 0}
