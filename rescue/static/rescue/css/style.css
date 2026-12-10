@@ -628,23 +628,31 @@ dialog .close{
   border-radius:49% 51% 48% 47%;
   background:linear-gradient(145deg,#ae805d 0%,#906548 68%,#744d38 100%);
 }
+/* Side ears: attached to the skull silhouette and painted behind the face. */
 .scene-wrap .scene-otter .otter-ear{
-  top:58px;
-  width:39px;
-  height:40px;
-  z-index:5;
-  border-radius:50%;
-  background:linear-gradient(145deg,#986d4e,#69452f);
-  box-shadow:inset 3px 3px 0 rgba(255,255,255,.14);
+  top:57px;
+  width:46px;
+  height:44px;
+  z-index:3;
+  border:1px solid rgba(75,48,32,.2);
+  border-radius:58% 58% 48% 48%;
+  background:linear-gradient(145deg,#a17756 0%,#80583f 66%,#62432f 100%);
+  box-shadow:inset 3px 3px 0 rgba(255,235,211,.18),0 1px 2px rgba(50,31,21,.18);
 }
 .scene-wrap .scene-otter .otter-ear:after{
-  inset:9px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#e5b8a0,#c98772);
+  inset:10px;
+  border-radius:56% 56% 48% 48%;
+  background:linear-gradient(145deg,#e8bd9f 0%,#d69b80 100%);
   opacity:1;
 }
-.scene-wrap .scene-otter .otter-ear.left{left:14px}
-.scene-wrap .scene-otter .otter-ear.right{left:157px}
+.scene-wrap .scene-otter .otter-ear.left{
+  left:8px;
+  transform:rotate(-20deg);
+}
+.scene-wrap .scene-otter .otter-ear.right{
+  left:156px;
+  transform:rotate(20deg);
+}
 .scene-wrap .scene-otter .otter-eye{top:52px}
 .scene-wrap .scene-otter .otter-eye.left{left:35px}
 .scene-wrap .scene-otter .otter-eye.right{right:35px}
