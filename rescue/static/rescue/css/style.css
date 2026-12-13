@@ -1082,7 +1082,7 @@ form.setup-form{gap:10px}
 body.game-view-active>#game-view .game-heading{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 body.game-view-active>#game-view .sound-settings,
 body.game-view-active>#game-view .mission-log{display:none!important}
-body.game-view-active>#game-view .game-hud{padding-right:46px;gap:10px}
+body.game-view-active>#game-view .game-hud{padding-right:46px;gap:10px;background:transparent;border-radius:0}
 body.game-view-active>#game-view .game-hud p{margin:0;color:#fff7e7;font-size:clamp(11px,.95vw,14px);font-weight:900}
 body.game-view-active>#game-view .game-hud p:last-of-type{flex:1 1 150px;min-width:120px;color:#c6e9e8;overflow:hidden;text-overflow:ellipsis}
 body.game-view-active>#game-view .game-hud .pause-button,
