@@ -232,11 +232,11 @@ function movePlayer(){
   const speed=difficultyConfig().playerSpeed*(player.shield>0?1.08:1);
   if(player.laneCooldown>0)player.laneCooldown--;
   if(player.laneCooldown<=0){
-    if((world.keys.ArrowLeft||world.keys.a)&&player.lane>0){player.lane=0;player.laneCooldown=12;}
-    else if((world.keys.ArrowRight||world.keys.d)&&player.lane<1){player.lane=1;player.laneCooldown=12;}
+    if(world.keys.ArrowLeft&&player.lane>0){player.lane=0;player.laneCooldown=12;}
+    else if(world.keys.ArrowRight&&player.lane<1){player.lane=1;player.laneCooldown=12;}
   }
-  if(world.keys.ArrowUp||world.keys.w)player.y-=speed;
-  if(world.keys.ArrowDown||world.keys.s)player.y+=speed;
+  if(world.keys.ArrowUp)player.y-=speed;
+  if(world.keys.ArrowDown)player.y+=speed;
   player.y=Math.max(165,Math.min(525,player.y));
   const targetX=laneCenter(player.lane,player.y);player.x+=(targetX-player.x)*.28;
 }
@@ -272,7 +272,7 @@ function update(){if(!world.playing||world.paused)return;world.tick++;movePlayer
 function render(){drawBackground();if(isDefence())drawDam();else{currents.forEach(c=>{context.strokeStyle='rgba(234,255,253,.8)';context.lineWidth=4;context.setLineDash([9,9]);context.beginPath();context.ellipse(c.x,c.y,c.radius,c.radius*.52,0,0,Math.PI*2);context.stroke();context.setLineDash([]);});drawHome();trash.filter(i=>!i.taken).forEach(drawTrash);shells.filter(i=>!i.taken).forEach(drawShell);}bonuses.forEach(drawBonus);enemies.forEach(drawEnemy);drawOtter();}
 function loop(){render();update();animation=requestAnimationFrame(loop);} function beginGame(){sound.unlock();sound.play([[392,0,.1],[523,.1,.16]], 'triangle');cancelAnimationFrame(animation);resetGame();sound.sync();loop();}
 function togglePause(){if(!world.playing)return;world.paused=!world.paused;sound.sync();sound.play(world.paused?[[330,0,.12]]:[[440,0,.12]], 'sine');pauseButton.textContent=world.paused?'▶ Reanudar':'Ⅱ Pausar';pauseButton.setAttribute('aria-pressed',String(world.paused));hud.message.textContent=world.paused?'Partida pausada.':'¡Seguimos!';}
-function clearMovement(){['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].forEach(k=>world.keys[k]=false);}
+function clearMovement(){['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(k=>world.keys[k]=false);}
 const homeView = $('#inicio');
 const gameView = $('#game-view');
 const playSection = $('.play-section');
@@ -317,9 +317,9 @@ document.querySelectorAll('[data-open-modal]').forEach(b=>b.addEventListener('cl
 $('[data-close-modal]').addEventListener('click',()=>{modal.close();returnHomeView();});
 modal.addEventListener('click',e=>{if(e.target===modal){modal.close();returnHomeView();}});
 document.querySelectorAll('[data-home-view]').forEach(b=>b.addEventListener('click',e=>{if(gameView.hidden)return;e.preventDefault();returnHomeView();}));
-window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='p'&&!e.repeat){togglePause();e.preventDefault();}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(k)){world.keys[k]=true;e.preventDefault();}});window.addEventListener('keyup',e=>world.keys[e.key.length===1?e.key.toLowerCase():e.key]=false);window.addEventListener('blur',clearMovement);
+window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='p'&&!e.repeat){togglePause();e.preventDefault();return;}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k)){world.keys[k]=true;e.preventDefault();}});window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))world.keys[e.key]=false;});window.addEventListener('blur',clearMovement);
 
-pauseButton.addEventListener('click',togglePause);$('#restart-game').addEventListener('click',beginGame);$('#start-game').addEventListener('click',()=>{readyModal.close();beginGame();});gameForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(gameForm);world.otterName=String(f.get('otterName')||'').trim()||'Nala';localStorage.setItem('otter-rescue-name',world.otterName);otterNameInput.value=world.otterName;$('#game-title').textContent=`Guiá a ${world.otterName} a casa`;$('#ready-title').textContent=`${world.otterName}, ¡a explorar!`;world.mode=f.get('mode');world.difficulty=f.get('difficulty');world.scene=f.get('scene');const modeDescriptions={'En equipo':'Coordiná la limpieza y regresá a casa.','Exploración libre':'Sin amenazas ni presión: recorré los dos canales a tu ritmo.','Defensa de represa':'Interceptá las amenazas y reuní ramas para mantener la represa en pie.','Contrarreloj':'Tenés 90 segundos para reunir la mayor cantidad de residuos y conchas.','Rescate de fauna':'Reuní todos los residuos y las cinco conchas antes de regresar a casa.'};hud.summary.textContent=`${world.otterName} · ${world.mode} · ${world.scene} · Dificultad: ${world.difficulty}. ${modeDescriptions[world.mode]}`;$('#ready-description').textContent=modeDescriptions[world.mode];game.hidden=false;modal.close();game.focus({preventScroll:true});resetGame();render();readyModal.showModal?.();});updateBest();
+pauseButton.addEventListener('click',togglePause);$('#restart-game').addEventListener('click',beginGame);$('#start-game').addEventListener('click',()=>{readyModal.close();beginGame();});gameForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(gameForm);world.otterName=String(f.get('otterName')||'').trim()||'Nala';localStorage.setItem('otter-rescue-name',world.otterName);otterNameInput.value=world.otterName;$('#game-title').textContent=`Guiá a ${world.otterName} a casa`;$('#ready-title').textContent=`${world.otterName}, ¡a jugar!`;world.mode=f.get('mode');world.difficulty=f.get('difficulty');world.scene=f.get('scene');const modeDescriptions={'En equipo':'Coordiná la limpieza y regresá a casa.','Exploración libre':'Sin amenazas ni presión: recorré los dos canales a tu ritmo.','Defensa de represa':'Interceptá las amenazas y reuní ramas para mantener la represa en pie.','Contrarreloj':'Tenés 90 segundos para reunir la mayor cantidad de residuos y conchas.','Rescate de fauna':'Reuní todos los residuos y las cinco conchas antes de regresar a casa.'};hud.summary.textContent=`${world.otterName} · ${world.mode} · ${world.scene} · Dificultad: ${world.difficulty}. ${modeDescriptions[world.mode]}`;$('#ready-mode-description').textContent=`${modeDescriptions[world.mode]} Escenario: ${world.scene}. Dificultad: ${world.difficulty}.`;game.hidden=false;modal.close();game.focus({preventScroll:true});resetGame();render();readyModal.showModal?.();});updateBest();
 soundToggle.addEventListener('click',()=>{sound.enabled=!sound.enabled;localStorage.setItem('otter-rescue-sound-enabled',sound.enabled);if(sound.enabled){sound.unlock();sound.play([[523,0,.1],[659,.1,.14]], 'triangle');}updateSoundControls();});
 soundVolume.addEventListener('input',()=>{sound.volume=Number(soundVolume.value);localStorage.setItem('otter-rescue-sound-volume',sound.volume);updateSoundControls();});
 $('#music-enabled').addEventListener('change',event=>{sound.musicEnabled=event.target.checked;localStorage.setItem('otter-rescue-music-enabled',sound.musicEnabled);sound.unlock();sound.sync();updateSoundControls();});
