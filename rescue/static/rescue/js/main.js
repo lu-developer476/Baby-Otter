@@ -90,7 +90,7 @@ const difficultyConfig = () => difficultyLevels[world.difficulty] || difficultyL
 const isDefence = () => world.mode === 'Defensa de represa';
 const isFreeExplore = () => world.mode === 'Exploración libre';
 function updateBest(score = highScore()) { hud.best.textContent = `${score} puntos`; }
-const LANE_BASELINES=[330,490],LANE_SCALES=[.78,1.12];
+const LANE_BASELINES=[365,500],LANE_SCALES=[.82,1.18];
 function normalizeLane(lane){return Math.max(0,Math.min(1,Math.round(Number(lane)||0)));}
 function laneCenter(lane){return LANE_BASELINES[normalizeLane(lane)];}
 function depthScale(lane){return LANE_SCALES[normalizeLane(lane)];}
@@ -165,7 +165,7 @@ function drawBackground(){
  for(let x=35;x<980;x+=155){reeds(x,180,1);reeds(x,550,-1);}
  const lily=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='#45a96f';context.beginPath();context.moveTo(0,0);context.arc(0,0,18,.28,Math.PI*2-.28);context.closePath();context.fill();context.fillStyle='#ff91a5';context.beginPath();context.arc(2,-3,5,0,Math.PI*2);context.fill();context.restore();};
  lily(205,245,.72);lily(600,410,.62);lily(785,295,.72);lily(420,520,.68);
- [0,1].forEach(lane=>{const y=laneCenter(lane);context.strokeStyle=lane===0?'rgba(237,255,247,.16)':'rgba(4,48,61,.12)';context.lineWidth=lane===0?2:3;context.setLineDash([24,28]);context.beginPath();context.moveTo(35,y+5);context.lineTo(965,y+5);context.stroke();context.setLineDash([]);});
+
  if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;for(let x=24;x<980;x+=48){context.beginPath();context.moveTo(x,180);context.lineTo(x+10,155);context.stroke();}}
  if(world.scene==='Cascada cristalina'){context.save();context.globalAlpha=.48;context.strokeStyle='#eaffff';context.lineWidth=12;context.beginPath();context.moveTo(520,200);context.bezierCurveTo(550,300,550,400,580,540);context.stroke();context.restore();}
  if(world.scene==='Bosque inundado'){context.fillStyle='rgba(55,93,59,.7)';for(let x=50;x<980;x+=190){context.beginPath();context.arc(x,145,20,Math.PI,0);context.fill();}}
