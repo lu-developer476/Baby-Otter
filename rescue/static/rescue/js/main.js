@@ -224,19 +224,7 @@ function drawBackground() {
   };
   drawLaneBand(y=>leftOuter(y),y=>500,'rgba(153,237,222,.055)');
   drawLaneBand(y=>500,y=>rightOuter(y),'rgba(89,211,211,.065)');
-  context.strokeStyle='rgba(226,255,239,.25)';context.lineWidth=3;context.beginPath();
-  context.moveTo(leftOuter(145),145);context.bezierCurveTo(leftOuter(275),275,leftOuter(420),420,leftOuter(560),560);
-  context.moveTo(500,145);context.lineTo(500,560);
-  context.moveTo(rightOuter(145),145);context.bezierCurveTo(rightOuter(275),275,rightOuter(420),420,rightOuter(560),560);context.stroke();
-  for(let row=0;row<14;row++){
-    const y=158+row*30+((world.tick*.22)%30);if(y>552)continue;
-    const depthT=progress(y);
-    for(let lane=0;lane<2;lane++){
-      const x=laneCenter(lane,y),width=24+depthT*58;
-      context.strokeStyle=row%2?'rgba(221,255,247,.22)':'rgba(4,66,88,.14)';context.lineWidth=2+depthT*2;
-      context.beginPath();context.ellipse(x,y,width,4+depthT*7,0,0,Math.PI);context.stroke();
-    }
-  }
+  // Keep the turquoise water free of painted channel lines; the two-channel movement remains logical.
   if(world.scene==='Laguna de juncos'){
     context.strokeStyle='#356e4d';context.lineWidth=4;
     for(let x=22;x<1000;x+=68){context.beginPath();context.moveTo(x,147);context.lineTo(x+((x/68)%2?10:-8),116);context.stroke();}
