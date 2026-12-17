@@ -169,6 +169,11 @@ function drawBackground() {
     context.fillStyle='rgba(255,255,230,.82)';
     for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);
   }
+  // Rounded, layered hills repeat the soft silhouette language of the Hero.
+  context.fillStyle='rgba(137,198,145,.48)';
+  context.beginPath();context.moveTo(0,145);context.bezierCurveTo(72,105,154,94,248,143);context.bezierCurveTo(320,111,390,108,468,145);context.lineTo(0,145);context.closePath();context.fill();
+  context.fillStyle='rgba(105,174,122,.34)';
+  context.beginPath();context.moveTo(532,145);context.bezierCurveTo(622,105,700,103,780,143);context.bezierCurveTo(855,91,944,98,1000,137);context.lineTo(1000,145);context.closePath();context.fill();
   const bank=context.createLinearGradient(0,90,0,150);
   bank.addColorStop(0,land);bank.addColorStop(1,'rgba(91,151,102,.96)');
   context.fillStyle=bank;context.beginPath();context.moveTo(0,118);
