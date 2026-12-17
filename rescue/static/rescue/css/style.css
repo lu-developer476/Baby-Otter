@@ -2454,7 +2454,7 @@ body.game-view-active > #game-view .keyboard-tip { margin-bottom:0 !important; p
 body.game-view-active > #game-view .keyboard-tip { line-height:1.2 !important; }
 
 
-/* Baby Otter: two fixed side-by-side vertical lanes with independent depth movement. */
+/* Baby Otter: two horizontal waterways, both running left-to-right with independent depth perspective. */
 #game-view .canvas-frame{width:min(100%,1000px);aspect-ratio:25/14;height:auto}
 #game-view #otter-canvas{width:100%;height:100%;aspect-ratio:25/14;object-fit:fill}
 body.game-view-active>#game-view .canvas-frame{width:min(100%,1000px);aspect-ratio:25/14}
