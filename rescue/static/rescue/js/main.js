@@ -90,8 +90,10 @@ const difficultyConfig = () => difficultyLevels[world.difficulty] || difficultyL
 const isDefence = () => world.mode === 'Defensa de represa';
 const isFreeExplore = () => world.mode === 'Exploración libre';
 function updateBest(score = highScore()) { hud.best.textContent = `${score} puntos`; }
-function laneCenter(lane) { return lane === 0 ? 270 : 730; }
-function depthScale(y) { return .72 + Math.max(0,Math.min(1,(y-145)/415))*.48; }
+function laneCenter(lane) { return lane === 0 ? 235 : 430; }
+function laneBounds(lane) { return lane === 0 ? {min:155,max:315} : {min:355,max:525}; }
+function depthScale(y) { const lane=y<335?0:1,bounds=laneBounds(lane); return .72+Math.max(0,Math.min(1,(y-bounds.min)/(bounds.max-bounds.min)))*.48; }
+function clampLaneDepth(y) { return Math.max(160,Math.min(520,y)); }
 function collisionRadius(a,b) { return (a.radius||0)*depthScale(a.y)+(b.radius||0)*depthScale(b.y); }
 
 function scenePalette() {
@@ -106,40 +108,44 @@ function scenePalette() {
 
 function resetGame() {
   const layouts = {
-    'Delta al atardecer': [[0,205],[1,235],[0,275],[1,310],[0,345],[1,380],[0,415],[1,445],[0,480],[1,510]],
-    'Laguna de juncos': [[1,205],[0,245],[1,280],[0,315],[1,350],[0,385],[1,420],[0,455],[1,485],[0,515]],
-    'Bosque inundado': [[0,215],[1,255],[0,290],[1,325],[0,365],[1,400],[0,435],[1,465],[0,495],[1,520]],
-    'Estuario nocturno': [[1,210],[0,250],[1,285],[0,320],[1,355],[0,390],[1,425],[0,460],[1,490],[0,515]],
-    'Cascada cristalina': [[0,200],[1,240],[0,280],[1,320],[0,360],[1,400],[0,435],[1,465],[0,495],[1,520]]
-  }[world.scene] || [[0,205],[1,235],[0,275],[1,310],[0,345],[1,380],[0,415],[1,445],[0,480],[1,510]];
-  const startY = 470;
-  player = { lane: 0, laneCooldown: 0, x: laneCenter(0, startY), y: startY, radius: 25, health: difficultyConfig().startingHealth, collected: 0, shells: 0, score: 0, invincible: 0, shield: 0 };
-  home = { x: 500, y: 151, radius: 46 };
-  dam = { x: 500, y: 164, health: 100, maxHealth: 100, branches: 0 };
-  trash = layouts.map(([lane, y], index) => ({ lane, x: laneCenter(lane, y), y, type: ['can','bag','bottle'][index % 3], radius: index % 3 === 1 ? 17 : 14, taken: false }));
-  shells = layouts.slice(0, 5).map(([lane, y], index) => { const shellY = Math.min(530, y + (index % 2 ? 18 : -18)); return { lane, x: laneCenter(lane, shellY), y: shellY, radius: 12, taken: false }; });
-  currents = world.scene === 'Bosque inundado' ? [{lane:0,x:laneCenter(0,285),y:285,radius:62,dx:0,dy:-.55},{lane:1,x:laneCenter(1,425),y:425,radius:62,dx:0,dy:.4}] : world.scene === 'Estuario nocturno' ? [{lane:0,x:laneCenter(0,390),y:390,radius:58,dx:0,dy:-.65},{lane:1,x:laneCenter(1,270),y:270,radius:58,dx:0,dy:.4}] : world.scene === 'Cascada cristalina' ? [{lane:0,x:laneCenter(0,340),y:340,radius:65,dx:0,dy:-.75},{lane:1,x:laneCenter(1,435),y:435,radius:65,dx:0,dy:.5}] : [{lane:0,x:laneCenter(0,300),y:300,radius:60,dx:0,dy:-.45},{lane:1,x:laneCenter(1,430),y:430,radius:60,dx:0,dy:.4}];
-  enemies = isDefence() || isFreeExplore() ? [] : Array.from({ length: difficultyConfig().enemyCount }, (_, i) => roamingEnemy(i));
-  bonuses = []; world.tick = 0; world.level = 1; world.spawn = 0; world.playing = true; world.paused = false;
-  pauseButton.textContent = 'Ⅱ'; pauseButton.setAttribute('aria-label', 'Pausar partida'); pauseButton.setAttribute('aria-pressed', 'false');
-  const goals = { 'En equipo': 'Reuní los residuos y regresá a casa.', 'Exploración libre': 'Explorá sin amenazas y recogé lo que encuentres.', 'Defensa de represa': 'Protegé la represa y reuní ramas.', 'Contrarreloj': 'Tenés 90 segundos: reuní tantos residuos y conchas como puedas.', 'Rescate de fauna': 'Reuní todos los residuos y las cinco conchas; después volvé a casa.' };
-  hud.goal.textContent = goals[world.mode] || goals['En equipo'];
-  updateHud(isDefence() ? '¡Dos canales, un humedal! Interceptá amenazas y reuní recursos.' : goals[world.mode]);
+    'Delta al atardecer': [[0,190,190],[1,250,395],[0,350,270],[1,410,475],[0,510,220],[1,570,430],[0,680,295],[1,735,385],[0,835,245],[1,875,490]],
+    'Laguna de juncos': [[1,180,460],[0,260,250],[1,350,390],[0,420,185],[1,515,485],[0,590,285],[1,680,410],[0,745,220],[1,830,500],[0,890,275]],
+    'Bosque inundado': [[0,175,285],[1,245,385],[0,345,205],[1,415,480],[0,510,300],[1,585,420],[0,675,235],[1,750,505],[0,845,275],[1,900,395]],
+    'Estuario nocturno': [[1,190,500],[0,260,185],[1,350,410],[0,430,285],[1,515,475],[0,590,220],[1,680,390],[0,750,305],[1,840,440],[0,900,175]],
+    'Cascada cristalina': [[0,180,200],[1,250,400],[0,350,300],[1,420,500],[0,510,175],[1,580,450],[0,675,275],[1,750,385],[0,840,230],[1,900,490]]
+  }[world.scene] || [[0,190,190],[1,250,395],[0,350,270],[1,410,475],[0,510,220],[1,570,430],[0,680,295],[1,735,385],[0,835,245],[1,875,490]];
+  player={lane:0,x:125,y:235,radius:25,health:difficultyConfig().startingHealth,collected:0,shells:0,score:0,invincible:0,shield:0};
+  home={x:900,y:335,radius:46};dam={x:92,y:335,health:100,maxHealth:100,branches:0};
+  trash=layouts.map(([lane,x,y],index)=>({lane,x,y,type:['can','bag','bottle'][index%3],radius:index%3===1?17:14,taken:false}));
+  shells=layouts.slice(0,5).map(([lane,x,y],index)=>({lane,x:x+(index%2?28:-28),y:clampLaneDepth(y+(index%2?18:-18)),radius:12,taken:false}));
+  const currentSets={
+    'Bosque inundado':[[0,420,260,62,.5,-.2],[1,690,445,62,-.35,.25]],
+    'Estuario nocturno':[[0,620,220,58,-.55,.12],[1,360,470,58,.45,-.18]],
+    'Cascada cristalina':[[0,500,285,65,.7,.12],[1,720,405,65,-.5,-.12]]
+  };
+  const chosenCurrents=currentSets[world.scene]||[[0,330,250,60,.45,-.12],[1,700,450,60,-.35,.16]];
+  currents=chosenCurrents.map(([lane,x,y,radius,dx,dy])=>({lane,x,y,radius,dx,dy}));
+  enemies=isDefence()||isFreeExplore()?[]:Array.from({length:difficultyConfig().enemyCount},(_,i)=>roamingEnemy(i));
+  bonuses=[];world.tick=0;world.level=1;world.spawn=0;world.playing=true;world.paused=false;
+  pauseButton.textContent='Ⅱ';pauseButton.setAttribute('aria-label','Pausar partida');pauseButton.setAttribute('aria-pressed','false');
+  const goals={'En equipo':'Reuní los residuos y avanzá hasta la madriguera.','Exploración libre':'Explorá los dos carriles horizontales y recogé lo que encuentres.','Defensa de represa':'Protegé la represa y reuní ramas.','Contrarreloj':'Tenés 90 segundos: reuní tantos residuos y conchas como puedas.','Rescate de fauna':'Reuní todos los residuos y las cinco conchas; después llegá a la madriguera.'};
+  hud.goal.textContent=goals[world.mode]||goals['En equipo'];
+  updateHud(isDefence()?'¡Dos carriles horizontales! Interceptá amenazas y reuní recursos.':goals[world.mode]);
 }
 
 function roamingEnemy(index) {
-  const kinds = world.scene === 'Estuario nocturno' ? ['jellyfish','eel','gull','crab'] : world.scene === 'Bosque inundado' ? ['beaver','eel','crab','gull'] : ['gull','crab','eel','turtle'];
-  const kind = kinds[index % kinds.length], lane = index % 2, y = 190 + (index * 53) % 300;
-  return { lane, x: laneCenter(lane, y), y, kind, radius: kind === 'beaver' ? 25 : kind === 'jellyfish' ? 19 : 21, speed: random(.75,1.25) * difficultyBase(), direction: index % 2 ? 1 : -1, wave: index * 2 };
+  const kinds=world.scene==='Estuario nocturno'?['jellyfish','eel','gull','crab']:world.scene==='Bosque inundado'?['beaver','eel','crab','gull']:['gull','crab','eel','turtle'];
+  const kind=kinds[index%kinds.length],lane=index%2,bounds=laneBounds(lane),y=random(bounds.min+18,bounds.max-18),x=170+(index*137)%650;
+  return {lane,x,y,kind,radius:kind==='beaver'?25:kind==='jellyfish'?19:21,speed:random(.75,1.25)*difficultyBase(),direction:index%2?1:-1,wave:index*2};
 }
 function spawnDefence() {
-  const level = 1 + Math.floor(world.tick / 600); if (level > world.level) { world.level = level; sound.play([[392,0,.12],[523,.13,.18]], 'triangle'); updateHud(`¡Oleada ${level}! Las amenazas avanzan por los dos canales.`); }
-  const interval = Math.max(26, 112 - world.level * 7 - difficultyConfig().spawnReduction);
-  if (++world.spawn < interval) return; world.spawn = 0;
-  const lane = Math.random() < .5 ? 0 : 1, y = 570, x = laneCenter(lane, y), roll = Math.random();
-  if (roll < .22) { bonuses.push({lane,x,y,kind: Math.random() < .5 ? 'branch' : 'heart',radius:15,speed:2.1 + world.level*.08}); return; }
-  const kinds = ['log','plastic','beaver','gull','eel']; const kind = kinds[Math.floor(Math.random() * Math.min(kinds.length, 2 + Math.ceil(world.level / 2)))];
-  enemies.push({lane,x,y,kind,radius:kind === 'log' ? 25 : 21,speed:(1.55 + world.level * .13) * difficultyBase(),direction:-1,wave:random(0,6),attacking:true});
+  const level=1+Math.floor(world.tick/600);if(level>world.level){world.level=level;sound.play([[392,0,.12],[523,.13,.18]],'triangle');updateHud(`¡Oleada ${level}! Las amenazas avanzan por los dos carriles.`);}
+  const interval=Math.max(26,112-world.level*7-difficultyConfig().spawnReduction);
+  if(++world.spawn<interval)return;world.spawn=0;
+  const lane=Math.random()<.5?0:1,bounds=laneBounds(lane),y=random(bounds.min+18,bounds.max-18),x=1020,roll=Math.random();
+  if(roll<.22){bonuses.push({lane,x,y,kind:Math.random()<.5?'branch':'heart',radius:15,speed:2.1+world.level*.08});return;}
+  const kinds=['log','plastic','beaver','gull','eel'],kind=kinds[Math.floor(Math.random()*Math.min(kinds.length,2+Math.ceil(world.level/2)))];
+  enemies.push({lane,x,y,kind,radius:kind==='log'?25:21,speed:(1.55+world.level*.13)*difficultyBase(),direction:-1,wave:random(0,6),attacking:true});
 }
 
 function updateHud(message) {
@@ -153,38 +159,37 @@ function updateHud(message) {
 }
 
 function drawBackground() {
-  const [top, horizon, water, land] = scenePalette();
-  context.clearRect(0,0,world.width,world.height);
-  const sky=context.createLinearGradient(0,0,0,145);sky.addColorStop(0,top);sky.addColorStop(1,horizon);context.fillStyle=sky;context.fillRect(0,0,world.width,145);
-  context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#ffd65b';context.beginPath();context.arc(world.scene==='Estuario nocturno'?790:820,58,world.scene==='Estuario nocturno'?24:34,0,Math.PI*2);context.fill();
+  const [top,horizon,water,land]=scenePalette();context.clearRect(0,0,world.width,world.height);
+  const sky=context.createLinearGradient(0,0,0,140);sky.addColorStop(0,top);sky.addColorStop(1,horizon);context.fillStyle=sky;context.fillRect(0,0,world.width,140);
+  context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#ffd65b';context.beginPath();context.arc(world.scene==='Estuario nocturno'?790:820,55,world.scene==='Estuario nocturno'?24:34,0,Math.PI*2);context.fill();
   const cloud=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='rgba(255,253,245,.92)';context.beginPath();context.arc(0,8,17,Math.PI,0);context.arc(18,0,22,Math.PI,0);context.arc(39,8,16,Math.PI,0);context.lineTo(55,16);context.lineTo(-17,16);context.closePath();context.fill();context.restore();};
-  if(world.scene!=='Estuario nocturno'){cloud(105,48,.9);cloud(635,91,.66);}else{context.fillStyle='rgba(255,255,230,.82)';for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);}
-  context.fillStyle='rgba(137,198,145,.48)';context.beginPath();context.moveTo(0,145);context.bezierCurveTo(72,105,154,94,248,143);context.bezierCurveTo(320,111,390,108,468,145);context.lineTo(0,145);context.closePath();context.fill();
-  context.fillStyle='rgba(105,174,122,.34)';context.beginPath();context.moveTo(532,145);context.bezierCurveTo(622,105,700,103,780,143);context.bezierCurveTo(855,91,944,98,1000,137);context.lineTo(1000,145);context.closePath();context.fill();
-  const bank=context.createLinearGradient(0,90,0,150);bank.addColorStop(0,land);bank.addColorStop(1,'rgba(91,151,102,.96)');context.fillStyle=bank;context.beginPath();context.moveTo(0,118);context.bezierCurveTo(150,91,255,132,375,111);context.bezierCurveTo(520,91,650,128,790,108);context.bezierCurveTo(885,94,950,107,1000,115);context.lineTo(1000,155);context.lineTo(0,155);context.closePath();context.fill();
-  // Two parallel vertical waterways, separated by a continuous central marsh spine.
-  const waterDepth=context.createLinearGradient(0,145,0,560);waterDepth.addColorStop(0,'#83dce0');waterDepth.addColorStop(.18,water);waterDepth.addColorStop(.7,'#176f87');waterDepth.addColorStop(1,'#104d6a');context.fillStyle=waterDepth;context.fillRect(78,145,844,415);
-  context.fillStyle='rgba(116,177,121,.82)';context.beginPath();context.moveTo(0,145);context.lineTo(88,145);context.bezierCurveTo(82,280,84,430,42,560);context.lineTo(0,560);context.closePath();context.fill();context.beginPath();context.moveTo(1000,145);context.lineTo(912,145);context.bezierCurveTo(918,280,916,430,958,560);context.lineTo(1000,560);context.closePath();context.fill();
-  context.fillStyle='rgba(77,139,91,.96)';context.beginPath();context.moveTo(462,145);context.bezierCurveTo(470,265,468,430,450,560);context.lineTo(550,560);context.bezierCurveTo(532,430,530,265,538,145);context.closePath();context.fill();
-  context.strokeStyle='rgba(237,255,244,.38)';context.lineWidth=5;[92,455,545,908].forEach(x=>{context.beginPath();context.moveTo(x,150);context.bezierCurveTo(x-3,270,x+3,430,x,558);context.stroke();});
-  context.strokeStyle='rgba(16,91,111,.16)';context.lineWidth=2;[270,730].forEach(x=>{context.beginPath();context.moveTo(x,170);context.bezierCurveTo(x+5,290,x-5,430,x,550);context.stroke();});
-  const reeds=(x,y,flip=1)=>{context.save();context.translate(x,y);context.scale(flip,1);context.strokeStyle='rgba(55,137,88,.9)';context.lineWidth=4;context.lineCap='round';for(let i=0;i<3;i++){const dx=(i-1)*9;context.beginPath();context.moveTo(dx,0);context.quadraticCurveTo(dx-8,-18,dx-4,-42-i*5);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(dx-4,-44-i*5,4,8,-.12,0,Math.PI*2);context.fill();}context.restore();};
-  for(let y=205;y<545;y+=112){reeds(72,y,1);reeds(928,y,-1);reeds(478,y,1);reeds(522,y,-1);}
+  if(world.scene!=='Estuario nocturno'){cloud(105,46,.9);cloud(635,83,.66);}else{context.fillStyle='rgba(255,255,230,.82)';for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);}
+  context.fillStyle='rgba(137,198,145,.5)';context.beginPath();context.moveTo(0,130);context.bezierCurveTo(150,90,280,125,430,112);context.bezierCurveTo(620,88,790,126,1000,105);context.lineTo(1000,150);context.lineTo(0,150);context.closePath();context.fill();
+  const bank=context.createLinearGradient(0,120,0,160);bank.addColorStop(0,land);bank.addColorStop(1,'rgba(91,151,102,.96)');context.fillStyle=bank;context.fillRect(0,135,1000,25);
+  const drawChannel=(y1,y2)=>{const g=context.createLinearGradient(0,y1,0,y2);g.addColorStop(0,'#8ce1e1');g.addColorStop(.2,water);g.addColorStop(.72,'#176f87');g.addColorStop(1,'#104d6a');context.fillStyle=g;context.fillRect(65,y1,870,y2-y1);context.fillStyle='rgba(237,255,244,.35)';context.fillRect(65,y1,870,4);context.fillRect(65,y2-4,870,4);};
+  // Two distinct horizontal waterways, each running left-to-right with its own depth gradient.
+  drawChannel(160,320);drawChannel(355,535);
+  context.fillStyle='rgba(91,151,102,.98)';context.fillRect(0,140,65,420);context.fillRect(935,140,65,420);
+  context.fillStyle='rgba(77,139,91,.98)';context.fillRect(65,320,870,35);
+  [260,740].forEach(x=>{context.fillStyle='rgba(115,190,156,.9)';context.beginPath();context.roundRect(x-34,316,68,43,14);context.fill();context.strokeStyle='rgba(215,255,235,.45)';context.lineWidth=3;context.beginPath();context.moveTo(x-24,337);context.lineTo(x+24,337);context.stroke();});
+  context.strokeStyle='rgba(237,255,244,.3)';context.lineWidth=3;[160,320,355,535].forEach(y=>{context.beginPath();context.moveTo(65,y);context.lineTo(935,y);context.stroke();});
+  const reeds=(x,y,flip=1)=>{context.save();context.translate(x,y);context.scale(flip,1);context.strokeStyle='rgba(55,137,88,.9)';context.lineWidth=4;context.lineCap='round';for(let i=0;i<3;i++){const dy=(i-1)*8;context.beginPath();context.moveTo(0,dy);context.quadraticCurveTo(-17,dy-8,-30-i*4,dy-5);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(-32-i*4,dy-5,8,4,-.12,0,Math.PI*2);context.fill();}context.restore();};
+  for(let x=110;x<930;x+=165){reeds(x,150,1);reeds(x,330,1);reeds(x,545,-1);}
   const lily=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='#45a96f';context.beginPath();context.moveTo(0,0);context.arc(0,0,18,.28,Math.PI*2-.28);context.closePath();context.fill();context.fillStyle='#ff91a5';context.beginPath();context.arc(2,-3,5,0,Math.PI*2);context.fill();context.restore();};
-  lily(150,260,.8);lily(850,395,.72);lily(360,475,.62);lily(640,300,.68);
-  context.fillStyle='rgba(255,213,112,.12)';context.beginPath();context.ellipse(270,210,55,16,Math.PI/2,0,Math.PI*2);context.fill();context.beginPath();context.ellipse(730,430,55,16,Math.PI/2,0,Math.PI*2);context.fill();
-  if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;for(let y=175;y<555;y+=42){context.beginPath();context.moveTo(86,y);context.lineTo(112,y+12);context.moveTo(914,y+5);context.lineTo(888,y+17);context.stroke();}}
-  if(world.scene==='Cascada cristalina'){context.save();context.globalAlpha=.55;[270,730].forEach(x=>{for(let y=155;y<210;y+=24){context.strokeStyle=y%2?'#eaffff':'#b5f0f4';context.lineWidth=9;context.beginPath();context.moveTo(x-35,y);context.bezierCurveTo(x-20,y+16,x+20,y+16,x+35,y+32);context.stroke();}});context.restore();}
+  lily(205,185,.72);lily(600,295,.62);lily(785,390,.72);lily(420,500,.68);
+  context.strokeStyle='rgba(220,255,250,.22)';context.lineWidth=2;for(let x=120;x<900;x+=115){context.beginPath();context.moveTo(x,215);context.quadraticCurveTo(x+35,205,x+68,215);context.stroke();context.beginPath();context.moveTo(x+28,430);context.quadraticCurveTo(x+62,420,x+96,430);context.stroke();}
+  if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;for(let x=90;x<930;x+=48){context.beginPath();context.moveTo(x,146);context.lineTo(x+10,122);context.moveTo(x+18,548);context.lineTo(x+30,525);context.stroke();}}
+  if(world.scene==='Cascada cristalina'){context.save();context.globalAlpha=.55;[0,1].forEach(lane=>{const cy=laneCenter(lane);context.strokeStyle='#eaffff';context.lineWidth=12;context.beginPath();context.moveTo(520,cy-45);context.bezierCurveTo(550,cy-20,550,cy+20,580,cy+45);context.stroke();});context.restore();}
+  if(world.scene==='Bosque inundado'){context.fillStyle='rgba(55,93,59,.7)';for(let x=120;x<930;x+=190){context.beginPath();context.arc(x,142,20,Math.PI,0);context.fill();}}
 }
 function drawDam() {
-  context.save();context.translate(dam.x,dam.y);
-  context.strokeStyle='#75523a';context.lineWidth=20;context.lineCap='round';
-  context.beginPath();context.moveTo(-138,0);context.lineTo(138,0);context.stroke();
-  context.strokeStyle='#bd8a58';context.lineWidth=5;context.beginPath();context.moveTo(-134,-7);context.lineTo(134,-7);context.stroke();
-  for(let x=-122;x<=122;x+=31){context.fillStyle='#d3a06a';context.fillRect(x-4,-13,8,26);}
-  context.fillStyle='#fff9ed';context.font='800 14px Nunito';context.textAlign='center';context.fillText(`REPRESA ${Math.ceil(dam.health)}%`,0,-25);context.restore();
+  context.save();context.translate(dam.x,dam.y);context.strokeStyle='#75523a';context.lineWidth=18;context.lineCap='round';
+  context.beginPath();context.moveTo(0,-190);context.lineTo(0,190);context.stroke();
+  context.strokeStyle='#bd8a58';context.lineWidth=5;context.beginPath();context.moveTo(-7,-184);context.lineTo(-7,184);context.stroke();
+  for(let y=-170;y<=170;y+=30){context.fillStyle='#d3a06a';context.fillRect(-13,y-4,26,8);}
+  context.fillStyle='#fff9ed';context.font='800 14px Nunito';context.textAlign='center';context.fillText(`REPRESA ${Math.ceil(dam.health)}%`,0,-205);context.restore();
 }
-function drawHome(){[0,1].forEach(lane=>{const x=laneCenter(lane);context.fillStyle='#5a402f';context.beginPath();context.arc(x,home.y,34,Math.PI,0);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(x,home.y+9,17,Math.PI,0);context.fill();});context.fillStyle='#fff9ed';context.textAlign='center';context.font='bold 16px Nunito';context.fillText('CASA',500,home.y-58);}
+function drawHome(){[0,1].forEach(lane=>{const y=laneCenter(lane);context.fillStyle='#5a402f';context.beginPath();context.arc(home.x,y,34,Math.PI/2,Math.PI*1.5);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(home.x+9,y,17,Math.PI/2,Math.PI*1.5);context.fill();});context.fillStyle='#fff9ed';context.textAlign='center';context.font='bold 16px Nunito';context.fillText('MADRIGUERA',home.x-4,145);}
 function drawTrash(i){ context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y)); if(i.type==='can'){context.fillStyle='#f8f5e8';context.fillRect(-9,-13,18,26);context.fillStyle='#f66d57';context.fillRect(-10,-12,20,5);} if(i.type==='bottle'){context.fillStyle='#d6f1e7';context.fillRect(-8,-10,16,24);context.fillRect(-4,-17,8,8);} if(i.type==='bag'||i.type==='plastic'){context.fillStyle='#8d7182';context.beginPath();context.arc(0,0,15,0,Math.PI*2);context.fill();}context.restore(); }
 function drawShell(i){context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y));context.fillStyle='#ffe6af';context.beginPath();context.arc(0,2,13,Math.PI,0);context.fill();context.strokeStyle='#e59768';context.lineWidth=2;for(let x=-8;x<=8;x+=8){context.beginPath();context.moveTo(0,1);context.lineTo(x,-10);context.stroke();}context.restore();}
 function drawEnemy(i){ context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y)); const bob=Math.sin(world.tick/12+i.wave)*4;
@@ -195,18 +200,12 @@ function drawEnemy(i){ context.save();context.translate(i.x,i.y);context.scale(d
   else if(i.kind==='beaver'){context.fillStyle='#76503b';context.beginPath();context.ellipse(0,0,25,15,0,0,Math.PI*2);context.fill();context.fillStyle='#efc687';context.fillRect(16,-4,8,10);}
   else {context.rotate(.25);context.strokeStyle='#795137';context.lineWidth=15;context.beginPath();context.moveTo(-25,0);context.lineTo(25,0);context.stroke();} context.restore(); }
 function drawBonus(i){context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y));context.fillStyle=i.kind==='branch'?'#745038':'#f66d57';context.beginPath();context.arc(0,0,16,0,Math.PI*2);context.fill();context.fillStyle='#fff9ed';context.font='bold 20px sans-serif';context.fillText(i.kind==='branch'?'➕':'♥',-10,7);context.restore();}
-function drawOtter(){const {x,y,radius}=player;context.save();context.translate(x,y);context.scale(depthScale(y),depthScale(y));if(player.invincible>0&&Math.floor(player.invincible/5)%2)context.globalAlpha=.45;context.fillStyle='#704a36';context.beginPath();context.ellipse(8,7,radius*1.35,radius*.78,0,0,Math.PI*2);context.fill();context.fillStyle='#8c6246';context.beginPath();context.arc(-13,-5,radius*.78,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(-22,-7,3.5,0,Math.PI*2);context.arc(-8,-7,3.5,0,Math.PI*2);context.fill();context.textAlign='center';context.textBaseline='bottom';context.font='800 15px Nunito';context.lineWidth=4;context.strokeStyle='#fff9ed';context.strokeText(world.otterName,0,-radius-12);context.fillStyle='#163e43';context.fillText(world.otterName,0,-radius-12);if(player.shield>0){context.strokeStyle='#ffe476';context.lineWidth=4;context.beginPath();context.arc(0,0,42,0,Math.PI*2);context.stroke();}context.restore();}
+function drawOtter(){const {x,y,radius}=player;context.save();context.translate(x,y);const scale=depthScale(y);context.scale(-scale,scale);if(player.invincible>0&&Math.floor(player.invincible/5)%2)context.globalAlpha=.45;context.fillStyle='#704a36';context.beginPath();context.ellipse(8,7,radius*1.35,radius*.78,0,0,Math.PI*2);context.fill();context.fillStyle='#8c6246';context.beginPath();context.arc(-13,-5,radius*.78,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(-22,-7,3.5,0,Math.PI*2);context.arc(-8,-7,3.5,0,Math.PI*2);context.fill();context.textAlign='center';context.textBaseline='bottom';context.font='800 15px Nunito';context.lineWidth=4;context.strokeStyle='#fff9ed';context.strokeText(world.otterName,0,-radius-12);context.fillStyle='#163e43';context.fillText(world.otterName,0,-radius-12);if(player.shield>0){context.strokeStyle='#ffe476';context.lineWidth=4;context.beginPath();context.arc(0,0,42,0,Math.PI*2);context.stroke();}context.restore();}
 function movePlayer(){
   const speed=difficultyConfig().playerSpeed*(player.shield>0?1.08:1);
-  if(player.laneCooldown>0)player.laneCooldown--;
-  if(player.laneCooldown<=0){
-    if(world.keys.ArrowLeft&&player.lane>0){player.lane=0;player.laneCooldown=12;}
-    else if(world.keys.ArrowRight&&player.lane<1){player.lane=1;player.laneCooldown=12;}
-  }
-  if(world.keys.ArrowUp)player.y-=speed;
-  if(world.keys.ArrowDown)player.y+=speed;
-  player.y=Math.max(165,Math.min(525,player.y));
-  const targetX=laneCenter(player.lane,player.y);player.x+=(targetX-player.x)*.28;
+  if(world.keys.ArrowLeft)player.x-=speed;if(world.keys.ArrowRight)player.x+=speed;
+  if(world.keys.ArrowUp)player.y-=speed;if(world.keys.ArrowDown)player.y+=speed;
+  player.x=Math.max(105,Math.min(925,player.x));player.y=clampLaneDepth(player.y);player.lane=player.y<335?0:1;
 }
 function hit(message){if(player.invincible>0||player.shield>0)return;player.health--;player.invincible=80;sound.play([[180,0,.17],[130,.1,.22]], 'sawtooth');updateHud(message);if(!player.health)endGame(`${world.otterName} necesita descansar. Usá Reiniciar para intentarlo de nuevo.`);}
 function endGame(message){if(!world.playing)return;world.playing=false;sound.stopMusic();const statsKey='otter-rescue-stats';let stats={games:0,trash:0,shells:0};try{stats={...stats,...JSON.parse(localStorage.getItem(statsKey)||'{}')};}catch{}stats.games++;stats.trash+=player.collected;stats.shells+=player.shells;localStorage.setItem(statsKey,JSON.stringify(stats));const best=Math.max(highScore(),player.score);localStorage.setItem('otter-rescue-high-score',best);updateBest(best);updateHud(message);}
@@ -214,27 +213,27 @@ function finishMission(){const bonus=player.shells===shells.length?100:0;player.
 function updateExplore(){
   const level=1+Math.floor(world.tick/720);
   if(level>world.level){world.level=level;if(!isFreeExplore())enemies.push(roamingEnemy(enemies.length+level));sound.play([[330,0,.14],[440,.12,.16]], 'triangle');updateHud(`¡El humedal cambia! Nivel de desafío ${level}.`);}
-  currents.forEach(c=>{if(distance(player,c)<c.radius){player.y+=c.dy;}});
+  currents.forEach(c=>{if(distance(player,c)<c.radius){player.x+=c.dx;player.y+=c.dy;}});
   trash.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.collected++;player.score+=20;sound.play([[294,0,.09],[392,.08,.13]], 'sine');updateHud('¡Residuo rescatado! +20 puntos');}});
   shells.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.shells++;player.score+=15;sound.play([[659,0,.1],[880,.09,.16]], 'triangle');updateHud('¡Concha encontrada! +15 puntos');}});
-  enemies.forEach(i=>{i.y+=Math.sin((world.tick+i.wave)/25)*.55;i.x=laneCenter(i.lane,i.y);if(distance(player,i)<collisionRadius(player,i))hit('¡Un invasor te bloqueó el paso!');});
+  enemies.forEach(i=>{const bounds=laneBounds(i.lane);i.y=Math.max(bounds.min+12,Math.min(bounds.max-12,i.y+Math.sin((world.tick+i.wave)/25)*.42));i.x+=Math.sin((world.tick+i.wave)/34)*.45;if(distance(player,i)<collisionRadius(player,i))hit('¡Un invasor te bloqueó el paso!');});
   const allTrash=player.collected===trash.length,allShells=player.shells===shells.length;
-  const reachedHome=player.y<=home.y+player.radius+24;
+  const reachedHome=player.x>=home.x-player.radius-24;
   if(world.mode==='En equipo'&&allTrash&&reachedHome)finishMission();
   if(world.mode==='Rescate de fauna'&&allTrash&&allShells&&reachedHome)finishMission();
 }
 function updateDefence(){
   spawnDefence();
   enemies.forEach(i=>{
-    i.y-=i.speed;i.x=laneCenter(i.lane,i.y);
-    if(distance(player,i)<collisionRadius(player,i)){i.y=620;player.score+=12;dam.branches++;sound.play([[440,0,.1],[587,.1,.14]], 'square');updateHud('¡Atajaste una amenaza! +12 puntos');}
-    if(i.y<dam.y+18){i.y=620;dam.health-=i.kind==='beaver'?18:11;sound.play([[160,0,.2]], 'sawtooth');updateHud('¡La represa recibió un golpe!');}
+    i.x-=i.speed;i.y+=Math.sin((world.tick+i.wave)/22)*.35;
+    if(distance(player,i)<collisionRadius(player,i)){i.x=-100;player.score+=12;dam.branches++;sound.play([[440,0,.1],[587,.1,.14]],'square');updateHud('¡Atajaste una amenaza! +12 puntos');}
+    if(i.x<dam.x+24){i.x=-100;dam.health-=i.kind==='beaver'?18:11;sound.play([[160,0,.2]],'sawtooth');updateHud('¡La represa recibió un golpe!');}
   });
   bonuses.forEach(i=>{
-    i.y-=i.speed;i.x=laneCenter(i.lane,i.y);
-    if(distance(player,i)<player.radius+i.radius){i.y=620;if(i.kind==='branch'){dam.branches++;dam.health=Math.min(100,dam.health+12);player.score+=18;sound.play([[392,0,.1],[523,.1,.14]], 'triangle');updateHud('¡Rama entregada! Represa reparada.');}else{player.health=Math.min(3,player.health+1);player.shield=220;sound.play([[523,0,.1],[659,.1,.16]], 'sine');updateHud('¡Corazón de río! Escudo temporal.');}}
+    i.x-=i.speed;
+    if(distance(player,i)<player.radius+i.radius){i.x=-100;if(i.kind==='branch'){dam.branches++;dam.health=Math.min(100,dam.health+12);player.score+=18;sound.play([[392,0,.1],[523,.1,.14]],'triangle');updateHud('¡Rama entregada! Represa reparada.');}else{player.health=Math.min(3,player.health+1);player.shield=220;sound.play([[523,0,.1],[659,.1,.16]],'sine');updateHud('¡Corazón de río! Escudo temporal.');}}
   });
-  enemies=enemies.filter(i=>i.y>-60&&i.y<620);bonuses=bonuses.filter(i=>i.y>-60&&i.y<620);
+  enemies=enemies.filter(i=>i.x>-60&&i.x<1080);bonuses=bonuses.filter(i=>i.x>-60&&i.x<1080);
   if(dam.health<=0)endGame('La represa cedió. Reuní ramas y atajá las amenazas antes de que lleguen al dique.');
 }
 function update(){if(!world.playing||world.paused)return;world.tick++;movePlayer();isDefence()?updateDefence():updateExplore();if(world.mode==='Contrarreloj'){const seconds=Math.max(0,90-Math.floor(world.tick/60));if(world.tick%30===0)hud.message.textContent=`Contrarreloj: ${seconds} s · residuos ${player.collected}/${trash.length} · conchas ${player.shells}/${shells.length}`;if(world.tick>=5400)endGame(`¡Tiempo! ${player.collected} residuos y ${player.shells} conchas reunidas.`);}if(player.invincible>0)player.invincible--;if(player.shield>0)player.shield--;}
