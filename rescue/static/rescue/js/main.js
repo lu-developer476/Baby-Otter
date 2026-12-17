@@ -95,7 +95,7 @@ function normalizeLane(lane){return Math.max(0,Math.min(1,Math.round(Number(lane
 function laneCenter(lane){return LANE_BASELINES[normalizeLane(lane)];}
 function depthScale(lane){return LANE_SCALES[normalizeLane(lane)];}
 function laneY(lane){return laneCenter(lane)-10*depthScale(lane);}
-function applyLane(entity,lane){entity.lane=normalizeLane(lane);entity.scale=depthScale(entity.lane);entity.y=laneY(entity.lane);if(entity.baseRadius)entity.radius=entity.baseRadius*entity.scale;return entity;}
+function applyLane(entity,lane){entity.lane=normalizeLane(lane);entity.scale=depthScale(entity.lane);entity.y=laneY(entity.lane);return entity;}
 function collisionRadius(a,b){if(a.lane!==b.lane)return 0;return ((a.radius||0)+(b.radius||0))*depthScale(a.lane);}
 
 function scenePalette() {
@@ -197,9 +197,9 @@ function finishMission(){const bonus=player.shells===shells.length?100:0;player.
 function updateExplore(){
   const level=1+Math.floor(world.tick/720);
   if(level>world.level){world.level=level;if(!isFreeExplore())enemies.push(roamingEnemy(enemies.length+level));sound.play([[330,0,.14],[440,.12,.16]], 'triangle');updateHud(`¡El humedal cambia! Nivel de desafío ${level}.`);}
-  currents.forEach(c=>{if(c.lane===player.lane&&Math.abs(player.x-c.x)<c.radius){player.x+=c.dx;}});
-  trash.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.collected++;player.score+=20;sound.play([[294,0,.09],[392,.08,.13]], 'sine');updateHud('¡Residuo rescatado! +20 puntos');}});
-  shells.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.shells++;player.score+=15;sound.play([[659,0,.1],[880,.09,.16]], 'triangle');updateHud('¡Concha encontrada! +15 puntos');}});
+  currents.forEach(c=>{if(c.lane===player.lane&&Math.abs(player.x-c.x)<c.radius*depthScale(c.lane)){player.x+=c.dx;}});
+  trash.forEach(i=>{if(!i.taken&&i.lane===player.lane&&Math.abs(player.x-i.x)<(player.radius+i.radius)*depthScale(player.lane)){i.taken=true;player.collected++;player.score+=20;sound.play([[294,0,.09],[392,.08,.13]], 'sine');updateHud('¡Residuo rescatado! +20 puntos');}});
+  shells.forEach(i=>{if(!i.taken&&i.lane===player.lane&&Math.abs(player.x-i.x)<(player.radius+i.radius)*depthScale(player.lane)){i.taken=true;player.shells++;player.score+=15;sound.play([[659,0,.1],[880,.09,.16]], 'triangle');updateHud('¡Concha encontrada! +15 puntos');}});
   enemies.forEach(i=>{i.y=laneY(i.lane);i.x+=Math.sin((world.tick+i.wave)/34)*.45;if(i.lane===player.lane&&Math.abs(player.x-i.x)<collisionRadius(player,i)+12)hit('¡Un invasor te bloqueó el paso!');});
   const allTrash=player.collected===trash.length,allShells=player.shells===shells.length;
   const reachedHome=player.x>=home.x-player.radius-24;
