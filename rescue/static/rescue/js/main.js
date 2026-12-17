@@ -154,24 +154,43 @@ function updateHud(message) {
 function drawBackground() {
   const [top, horizon, water, land] = scenePalette();
   context.clearRect(0,0,world.width,world.height);
-  const sky = context.createLinearGradient(0,0,0,145);
-  sky.addColorStop(0,top); sky.addColorStop(1,horizon);
-  context.fillStyle=sky; context.fillRect(0,0,world.width,145);
-  context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#fff0a8';
-  context.beginPath(); context.arc(world.scene==='Estuario nocturno'?790:820,58,world.scene==='Estuario nocturno'?24:34,0,Math.PI*2); context.fill();
-  if(world.scene==='Estuario nocturno'){
+  const sky=context.createLinearGradient(0,0,0,145);
+  sky.addColorStop(0,top);sky.addColorStop(1,horizon);
+  context.fillStyle=sky;context.fillRect(0,0,world.width,145);
+  // Match the Hero's warm sun, soft clouds and layered green wetland horizon.
+  context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#ffd65b';
+  context.beginPath();context.arc(world.scene==='Estuario nocturno'?790:820,58,world.scene==='Estuario nocturno'?24:34,0,Math.PI*2);context.fill();
+  const cloud=(x,y,s=1)=>{
+    context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='rgba(255,253,245,.92)';
+    context.beginPath();context.arc(0,8,17,Math.PI,0);context.arc(18,0,22,Math.PI,0);context.arc(39,8,16,Math.PI,0);context.lineTo(55,16);context.lineTo(-17,16);context.closePath();context.fill();context.restore();
+  };
+  if(world.scene!=='Estuario nocturno'){cloud(105,48,.9);cloud(635,91,.66);}
+  else{
     context.fillStyle='rgba(255,255,230,.82)';
     for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);
   }
-  context.fillStyle=land;
-  if(world.scene==='Bosque inundado'){
-    for(let x=75;x<980;x+=176){context.fillRect(x,76,18,75);context.beginPath();context.arc(x+9,78,43,0,Math.PI*2);context.fill();}
-  }else{
-    context.beginPath();context.ellipse(145,139,260,30,0,0,Math.PI*2);context.ellipse(500,132,245,34,0,0,Math.PI*2);context.ellipse(855,139,255,30,0,0,Math.PI*2);context.fill();
+  const bank=context.createLinearGradient(0,90,0,150);
+  bank.addColorStop(0,land);bank.addColorStop(1,'rgba(91,151,102,.96)');
+  context.fillStyle=bank;context.beginPath();context.moveTo(0,118);
+  context.bezierCurveTo(150,91,255,132,375,111);
+  context.bezierCurveTo(520,91,650,128,790,108);
+  context.bezierCurveTo(885,94,950,107,1000,115);
+  context.lineTo(1000,155);context.lineTo(0,155);context.closePath();context.fill();
+  // Rounded tree canopies echo the illustrated Hero landscape.
+  context.fillStyle=world.scene==='Bosque inundado'?'rgba(47,91,61,.9)':'rgba(77,145,94,.58)';
+  for(let x=30;x<1000;x+=145){
+    const y=112+(Math.floor(x/145)%2)*7;
+    context.beginPath();context.arc(x,y,world.scene==='Bosque inundado'?34:22,Math.PI,0);context.fill();
   }
   const depth=context.createLinearGradient(0,145,0,560);
-  depth.addColorStop(0,'#4bb3bd');depth.addColorStop(.22,water);depth.addColorStop(.68,'#176f87');depth.addColorStop(1,'#104d6a');
+  depth.addColorStop(0,'#83dce0');depth.addColorStop(.16,water);depth.addColorStop(.68,'#176f87');depth.addColorStop(1,'#104d6a');
   context.fillStyle=depth;context.fillRect(0,145,1000,415);
+  // Soft irregular banks and a reflective waterline frame the two channels.
+  context.fillStyle='rgba(116,177,121,.55)';
+  context.beginPath();context.moveTo(0,145);context.lineTo(82,145);context.bezierCurveTo(60,275,32,420,0,560);context.closePath();context.fill();
+  context.beginPath();context.moveTo(1000,145);context.lineTo(918,145);context.bezierCurveTo(940,275,968,420,1000,560);context.closePath();context.fill();
+  context.strokeStyle='rgba(237,255,244,.32)';context.lineWidth=5;
+  context.beginPath();context.moveTo(0,151);context.bezierCurveTo(230,139,390,157,500,148);context.bezierCurveTo(690,139,830,154,1000,147);context.stroke();
   const progress=y=>Math.max(0,Math.min(1,(y-145)/415));
   const spread=y=>40+progress(y)*210;
   const leftOuter=y=>500-spread(y)-82;
@@ -207,7 +226,6 @@ function drawBackground() {
     context.fillStyle='rgba(234,255,255,.35)';context.beginPath();context.ellipse(500,166,132,18,0,0,Math.PI*2);context.fill();context.restore();
   }
 }
-
 function drawDam() {
   context.save();context.translate(dam.x,dam.y);
   context.strokeStyle='#75523a';context.lineWidth=20;context.lineCap='round';
