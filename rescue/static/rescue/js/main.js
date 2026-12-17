@@ -2,7 +2,7 @@ const $ = (selector) => document.querySelector(selector);
 const modal = $('#game-modal'); const gameForm = $('#game-form'); const game = $('#game'); const otterNameInput = $('#otter-name');
 otterNameInput.value = localStorage.getItem('otter-rescue-name') || 'Nala';
 const canvas = $('#otter-canvas'); const context = canvas.getContext('2d'); const readyModal = $('#ready-modal');
-const hud = { trash: $('#trash-count'), shells: $('#shell-count'), enemies: $('#enemy-count'), health: $('#health-count'), score: $('#score-count'), message: $('#game-message'), goal: $('#bonus-goal'), best: $('#best-score'), summary: $('#game-summary') };
+const hud = { trash: $('#trash-count'), shells: $('#shell-count'), enemies: $('#enemy-count'), health: $('#health-count'), score: $('#score-count'), timer: $('#game-timer'), level: $('#game-level'), message: $('#game-message'), goal: $('#bonus-goal'), best: $('#best-score'), summary: $('#game-summary') };
 const pauseButton = $('#pause-game');
 const soundToggle = $('#sound-toggle'); const soundVolume = $('#sound-volume'); const soundVolumeValue = $('#sound-volume-value');
 const sound = {
@@ -147,8 +147,11 @@ function spawnDefence() {
 function updateHud(message) {
   hud.trash.textContent = isDefence() ? `${dam.branches} ramas` : `${player.collected} / ${trash.length}`;
   hud.shells.textContent = isDefence() ? `${Math.ceil(dam.health)}%` : `${player.shells} / ${shells.length}`;
-  hud.enemies.textContent = isDefence() ? `${enemies.length} · oleada ${world.level}` : enemies.length;
-  hud.health.textContent = player.health; hud.score.textContent = player.score; if (message) hud.message.textContent = message;
+  hud.enemies.textContent = isDefence() ? `${enemies.length} · ${world.level}` : enemies.length;
+  hud.health.textContent = player.health; hud.score.textContent = player.score;
+  hud.timer.textContent = `${Math.floor(world.tick / 3600)}:${String(Math.floor(world.tick / 60) % 60).padStart(2, '0')}`;
+  hud.level.textContent = world.level;
+  if (message) hud.message.textContent = message;
 }
 
 function drawBackground() {
