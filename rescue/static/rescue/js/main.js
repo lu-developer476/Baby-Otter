@@ -231,7 +231,7 @@ function updateDefence(){
   enemies.forEach(i=>{
     i.x-=i.speed;i.y+=Math.sin((world.tick+i.wave)/22)*.35;
     if(distance(player,i)<collisionRadius(player,i)){i.x=-100;player.score+=12;dam.branches++;sound.play([[440,0,.1],[587,.1,.14]],'square');updateHud('¡Atajaste una amenaza! +12 puntos');}
-    if(i.x<dam.x+24){i.x=-100;dam.health-=i.kind==='beaver'?18:11;sound.play([[160,0,.2]],'sawtooth');updateHud('¡La represa recibió un golpe!');}
+    if(i.x>-50&&i.x<dam.x+24){i.x=-100;dam.health-=i.kind==='beaver'?18:11;sound.play([[160,0,.2]],'sawtooth');updateHud('¡La represa recibió un golpe!');}
   });
   bonuses.forEach(i=>{
     i.x-=i.speed;
