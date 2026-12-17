@@ -2419,3 +2419,28 @@ body.game-view-active > #game-view .game-status {
   line-height:1.25 !important;
   text-align:center !important;
 }
+
+
+/* December 17: status and controls use content-height rows with no empty space underneath. */
+body.game-view-active > #game-view .game-dialog {
+  grid-template-rows: 42px minmax(0, 1fr) min-content min-content !important;
+  padding-bottom: 0 !important;
+}
+body.game-view-active > #game-view .game-status {
+  grid-row: 3 !important;
+  align-self: center !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+body.game-view-active > #game-view .keyboard-tip {
+  grid-row: 4 !important;
+  align-self: center !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  line-height: 1.2 !important;
+}
