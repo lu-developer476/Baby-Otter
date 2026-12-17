@@ -184,6 +184,11 @@ function drawBackground(){
   if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;for(let x=24;x<980;x+=48){context.beginPath();context.moveTo(x,180);context.quadraticCurveTo(x+12,167,x+10,147);context.stroke();}}
   if(world.scene==='Cascada cristalina'){context.save();context.globalAlpha=.48;const fall=context.createLinearGradient(0,180,0,420);fall.addColorStop(0,'rgba(235,255,255,.42)');fall.addColorStop(.62,'rgba(210,250,255,.2)');fall.addColorStop(1,'rgba(210,250,255,0)');context.fillStyle=fall;context.fillRect(470,180,130,250);context.strokeStyle='rgba(231,255,255,.5)';context.lineWidth=10;for(let x=480;x<=590;x+=30){context.beginPath();context.moveTo(x,185);context.bezierCurveTo(x-12,260,x+12,335,x,410);context.stroke();}context.restore();}
   if(world.scene==='Bosque inundado'){context.fillStyle='rgba(55,93,59,.66)';for(let x=50;x<980;x+=190){context.beginPath();context.arc(x,145,20,Math.PI,0);context.fill();context.beginPath();context.arc(x+17,149,15,Math.PI,0);context.fill();}}
+  // Foreground depth shelf and underwater silhouettes: one continuous basin, not separate channels.
+  const foreground=context.createLinearGradient(0,360,0,560);foreground.addColorStop(0,'rgba(10,91,111,0)');foreground.addColorStop(.58,'rgba(8,72,96,.12)');foreground.addColorStop(1,'rgba(5,43,69,.34)');context.fillStyle=foreground;context.fillRect(0,360,1000,200);
+  for(let i=0;i<6;i++){const x=72+i*174,y=500+(i%2)*27;context.fillStyle='rgba(12,66,75,.18)';context.beginPath();context.ellipse(x,y,35+(i%3)*9,8,Math.sin(i)*.12,0,Math.PI*2);context.fill();context.strokeStyle='rgba(197,244,230,.14)';context.lineWidth=2;context.beginPath();context.ellipse(x+18,y-13,27,4,-.08,0,Math.PI*2);context.stroke();}
+  // Sunlit surface glints reinforce the distance-to-foreground scale.
+  for(let i=0;i<11;i++){const x=(i*97+world.tick*.18)%1000,y=208+(i*31)%260,w=18+(i%4)*9;context.strokeStyle=`rgba(242,255,246,${.12+(i%3)*.035})`;context.lineWidth=1.4;context.beginPath();context.moveTo(x,y);context.quadraticCurveTo(x+w/2,y-2,x+w,y+Math.sin(world.tick/30+i)*2);context.stroke();}
 }
 function drawDam(){
  context.save();context.strokeStyle='#75523a';context.lineWidth=18;context.lineCap='round';context.beginPath();context.moveTo(dam.x,210);context.lineTo(dam.x,540);context.stroke();
