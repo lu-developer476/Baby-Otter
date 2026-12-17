@@ -90,11 +90,9 @@ const difficultyConfig = () => difficultyLevels[world.difficulty] || difficultyL
 const isDefence = () => world.mode === 'Defensa de represa';
 const isFreeExplore = () => world.mode === 'Exploración libre';
 function updateBest(score = highScore()) { hud.best.textContent = `${score} puntos`; }
-function laneCenter(lane, y) {
-  const depth = Math.max(0, Math.min(1, (y - 145) / 415));
-  const spread = 40 + depth * 210;
-  return 500 + (lane === 0 ? -spread : spread);
-}
+function laneCenter(lane) { return lane === 0 ? 270 : 730; }
+function depthScale(y) { return .72 + Math.max(0,Math.min(1,(y-145)/415))*.48; }
+function collisionRadius(a,b) { return (a.radius||0)*depthScale(a.y)+(b.radius||0)*depthScale(b.y); }
 
 function scenePalette() {
   return {
@@ -157,86 +155,26 @@ function updateHud(message) {
 function drawBackground() {
   const [top, horizon, water, land] = scenePalette();
   context.clearRect(0,0,world.width,world.height);
-  const sky=context.createLinearGradient(0,0,0,145);
-  sky.addColorStop(0,top);sky.addColorStop(1,horizon);
-  context.fillStyle=sky;context.fillRect(0,0,world.width,145);
-  // Match the Hero's warm sun, soft clouds and layered green wetland horizon.
-  context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#ffd65b';
-  context.beginPath();context.arc(world.scene==='Estuario nocturno'?790:820,58,world.scene==='Estuario nocturno'?24:34,0,Math.PI*2);context.fill();
-  const cloud=(x,y,s=1)=>{
-    context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='rgba(255,253,245,.92)';
-    context.beginPath();context.arc(0,8,17,Math.PI,0);context.arc(18,0,22,Math.PI,0);context.arc(39,8,16,Math.PI,0);context.lineTo(55,16);context.lineTo(-17,16);context.closePath();context.fill();context.restore();
-  };
-  if(world.scene!=='Estuario nocturno'){cloud(105,48,.9);cloud(635,91,.66);}
-  else{
-    context.fillStyle='rgba(255,255,230,.82)';
-    for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);
-  }
-  // Rounded, layered hills repeat the soft silhouette language of the Hero.
-  context.fillStyle='rgba(137,198,145,.48)';
-  context.beginPath();context.moveTo(0,145);context.bezierCurveTo(72,105,154,94,248,143);context.bezierCurveTo(320,111,390,108,468,145);context.lineTo(0,145);context.closePath();context.fill();
-  context.fillStyle='rgba(105,174,122,.34)';
-  context.beginPath();context.moveTo(532,145);context.bezierCurveTo(622,105,700,103,780,143);context.bezierCurveTo(855,91,944,98,1000,137);context.lineTo(1000,145);context.closePath();context.fill();
-  const bank=context.createLinearGradient(0,90,0,150);
-  bank.addColorStop(0,land);bank.addColorStop(1,'rgba(91,151,102,.96)');
-  context.fillStyle=bank;context.beginPath();context.moveTo(0,118);
-  context.bezierCurveTo(150,91,255,132,375,111);
-  context.bezierCurveTo(520,91,650,128,790,108);
-  context.bezierCurveTo(885,94,950,107,1000,115);
-  context.lineTo(1000,155);context.lineTo(0,155);context.closePath();context.fill();
-  // Rounded tree canopies echo the illustrated Hero landscape.
-  context.fillStyle=world.scene==='Bosque inundado'?'rgba(47,91,61,.9)':'rgba(77,145,94,.58)';
-  for(let x=30;x<1000;x+=145){
-    const y=112+(Math.floor(x/145)%2)*7;
-    context.beginPath();context.arc(x,y,world.scene==='Bosque inundado'?34:22,Math.PI,0);context.fill();
-  }
-  const depth=context.createLinearGradient(0,145,0,560);
-  depth.addColorStop(0,'#83dce0');depth.addColorStop(.16,water);depth.addColorStop(.68,'#176f87');depth.addColorStop(1,'#104d6a');
-  context.fillStyle=depth;context.fillRect(0,145,1000,415);
-  // Soft irregular banks and a reflective waterline frame the two channels.
-  context.fillStyle='rgba(116,177,121,.55)';
-  context.beginPath();context.moveTo(0,145);context.lineTo(82,145);context.bezierCurveTo(60,275,32,420,0,560);context.closePath();context.fill();
-  context.beginPath();context.moveTo(1000,145);context.lineTo(918,145);context.bezierCurveTo(940,275,968,420,1000,560);context.closePath();context.fill();
-  context.strokeStyle='rgba(237,255,244,.32)';context.lineWidth=5;
-  context.beginPath();context.moveTo(0,151);context.bezierCurveTo(230,139,390,157,500,148);context.bezierCurveTo(690,139,830,154,1000,147);context.stroke();
-  // Hero-inspired wetland details: soft banks, reeds, lily pads and warm reflections.
-  context.fillStyle='rgba(126,190,137,.28)';
-  context.beginPath();context.moveTo(0,145);context.bezierCurveTo(85,108,155,119,235,148);context.lineTo(235,165);context.lineTo(0,165);context.closePath();context.fill();
-  context.beginPath();context.moveTo(1000,145);context.bezierCurveTo(915,108,845,119,765,148);context.lineTo(765,165);context.lineTo(1000,165);context.closePath();context.fill();
-  const drawReeds=(x,base,flip=1)=>{
-    context.save();context.translate(x,base);context.scale(flip,1);context.strokeStyle='rgba(55,137,88,.88)';context.lineWidth=4;context.lineCap='round';
-    for(let i=0;i<3;i++){const dx=(i-1)*9;context.beginPath();context.moveTo(dx,0);context.quadraticCurveTo(dx-8,-18,dx-4,-42-i*5);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(dx-4,-44-i*5,4,8,-.12,0,Math.PI*2);context.fill();}
-    context.restore();
-  };
-  drawReeds(28,157,1);drawReeds(972,157,-1);
-  const drawLily=(x,y,scale=1)=>{
-    context.save();context.translate(x,y);context.scale(scale,scale);context.fillStyle='#45a96f';context.beginPath();context.moveTo(0,0);context.arc(0,0,18,.28,Math.PI*2-.28);context.closePath();context.fill();
-    context.fillStyle='#ff91a5';context.beginPath();context.arc(2,-3,5,0,Math.PI*2);context.fill();context.restore();
-  };
-  drawLily(94,250,.8);drawLily(906,380,.72);
-  context.fillStyle='rgba(255,213,112,.12)';context.beginPath();context.ellipse(820,190,92,15,0,0,Math.PI*2);context.fill();
-  const progress=y=>Math.max(0,Math.min(1,(y-145)/415));
-  const spread=y=>40+progress(y)*210;
-  const leftOuter=y=>500-spread(y)-82;
-  const rightOuter=y=>500+spread(y)+82;
-  const drawLaneBand=(left,right,fill)=>{
-    context.fillStyle=fill;context.beginPath();context.moveTo(left(145),145);
-    context.bezierCurveTo(left(275),275,left(420),420,left(560),560);
-    context.lineTo(right(560),560);context.bezierCurveTo(right(420),420,right(275),275,right(145),145);
-    context.closePath();context.fill();
-  };
-  drawLaneBand(y=>leftOuter(y),y=>500,'rgba(153,237,222,.055)');
-  drawLaneBand(y=>500,y=>rightOuter(y),'rgba(89,211,211,.065)');
-  // Keep the turquoise water free of painted channel lines; the two-channel movement remains logical.
-  if(world.scene==='Laguna de juncos'){
-    context.strokeStyle='#356e4d';context.lineWidth=4;
-    for(let x=22;x<1000;x+=68){context.beginPath();context.moveTo(x,147);context.lineTo(x+((x/68)%2?10:-8),116);context.stroke();}
-  }
-  if(world.scene==='Cascada cristalina'){
-    context.save();context.globalAlpha=.55;
-    for(let x=420;x<=580;x+=32){context.strokeStyle=x%2?'#eaffff':'#b5f0f4';context.lineWidth=x%3?9:15;context.beginPath();context.moveTo(x,104);context.bezierCurveTo(x-14,126,x+13,137,x,164);context.stroke();}
-    context.fillStyle='rgba(234,255,255,.35)';context.beginPath();context.ellipse(500,166,132,18,0,0,Math.PI*2);context.fill();context.restore();
-  }
+  const sky=context.createLinearGradient(0,0,0,145);sky.addColorStop(0,top);sky.addColorStop(1,horizon);context.fillStyle=sky;context.fillRect(0,0,world.width,145);
+  context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#ffd65b';context.beginPath();context.arc(world.scene==='Estuario nocturno'?790:820,58,world.scene==='Estuario nocturno'?24:34,0,Math.PI*2);context.fill();
+  const cloud=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='rgba(255,253,245,.92)';context.beginPath();context.arc(0,8,17,Math.PI,0);context.arc(18,0,22,Math.PI,0);context.arc(39,8,16,Math.PI,0);context.lineTo(55,16);context.lineTo(-17,16);context.closePath();context.fill();context.restore();};
+  if(world.scene!=='Estuario nocturno'){cloud(105,48,.9);cloud(635,91,.66);}else{context.fillStyle='rgba(255,255,230,.82)';for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);}
+  context.fillStyle='rgba(137,198,145,.48)';context.beginPath();context.moveTo(0,145);context.bezierCurveTo(72,105,154,94,248,143);context.bezierCurveTo(320,111,390,108,468,145);context.lineTo(0,145);context.closePath();context.fill();
+  context.fillStyle='rgba(105,174,122,.34)';context.beginPath();context.moveTo(532,145);context.bezierCurveTo(622,105,700,103,780,143);context.bezierCurveTo(855,91,944,98,1000,137);context.lineTo(1000,145);context.closePath();context.fill();
+  const bank=context.createLinearGradient(0,90,0,150);bank.addColorStop(0,land);bank.addColorStop(1,'rgba(91,151,102,.96)');context.fillStyle=bank;context.beginPath();context.moveTo(0,118);context.bezierCurveTo(150,91,255,132,375,111);context.bezierCurveTo(520,91,650,128,790,108);context.bezierCurveTo(885,94,950,107,1000,115);context.lineTo(1000,155);context.lineTo(0,155);context.closePath();context.fill();
+  // Two parallel vertical waterways, separated by a continuous central marsh spine.
+  const waterDepth=context.createLinearGradient(0,145,0,560);waterDepth.addColorStop(0,'#83dce0');waterDepth.addColorStop(.18,water);waterDepth.addColorStop(.7,'#176f87');waterDepth.addColorStop(1,'#104d6a');context.fillStyle=waterDepth;context.fillRect(78,145,844,415);
+  context.fillStyle='rgba(116,177,121,.82)';context.beginPath();context.moveTo(0,145);context.lineTo(88,145);context.bezierCurveTo(82,280,84,430,42,560);context.lineTo(0,560);context.closePath();context.fill();context.beginPath();context.moveTo(1000,145);context.lineTo(912,145);context.bezierCurveTo(918,280,916,430,958,560);context.lineTo(1000,560);context.closePath();context.fill();
+  context.fillStyle='rgba(77,139,91,.96)';context.beginPath();context.moveTo(462,145);context.bezierCurveTo(470,265,468,430,450,560);context.lineTo(550,560);context.bezierCurveTo(532,430,530,265,538,145);context.closePath();context.fill();
+  context.strokeStyle='rgba(237,255,244,.38)';context.lineWidth=5;[92,455,545,908].forEach(x=>{context.beginPath();context.moveTo(x,150);context.bezierCurveTo(x-3,270,x+3,430,x,558);context.stroke();});
+  context.strokeStyle='rgba(16,91,111,.16)';context.lineWidth=2;[270,730].forEach(x=>{context.beginPath();context.moveTo(x,170);context.bezierCurveTo(x+5,290,x-5,430,x,550);context.stroke();});
+  const reeds=(x,y,flip=1)=>{context.save();context.translate(x,y);context.scale(flip,1);context.strokeStyle='rgba(55,137,88,.9)';context.lineWidth=4;context.lineCap='round';for(let i=0;i<3;i++){const dx=(i-1)*9;context.beginPath();context.moveTo(dx,0);context.quadraticCurveTo(dx-8,-18,dx-4,-42-i*5);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(dx-4,-44-i*5,4,8,-.12,0,Math.PI*2);context.fill();}context.restore();};
+  for(let y=205;y<545;y+=112){reeds(72,y,1);reeds(928,y,-1);reeds(478,y,1);reeds(522,y,-1);}
+  const lily=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='#45a96f';context.beginPath();context.moveTo(0,0);context.arc(0,0,18,.28,Math.PI*2-.28);context.closePath();context.fill();context.fillStyle='#ff91a5';context.beginPath();context.arc(2,-3,5,0,Math.PI*2);context.fill();context.restore();};
+  lily(150,260,.8);lily(850,395,.72);lily(360,475,.62);lily(640,300,.68);
+  context.fillStyle='rgba(255,213,112,.12)';context.beginPath();context.ellipse(270,210,55,16,Math.PI/2,0,Math.PI*2);context.fill();context.beginPath();context.ellipse(730,430,55,16,Math.PI/2,0,Math.PI*2);context.fill();
+  if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;for(let y=175;y<555;y+=42){context.beginPath();context.moveTo(86,y);context.lineTo(112,y+12);context.moveTo(914,y+5);context.lineTo(888,y+17);context.stroke();}}
+  if(world.scene==='Cascada cristalina'){context.save();context.globalAlpha=.55;[270,730].forEach(x=>{for(let y=155;y<210;y+=24){context.strokeStyle=y%2?'#eaffff':'#b5f0f4';context.lineWidth=9;context.beginPath();context.moveTo(x-35,y);context.bezierCurveTo(x-20,y+16,x+20,y+16,x+35,y+32);context.stroke();}});context.restore();}
 }
 function drawDam() {
   context.save();context.translate(dam.x,dam.y);
@@ -246,18 +184,18 @@ function drawDam() {
   for(let x=-122;x<=122;x+=31){context.fillStyle='#d3a06a';context.fillRect(x-4,-13,8,26);}
   context.fillStyle='#fff9ed';context.font='800 14px Nunito';context.textAlign='center';context.fillText(`REPRESA ${Math.ceil(dam.health)}%`,0,-25);context.restore();
 }
-function drawHome(){context.fillStyle='#5a402f';context.beginPath();context.arc(home.x,home.y,home.radius,Math.PI,0);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(home.x,home.y+12,21,Math.PI,0);context.fill();context.fillStyle='#fff9ed';context.textAlign='center';context.font='bold 16px Nunito';context.fillText('CASA',home.x,home.y-58);}
-function drawTrash(i){ context.save();context.translate(i.x,i.y); if(i.type==='can'){context.fillStyle='#f8f5e8';context.fillRect(-9,-13,18,26);context.fillStyle='#f66d57';context.fillRect(-10,-12,20,5);} if(i.type==='bottle'){context.fillStyle='#d6f1e7';context.fillRect(-8,-10,16,24);context.fillRect(-4,-17,8,8);} if(i.type==='bag'||i.type==='plastic'){context.fillStyle='#8d7182';context.beginPath();context.arc(0,0,15,0,Math.PI*2);context.fill();}context.restore(); }
-function drawShell(i){context.save();context.translate(i.x,i.y);context.fillStyle='#ffe6af';context.beginPath();context.arc(0,2,13,Math.PI,0);context.fill();context.strokeStyle='#e59768';context.lineWidth=2;for(let x=-8;x<=8;x+=8){context.beginPath();context.moveTo(0,1);context.lineTo(x,-10);context.stroke();}context.restore();}
-function drawEnemy(i){ context.save();context.translate(i.x,i.y); const bob=Math.sin(world.tick/12+i.wave)*4;
+function drawHome(){[0,1].forEach(lane=>{const x=laneCenter(lane);context.fillStyle='#5a402f';context.beginPath();context.arc(x,home.y,34,Math.PI,0);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(x,home.y+9,17,Math.PI,0);context.fill();});context.fillStyle='#fff9ed';context.textAlign='center';context.font='bold 16px Nunito';context.fillText('CASA',500,home.y-58);}
+function drawTrash(i){ context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y)); if(i.type==='can'){context.fillStyle='#f8f5e8';context.fillRect(-9,-13,18,26);context.fillStyle='#f66d57';context.fillRect(-10,-12,20,5);} if(i.type==='bottle'){context.fillStyle='#d6f1e7';context.fillRect(-8,-10,16,24);context.fillRect(-4,-17,8,8);} if(i.type==='bag'||i.type==='plastic'){context.fillStyle='#8d7182';context.beginPath();context.arc(0,0,15,0,Math.PI*2);context.fill();}context.restore(); }
+function drawShell(i){context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y));context.fillStyle='#ffe6af';context.beginPath();context.arc(0,2,13,Math.PI,0);context.fill();context.strokeStyle='#e59768';context.lineWidth=2;for(let x=-8;x<=8;x+=8){context.beginPath();context.moveTo(0,1);context.lineTo(x,-10);context.stroke();}context.restore();}
+function drawEnemy(i){ context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y)); const bob=Math.sin(world.tick/12+i.wave)*4;
   if(i.kind==='gull'){context.translate(0,bob);context.fillStyle='#f5f2e8';context.beginPath();context.ellipse(0,0,18,10,0,0,Math.PI*2);context.fill();context.strokeStyle='#5d5576';context.lineWidth=6;context.beginPath();context.moveTo(-4,0);context.lineTo(-22,-10);context.moveTo(4,0);context.lineTo(22,-10);context.stroke();context.fillStyle='#f6bc48';context.fillRect(16,-2,10,4);}
   else if(i.kind==='crab'){context.fillStyle='#e96b52';context.beginPath();context.ellipse(0,2,21,14,0,0,Math.PI*2);context.fill();context.strokeStyle='#e96b52';context.lineWidth=4;for(let x=-14;x<=14;x+=9){context.beginPath();context.moveTo(x,8);context.lineTo(x+(x<0?-7:7),18);context.stroke();}}
   else if(i.kind==='eel'){context.rotate(bob*.04);context.strokeStyle='#334c55';context.lineWidth=12;context.lineCap='round';context.beginPath();context.moveTo(-18,0);context.quadraticCurveTo(0,-15,19,1);context.stroke();context.fillStyle='#f7d85d';context.beginPath();context.arc(18,1,5,0,Math.PI*2);context.fill();}
   else if(i.kind==='jellyfish'){context.fillStyle='#d98bc7';context.beginPath();context.arc(0,-4,16,Math.PI,0);context.fill();context.strokeStyle='#d98bc7';context.lineWidth=3;for(let x=-10;x<=10;x+=7){context.beginPath();context.moveTo(x,0);context.quadraticCurveTo(x+4,14,x,20);context.stroke();}}
   else if(i.kind==='beaver'){context.fillStyle='#76503b';context.beginPath();context.ellipse(0,0,25,15,0,0,Math.PI*2);context.fill();context.fillStyle='#efc687';context.fillRect(16,-4,8,10);}
   else {context.rotate(.25);context.strokeStyle='#795137';context.lineWidth=15;context.beginPath();context.moveTo(-25,0);context.lineTo(25,0);context.stroke();} context.restore(); }
-function drawBonus(i){context.save();context.translate(i.x,i.y);context.fillStyle=i.kind==='branch'?'#745038':'#f66d57';context.beginPath();context.arc(0,0,16,0,Math.PI*2);context.fill();context.fillStyle='#fff9ed';context.font='bold 20px sans-serif';context.fillText(i.kind==='branch'?'➕':'♥',-10,7);context.restore();}
-function drawOtter(){const {x,y,radius}=player;context.save();context.translate(x,y);if(player.invincible>0&&Math.floor(player.invincible/5)%2)context.globalAlpha=.45;context.fillStyle='#704a36';context.beginPath();context.ellipse(8,7,radius*1.35,radius*.78,0,0,Math.PI*2);context.fill();context.fillStyle='#8c6246';context.beginPath();context.arc(-13,-5,radius*.78,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(-22,-7,3.5,0,Math.PI*2);context.arc(-8,-7,3.5,0,Math.PI*2);context.fill();context.textAlign='center';context.textBaseline='bottom';context.font='800 15px Nunito';context.lineWidth=4;context.strokeStyle='#fff9ed';context.strokeText(world.otterName,0,-radius-12);context.fillStyle='#163e43';context.fillText(world.otterName,0,-radius-12);if(player.shield>0){context.strokeStyle='#ffe476';context.lineWidth=4;context.beginPath();context.arc(0,0,42,0,Math.PI*2);context.stroke();}context.restore();}
+function drawBonus(i){context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y));context.fillStyle=i.kind==='branch'?'#745038':'#f66d57';context.beginPath();context.arc(0,0,16,0,Math.PI*2);context.fill();context.fillStyle='#fff9ed';context.font='bold 20px sans-serif';context.fillText(i.kind==='branch'?'➕':'♥',-10,7);context.restore();}
+function drawOtter(){const {x,y,radius}=player;context.save();context.translate(x,y);context.scale(depthScale(y),depthScale(y));if(player.invincible>0&&Math.floor(player.invincible/5)%2)context.globalAlpha=.45;context.fillStyle='#704a36';context.beginPath();context.ellipse(8,7,radius*1.35,radius*.78,0,0,Math.PI*2);context.fill();context.fillStyle='#8c6246';context.beginPath();context.arc(-13,-5,radius*.78,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(-22,-7,3.5,0,Math.PI*2);context.arc(-8,-7,3.5,0,Math.PI*2);context.fill();context.textAlign='center';context.textBaseline='bottom';context.font='800 15px Nunito';context.lineWidth=4;context.strokeStyle='#fff9ed';context.strokeText(world.otterName,0,-radius-12);context.fillStyle='#163e43';context.fillText(world.otterName,0,-radius-12);if(player.shield>0){context.strokeStyle='#ffe476';context.lineWidth=4;context.beginPath();context.arc(0,0,42,0,Math.PI*2);context.stroke();}context.restore();}
 function movePlayer(){
   const speed=difficultyConfig().playerSpeed*(player.shield>0?1.08:1);
   if(player.laneCooldown>0)player.laneCooldown--;
@@ -279,16 +217,17 @@ function updateExplore(){
   currents.forEach(c=>{if(distance(player,c)<c.radius){player.y+=c.dy;}});
   trash.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.collected++;player.score+=20;sound.play([[294,0,.09],[392,.08,.13]], 'sine');updateHud('¡Residuo rescatado! +20 puntos');}});
   shells.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.shells++;player.score+=15;sound.play([[659,0,.1],[880,.09,.16]], 'triangle');updateHud('¡Concha encontrada! +15 puntos');}});
-  enemies.forEach(i=>{i.y+=Math.sin((world.tick+i.wave)/25)*.55;i.x=laneCenter(i.lane,i.y);if(distance(player,i)<player.radius+i.radius)hit('¡Un invasor te bloqueó el paso!');});
+  enemies.forEach(i=>{i.y+=Math.sin((world.tick+i.wave)/25)*.55;i.x=laneCenter(i.lane,i.y);if(distance(player,i)<collisionRadius(player,i))hit('¡Un invasor te bloqueó el paso!');});
   const allTrash=player.collected===trash.length,allShells=player.shells===shells.length;
-  if(world.mode==='En equipo'&&allTrash&&distance(player,home)<player.radius+home.radius)finishMission();
-  if(world.mode==='Rescate de fauna'&&allTrash&&allShells&&distance(player,home)<player.radius+home.radius)finishMission();
+  const reachedHome=player.y<=home.y+player.radius+24;
+  if(world.mode==='En equipo'&&allTrash&&reachedHome)finishMission();
+  if(world.mode==='Rescate de fauna'&&allTrash&&allShells&&reachedHome)finishMission();
 }
 function updateDefence(){
   spawnDefence();
   enemies.forEach(i=>{
     i.y-=i.speed;i.x=laneCenter(i.lane,i.y);
-    if(distance(player,i)<player.radius+i.radius){i.y=620;player.score+=12;dam.branches++;sound.play([[440,0,.1],[587,.1,.14]], 'square');updateHud('¡Atajaste una amenaza! +12 puntos');}
+    if(distance(player,i)<collisionRadius(player,i)){i.y=620;player.score+=12;dam.branches++;sound.play([[440,0,.1],[587,.1,.14]], 'square');updateHud('¡Atajaste una amenaza! +12 puntos');}
     if(i.y<dam.y+18){i.y=620;dam.health-=i.kind==='beaver'?18:11;sound.play([[160,0,.2]], 'sawtooth');updateHud('¡La represa recibió un golpe!');}
   });
   bonuses.forEach(i=>{
