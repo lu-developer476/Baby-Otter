@@ -152,23 +152,38 @@ function updateHud(message) {
 }
 
 function drawBackground(){
- const [top,horizon,water,land]=scenePalette();context.clearRect(0,0,world.width,world.height);
- const sky=context.createLinearGradient(0,0,0,165);sky.addColorStop(0,top);sky.addColorStop(1,horizon);context.fillStyle=sky;context.fillRect(0,0,1000,165);
- context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#ffd65b';context.beginPath();context.arc(world.scene==='Estuario nocturno'?790:820,55,world.scene==='Estuario nocturno'?24:34,0,Math.PI*2);context.fill();
- const cloud=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='rgba(255,253,245,.92)';context.beginPath();context.arc(0,8,17,Math.PI,0);context.arc(18,0,22,Math.PI,0);context.arc(39,8,16,Math.PI,0);context.lineTo(55,16);context.lineTo(-17,16);context.closePath();context.fill();context.restore();};
- if(world.scene!=='Estuario nocturno'){cloud(105,46,.9);cloud(635,83,.66);}else{context.fillStyle='rgba(255,255,230,.82)';for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);}
- context.fillStyle=land;context.beginPath();context.moveTo(0,135);context.bezierCurveTo(180,105,300,145,470,125);context.bezierCurveTo(660,105,830,140,1000,118);context.lineTo(1000,185);context.lineTo(0,185);context.closePath();context.fill();
- const wg=context.createLinearGradient(0,175,0,560);wg.addColorStop(0,'#a2e7df');wg.addColorStop(.32,water);wg.addColorStop(.72,'#176f87');wg.addColorStop(1,'#104d6a');context.fillStyle=wg;context.fillRect(0,175,1000,385);
- context.fillStyle='rgba(228,255,242,.3)';context.fillRect(0,177,1000,4);
- context.strokeStyle='rgba(239,255,246,.2)';context.lineWidth=2;for(let x=35;x<980;x+=115){context.beginPath();context.moveTo(x,260);context.quadraticCurveTo(x+34,250,x+70,260);context.stroke();context.beginPath();context.moveTo(x+28,445);context.quadraticCurveTo(x+65,433,x+100,445);context.stroke();}
- const reeds=(x,y,flip=1)=>{context.save();context.translate(x,y);context.scale(flip,1);context.strokeStyle='rgba(55,137,88,.9)';context.lineWidth=4;context.lineCap='round';for(let i=0;i<3;i++){const dy=(i-1)*8;context.beginPath();context.moveTo(0,dy);context.quadraticCurveTo(-17,dy-8,-30-i*4,dy-5);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(-32-i*4,dy-5,8,4,-.12,0,Math.PI*2);context.fill();}context.restore();};
- for(let x=35;x<980;x+=155){reeds(x,180,1);reeds(x,550,-1);}
- const lily=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='#45a96f';context.beginPath();context.moveTo(0,0);context.arc(0,0,18,.28,Math.PI*2-.28);context.closePath();context.fill();context.fillStyle='#ff91a5';context.beginPath();context.arc(2,-3,5,0,Math.PI*2);context.fill();context.restore();};
- lily(205,245,.72);lily(600,410,.62);lily(785,295,.72);lily(420,520,.68);
-
- if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;for(let x=24;x<980;x+=48){context.beginPath();context.moveTo(x,180);context.lineTo(x+10,155);context.stroke();}}
- if(world.scene==='Cascada cristalina'){context.save();context.globalAlpha=.48;context.strokeStyle='#eaffff';context.lineWidth=12;context.beginPath();context.moveTo(520,200);context.bezierCurveTo(550,300,550,400,580,540);context.stroke();context.restore();}
- if(world.scene==='Bosque inundado'){context.fillStyle='rgba(55,93,59,.7)';for(let x=50;x<980;x+=190){context.beginPath();context.arc(x,145,20,Math.PI,0);context.fill();}}
+  const [top,horizon,water,land]=scenePalette();context.clearRect(0,0,world.width,world.height);
+  const sky=context.createLinearGradient(0,0,0,180);sky.addColorStop(0,top);sky.addColorStop(1,horizon);context.fillStyle=sky;context.fillRect(0,0,1000,185);
+  const night=world.scene==='Estuario nocturno';
+  context.save();context.globalAlpha=.18;context.fillStyle='#fff7d8';context.beginPath();context.arc(820,58,58,0,Math.PI*2);context.fill();context.restore();
+  context.fillStyle=night?'#f6e8af':'#ffd65b';context.beginPath();context.arc(night?790:820,55,night?24:34,0,Math.PI*2);context.fill();
+  const cloud=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='rgba(255,253,245,.94)';context.beginPath();context.arc(0,8,17,Math.PI,0);context.arc(18,0,22,Math.PI,0);context.arc(39,8,16,Math.PI,0);context.lineTo(55,16);context.lineTo(-17,16);context.closePath();context.fill();context.restore();};
+  if(!night){cloud(105,46,.9);cloud(635,83,.66);}else{context.fillStyle='rgba(255,255,230,.82)';for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);}
+  // Distant wetland ridges and a softer, layered shoreline.
+  context.fillStyle='rgba(83,151,112,.22)';context.beginPath();context.moveTo(0,145);context.bezierCurveTo(130,95,245,105,360,147);context.bezierCurveTo(490,92,630,103,770,147);context.bezierCurveTo(860,105,930,112,1000,142);context.lineTo(1000,190);context.lineTo(0,190);context.closePath();context.fill();
+  const far=context.createLinearGradient(0,132,0,205);far.addColorStop(0,'#a9d49c');far.addColorStop(.55,land);far.addColorStop(1,'#5d9873');context.fillStyle=far;context.beginPath();context.moveTo(0,135);context.bezierCurveTo(180,105,300,145,470,125);context.bezierCurveTo(660,105,830,140,1000,118);context.lineTo(1000,205);context.lineTo(0,205);context.closePath();context.fill();
+  // One continuous basin: cooler in the distance, deeper blue-green in front.
+  const wg=context.createLinearGradient(0,178,0,560);wg.addColorStop(0,'#a7e8dc');wg.addColorStop(.19,'#69c7c3');wg.addColorStop(.48,water);wg.addColorStop(.78,'#176f87');wg.addColorStop(1,'#104d6a');context.fillStyle=wg;context.fillRect(0,177,1000,383);
+  const depthGlow=context.createRadialGradient(500,205,12,500,355,520);depthGlow.addColorStop(0,'rgba(232,255,242,.34)');depthGlow.addColorStop(.52,'rgba(125,224,208,.12)');depthGlow.addColorStop(1,'rgba(8,63,91,.18)');context.fillStyle=depthGlow;context.fillRect(0,177,1000,383);
+  // Natural bank shelves and submerged contours; no painted lane dividers.
+  context.fillStyle='rgba(121,177,133,.42)';context.beginPath();context.moveTo(0,178);context.lineTo(88,178);context.bezierCurveTo(63,285,37,430,0,560);context.closePath();context.fill();
+  context.beginPath();context.moveTo(1000,178);context.lineTo(912,178);context.bezierCurveTo(937,285,963,430,1000,560);context.closePath();context.fill();
+  context.strokeStyle='rgba(229,255,244,.22)';context.lineWidth=3;context.beginPath();context.moveTo(0,180);context.bezierCurveTo(240,171,360,188,510,178);context.bezierCurveTo(710,167,835,184,1000,174);context.stroke();
+  for(let row=0;row<9;row++){
+    const y=218+row*38,depth=(y-218)/342,span=130+depth*690,phase=world.tick*.012+row*.8;
+    context.strokeStyle='rgba(231,255,247,'+(.07+depth*.09)+')';context.lineWidth=1.5+depth;
+    context.beginPath();context.moveTo(500-span/2,y+Math.sin(phase)*3);context.bezierCurveTo(500-span*.2,y-8,500+span*.2,y+8,500+span/2,y+Math.sin(phase+1)*3);context.stroke();
+    context.strokeStyle='rgba(10,79,101,'+(.035+depth*.04)+')';context.lineWidth=5+depth*5;context.beginPath();context.moveTo(500-span*.42,y+13);context.quadraticCurveTo(500,y+18,500+span*.42,y+13);context.stroke();
+  }
+  // Soft reflections and underwater stones give the water an actual sense of scale.
+  context.fillStyle='rgba(235,255,249,.24)';context.beginPath();context.ellipse(290,247,56,7,-.08,0,Math.PI*2);context.ellipse(735,330,74,8,.06,0,Math.PI*2);context.ellipse(430,465,82,9,-.04,0,Math.PI*2);context.fill();
+  const reeds=(x,y,flip=1,s=1)=>{context.save();context.translate(x,y);context.scale(flip*s,s);context.strokeStyle='rgba(47,124,83,.94)';context.lineWidth=4;context.lineCap='round';for(let i=0;i<4;i++){const dx=(i-1.5)*8;context.beginPath();context.moveTo(dx,0);context.quadraticCurveTo(dx-12,-18,dx-8,-43-i%2*9);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(dx-8,-45-i%2*9,4,9,-.12,0,Math.PI*2);context.fill();}context.restore();};
+  reeds(24,192,1,.9);reeds(976,192,-1,.9);reeds(8,555,1,1.15);reeds(992,555,-1,1.15);
+  const lily=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='rgba(8,88,89,.18)';context.beginPath();context.ellipse(0,6,25,9,0,0,Math.PI*2);context.fill();context.fillStyle='#287f58';context.beginPath();context.ellipse(0,3,22,12,-.12,0,Math.PI*2);context.fill();context.fillStyle='#50b77b';context.beginPath();context.moveTo(0,0);context.arc(0,0,19,.28,Math.PI*2-.28);context.closePath();context.fill();context.strokeStyle='rgba(27,113,74,.6)';context.lineWidth=1.5;context.beginPath();context.moveTo(0,0);context.lineTo(0,-17);context.stroke();for(let i=0;i<6;i++){const a=i*Math.PI/3;context.fillStyle=i%2?'#ff9db3':'#fff0d6';context.beginPath();context.ellipse(Math.cos(a)*6,Math.sin(a)*6-4,4,8,a,0,Math.PI*2);context.fill();}context.fillStyle='#efbb4e';context.beginPath();context.arc(0,-4,3.5,0,Math.PI*2);context.fill();context.restore();};
+  lily(205,245,.62);lily(785,295,.72);lily(420,520,.58);
+  if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;for(let x=24;x<980;x+=48){context.beginPath();context.moveTo(x,180);context.quadraticCurveTo(x+12,167,x+10,147);context.stroke();}}
+  if(world.scene==='Cascada cristalina'){context.save();context.globalAlpha=.48;const fall=context.createLinearGradient(0,180,0,420);fall.addColorStop(0,'rgba(235,255,255,.42)');fall.addColorStop(.62,'rgba(210,250,255,.2)');fall.addColorStop(1,'rgba(210,250,255,0)');context.fillStyle=fall;context.fillRect(470,180,130,250);context.strokeStyle='rgba(231,255,255,.5)';context.lineWidth=10;for(let x=480;x<=590;x+=30){context.beginPath();context.moveTo(x,185);context.bezierCurveTo(x-12,260,x+12,335,x,410);context.stroke();}context.restore();}
+  if(world.scene==='Bosque inundado'){context.fillStyle='rgba(55,93,59,.66)';for(let x=50;x<980;x+=190){context.beginPath();context.arc(x,145,20,Math.PI,0);context.fill();context.beginPath();context.arc(x+17,149,15,Math.PI,0);context.fill();}}
 }
 function drawDam(){
  context.save();context.strokeStyle='#75523a';context.lineWidth=18;context.lineCap='round';context.beginPath();context.moveTo(dam.x,210);context.lineTo(dam.x,540);context.stroke();
@@ -179,15 +194,72 @@ function drawDam(){
 function drawHome(){[0,1].forEach(lane=>{const y=laneY(lane),scale=depthScale(lane);context.save();context.translate(home.x,y);context.scale(scale,scale);context.fillStyle='#5a402f';context.beginPath();context.ellipse(0,-3,30,23,0,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.ellipse(0,-3,17,13,0,0,Math.PI*2);context.fill();context.restore();});context.fillStyle='#fff9ed';context.textAlign='center';context.font='bold 16px Nunito';context.fillText('MADRIGUERA',home.x,205);}
 function drawTrash(i){const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);if(i.type==='can'){context.fillStyle='#f8f5e8';context.fillRect(-9,-13,18,26);context.fillStyle='#f66d57';context.fillRect(-10,-12,20,5);}if(i.type==='bottle'){context.fillStyle='#d6f1e7';context.fillRect(-8,-10,16,24);context.fillRect(-4,-17,8,8);}if(i.type==='bag'||i.type==='plastic'){context.fillStyle='#8d7182';context.beginPath();context.arc(0,0,15,0,Math.PI*2);context.fill();}context.restore();}
 function drawShell(i){const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);context.fillStyle='#ffe6af';context.beginPath();context.arc(0,2,13,Math.PI,0);context.fill();context.strokeStyle='#e59768';context.lineWidth=2;for(let x=-8;x<=8;x+=8){context.beginPath();context.moveTo(0,1);context.lineTo(x,-10);context.stroke();}context.restore();}
-function drawEnemy(i){const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);const bob=Math.sin(world.tick/12+i.wave)*4;
- if(i.kind==='gull'){context.translate(0,bob);context.fillStyle='#f5f2e8';context.beginPath();context.ellipse(0,0,18,10,0,0,Math.PI*2);context.fill();context.strokeStyle='#5d5576';context.lineWidth=6;context.beginPath();context.moveTo(-4,0);context.lineTo(-22,-10);context.moveTo(4,0);context.lineTo(22,-10);context.stroke();context.fillStyle='#f6bc48';context.fillRect(16,-2,10,4);}
- else if(i.kind==='crab'){context.fillStyle='#e96b52';context.beginPath();context.ellipse(0,2,21,14,0,0,Math.PI*2);context.fill();context.strokeStyle='#e96b52';context.lineWidth=4;for(let x=-14;x<=14;x+=9){context.beginPath();context.moveTo(x,8);context.lineTo(x+(x<0?-7:7),18);context.stroke();}}
- else if(i.kind==='eel'){context.rotate(bob*.04);context.strokeStyle='#334c55';context.lineWidth=12;context.lineCap='round';context.beginPath();context.moveTo(-18,0);context.quadraticCurveTo(0,-15,19,1);context.stroke();context.fillStyle='#f7d85d';context.beginPath();context.arc(18,1,5,0,Math.PI*2);context.fill();}
- else if(i.kind==='jellyfish'){context.fillStyle='#d98bc7';context.beginPath();context.arc(0,-4,16,Math.PI,0);context.fill();context.strokeStyle='#d98bc7';context.lineWidth=3;for(let x=-10;x<=10;x+=7){context.beginPath();context.moveTo(x,0);context.quadraticCurveTo(x+4,14,x,20);context.stroke();}}
- else if(i.kind==='beaver'){context.fillStyle='#76503b';context.beginPath();context.ellipse(0,0,25,15,0,0,Math.PI*2);context.fill();context.fillStyle='#efc687';context.fillRect(16,-4,8,10);}
- else{context.rotate(.25);context.strokeStyle='#795137';context.lineWidth=15;context.beginPath();context.moveTo(-25,0);context.lineTo(25,0);context.stroke();}context.restore();}
+function drawEnemy(i){
+  const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);const bob=Math.sin(world.tick/12+i.wave)*3;
+  if(i.kind==='gull'){
+    context.translate(0,bob);context.fillStyle='rgba(8,67,76,.13)';context.beginPath();context.ellipse(0,13,23,5,0,0,Math.PI*2);context.fill();
+    context.fillStyle='#f4f0e4';context.beginPath();context.ellipse(0,0,20,11,-.08,0,Math.PI*2);context.fill();
+    context.fillStyle='#fffdf5';context.beginPath();context.ellipse(-7,-4,10,6,-.25,0,Math.PI*2);context.fill();
+    context.strokeStyle='#d2d7d1';context.lineWidth=5;context.lineCap='round';context.beginPath();context.moveTo(-3,-2);context.quadraticCurveTo(-20,-22,-25,-9);context.moveTo(3,-2);context.quadraticCurveTo(18,-22,27,-11);context.stroke();
+    context.fillStyle='#f4bd4f';context.beginPath();context.moveTo(16,-3);context.lineTo(31,1);context.lineTo(16,4);context.closePath();context.fill();
+    context.fillStyle='#253342';context.beginPath();context.arc(13,-5,2,0,Math.PI*2);context.fill();
+    context.strokeStyle='#d39a4d';context.lineWidth=2;context.beginPath();context.moveTo(-5,9);context.lineTo(-8,18);context.moveTo(5,9);context.lineTo(3,18);context.stroke();
+  }else if(i.kind==='crab'){
+    context.strokeStyle='#b84c47';context.lineWidth=4;context.lineCap='round';for(let side of [-1,1]){for(let n=0;n<3;n++){const x=side*(7+n*6);context.beginPath();context.moveTo(x,8);context.lineTo(x+side*(10+n*3),17);context.stroke();}context.beginPath();context.moveTo(side*14,-5);context.quadraticCurveTo(side*25,-20,side*31,-23);context.stroke();context.fillStyle='#f47b62';context.beginPath();context.arc(side*32,-24,7,0,Math.PI*2);context.fill();}
+    const shell=context.createLinearGradient(-15,-14,15,18);shell.addColorStop(0,'#ffb47e');shell.addColorStop(.55,'#ed6d58');shell.addColorStop(1,'#b94e4c');context.fillStyle=shell;context.beginPath();context.ellipse(0,2,22,15,0,0,Math.PI*2);context.fill();
+    context.fillStyle='#fff';context.beginPath();context.arc(-7,-12,4,0,Math.PI*2);context.arc(7,-12,4,0,Math.PI*2);context.fill();context.fillStyle='#283745';context.beginPath();context.arc(-7,-12,1.8,0,Math.PI*2);context.arc(7,-12,1.8,0,Math.PI*2);context.fill();
+  }else if(i.kind==='eel'){
+    context.lineCap='round';context.strokeStyle='rgba(17,60,65,.16)';context.lineWidth=16;context.beginPath();context.moveTo(-25,6);context.quadraticCurveTo(-3,-13,13,4);context.quadraticCurveTo(25,17,35,0);context.stroke();
+    const g=context.createLinearGradient(0,-12,0,13);g.addColorStop(0,'#92c6a2');g.addColorStop(.5,'#3b8c83');g.addColorStop(1,'#245b61');context.strokeStyle=g;context.lineWidth=12;context.beginPath();context.moveTo(-25,2);context.quadraticCurveTo(-3,-17,13,0);context.quadraticCurveTo(25,15,35,-4);context.stroke();
+    context.fillStyle='#f7d85d';context.beginPath();context.arc(-25,2,7,0,Math.PI*2);context.fill();context.fillStyle='#263a45';context.beginPath();context.arc(-27,0,1.8,0,Math.PI*2);context.fill();
+  }else if(i.kind==='jellyfish'){
+    const g=context.createLinearGradient(0,-22,0,20);g.addColorStop(0,'rgba(255,209,235,.94)');g.addColorStop(1,'rgba(166,111,187,.72)');context.fillStyle=g;context.beginPath();context.arc(0,-4,18,Math.PI,0);context.quadraticCurveTo(19,13,10,7);context.quadraticCurveTo(0,17,-8,7);context.quadraticCurveTo(-18,14,-18,-4);context.fill();
+    context.strokeStyle='rgba(205,151,213,.92)';context.lineWidth=3;for(let x=-11;x<=11;x+=7){context.beginPath();context.moveTo(x,2);context.bezierCurveTo(x-5,12+bob,x+5,14-bob,x,22);context.stroke();}
+    context.fillStyle='rgba(255,255,255,.72)';context.beginPath();context.ellipse(-7,-11,4,7,-.4,0,Math.PI*2);context.fill();
+  }else if(i.kind==='beaver'){
+    const fur=context.createLinearGradient(-15,-15,20,18);fur.addColorStop(0,'#a77a57');fur.addColorStop(.6,'#79533f');fur.addColorStop(1,'#4a382f');context.fillStyle=fur;context.beginPath();context.ellipse(0,1,26,16,-.05,0,Math.PI*2);context.fill();
+    context.fillStyle='#70432f';context.beginPath();context.ellipse(-24,8,14,8,-.15,0,Math.PI*2);context.fill();context.strokeStyle='#d5aa7b';context.lineWidth=1.5;for(let j=-1;j<=1;j++){context.beginPath();context.moveTo(-30+j*4,3);context.lineTo(-24+j*4,12);context.stroke();}
+    context.fillStyle='#eac79e';context.beginPath();context.ellipse(19,-5,10,8,0,0,Math.PI*2);context.fill();context.fillStyle='#26333b';context.beginPath();context.arc(19,-13,2.3,0,Math.PI*2);context.fill();context.fillStyle='#fff';context.beginPath();context.arc(20,-14,1,0,Math.PI*2);context.fill();
+  }else{
+    context.rotate(.25);const g=context.createLinearGradient(0,-10,0,11);g.addColorStop(0,'#b88a5a');g.addColorStop(1,'#5d3f2d');context.strokeStyle=g;context.lineWidth=18;context.lineCap='round';context.beginPath();context.moveTo(-28,0);context.quadraticCurveTo(0,-6,28,0);context.stroke();context.strokeStyle='rgba(255,226,176,.36)';context.lineWidth=2;context.beginPath();context.moveTo(-20,-5);context.lineTo(20,-5);context.stroke();
+  }
+  context.restore();
+}
 function drawBonus(i){const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);context.fillStyle=i.kind==='branch'?'#745038':'#f66d57';context.beginPath();context.arc(0,0,16,0,Math.PI*2);context.fill();context.fillStyle='#fff9ed';context.font='bold 20px sans-serif';context.fillText(i.kind==='branch'?'➕':'♥',-10,7);context.restore();}
-function drawOtter(){const x=player.x,scale=depthScale(player.lane),y=laneY(player.lane);context.save();context.translate(x,y);context.scale(-scale,scale);if(player.invincible>0&&Math.floor(player.invincible/5)%2)context.globalAlpha=.45;context.fillStyle='#704a36';context.beginPath();context.ellipse(8,-7,player.radius*1.35,player.radius*.78,0,0,Math.PI*2);context.fill();context.fillStyle='#8c6246';context.beginPath();context.arc(-13,-18,player.radius*.78,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(-22,-20,3.5,0,Math.PI*2);context.arc(-8,-20,3.5,0,Math.PI*2);context.fill();context.save();context.scale(-1,1);context.textAlign='center';context.textBaseline='bottom';context.font='800 15px Nunito';context.lineWidth=4;context.strokeStyle='#fff9ed';context.strokeText(world.otterName,0,-player.radius-25);context.fillStyle='#163e43';context.fillText(world.otterName,0,-player.radius-25);context.restore();if(player.shield>0){context.strokeStyle='#ffe476';context.lineWidth=4;context.beginPath();context.arc(0,-8,42,0,Math.PI*2);context.stroke();}context.restore();}
+function drawOtter(){
+  const x=player.x,scale=depthScale(player.lane),y=laneY(player.lane);context.save();context.translate(x,y);context.scale(-scale*.84,scale*.84);
+  if(player.invincible>0&&Math.floor(player.invincible/5)%2)context.globalAlpha=.48;
+  context.fillStyle='rgba(5,55,74,.24)';context.beginPath();context.ellipse(2,20,58,10,0,0,Math.PI*2);context.fill();
+  context.strokeStyle='rgba(222,255,245,.58)';context.lineWidth=2.5;context.beginPath();context.ellipse(0,19,68,11,.02,.08,Math.PI-.08);context.stroke();
+  context.strokeStyle='rgba(236,255,248,.36)';context.lineWidth=2;context.beginPath();context.moveTo(-65,25);context.quadraticCurveTo(-38,18,-17,25);context.moveTo(25,25);context.quadraticCurveTo(48,18,69,24);context.stroke();
+  const fur=context.createLinearGradient(-37,-52,35,30);fur.addColorStop(0,'#bd936f');fur.addColorStop(.38,'#9a704f');fur.addColorStop(.78,'#76513c');fur.addColorStop(1,'#50382e');
+  const cream=context.createLinearGradient(-34,-8,5,21);cream.addColorStop(0,'#f7e6d1');cream.addColorStop(1,'#d9b996');
+  context.fillStyle=fur;context.beginPath();context.moveTo(34,0);context.bezierCurveTo(54,-14,83,-10,84,3);context.bezierCurveTo(79,17,52,23,32,14);context.closePath();context.fill();
+  context.strokeStyle='rgba(255,226,194,.24)';context.lineWidth=3;context.beginPath();context.moveTo(53,1);context.quadraticCurveTo(68,-4,77,2);context.stroke();
+  context.fillStyle=fur;context.beginPath();context.ellipse(8,-4,46,26,-.06,0,Math.PI*2);context.fill();
+  context.fillStyle='rgba(255,230,205,.18)';context.beginPath();context.ellipse(0,-17,27,8,-.1,Math.PI,Math.PI*2);context.fill();
+  context.fillStyle=cream;context.beginPath();context.ellipse(-2,7,28,16,-.02,0,Math.PI*2);context.fill();
+  context.fillStyle='#80583f';context.beginPath();context.ellipse(19,12,13,7,-.25,0,Math.PI*2);context.ellipse(-13,13,12,7,.25,0,Math.PI*2);context.fill();
+  context.fillStyle='#bd8d69';context.beginPath();context.ellipse(-20,11,8,4,.2,0,Math.PI*2);context.ellipse(25,10,8,4,-.2,0,Math.PI*2);context.fill();
+  context.fillStyle='#80583f';context.beginPath();context.ellipse(-43,-39,12,15,-.18,0,Math.PI*2);context.ellipse(5,-42,12,15,.18,0,Math.PI*2);context.fill();
+  context.fillStyle='#dca88d';context.beginPath();context.ellipse(-43,-39,6,9,-.18,0,Math.PI*2);context.ellipse(5,-42,6,9,.18,0,Math.PI*2);context.fill();
+  context.fillStyle=fur;context.beginPath();context.ellipse(-20,-27,30,29,-.05,0,Math.PI*2);context.fill();
+  context.fillStyle='rgba(255,238,217,.23)';context.beginPath();context.ellipse(-29,-44,12,7,-.4,0,Math.PI*2);context.fill();
+  context.fillStyle='#2b3035';context.beginPath();context.ellipse(-41,-31,3.4,4.7,-.1,0,Math.PI*2);context.ellipse(-17,-32,3.4,4.7,.1,0,Math.PI*2);context.fill();
+  context.fillStyle='rgba(255,255,255,.92)';context.beginPath();context.arc(-42,-33,1.2,0,Math.PI*2);context.arc(-18,-34,1.2,0,Math.PI*2);context.fill();
+  context.fillStyle='rgba(220,151,130,.35)';context.beginPath();context.ellipse(-48,-19,6,3.5,0,0,Math.PI*2);context.ellipse(-10,-20,6,3.5,0,0,Math.PI*2);context.fill();
+  context.fillStyle=cream;context.beginPath();context.ellipse(-37,-12,18,12,-.12,0,Math.PI*2);context.ellipse(-18,-12,17,12,.12,0,Math.PI*2);context.fill();
+  context.fillStyle='#332c2a';context.beginPath();context.ellipse(-29,-18,5.2,4,0,0,Math.PI*2);context.fill();
+  context.fillStyle='rgba(255,255,255,.62)';context.beginPath();context.ellipse(-31,-20,1.8,1,0,0,Math.PI*2);context.fill();
+  context.strokeStyle='#644333';context.lineWidth=2;context.lineCap='round';context.beginPath();context.moveTo(-29,-14);context.quadraticCurveTo(-30,-5,-38,-5);context.moveTo(-29,-14);context.quadraticCurveTo(-24,-5,-18,-7);context.stroke();
+  context.fillStyle='rgba(102,66,48,.48)';for(const p of [[-49,-11],[-45,-7],[-12,-11],[-9,-7]]){context.beginPath();context.arc(p[0],p[1],1.1,0,Math.PI*2);context.fill();}
+  context.fillStyle='#8a6044';context.beginPath();context.ellipse(-5,15,13,7,-.15,0,Math.PI*2);context.ellipse(20,15,13,7,.15,0,Math.PI*2);context.fill();
+  context.fillStyle='rgba(246,220,190,.7)';context.beginPath();context.ellipse(-8,14,5,2.3,-.15,0,Math.PI*2);context.ellipse(17,14,5,2.3,.15,0,Math.PI*2);context.fill();
+  context.strokeStyle='rgba(221,255,246,.5)';context.lineWidth=2;context.beginPath();context.moveTo(-48,18);context.quadraticCurveTo(-24,23,0,19);context.moveTo(12,20);context.quadraticCurveTo(39,24,54,18);context.stroke();
+  context.save();context.scale(-1,1);context.textAlign='center';context.textBaseline='bottom';context.font='800 17px Nunito';context.lineWidth=4;context.strokeStyle='#fff9ed';context.strokeText(world.otterName,0,-player.radius-60);context.fillStyle='#163e43';context.fillText(world.otterName,0,-player.radius-60);context.restore();
+  if(player.shield>0){context.strokeStyle='rgba(255,232,142,.9)';context.lineWidth=4;context.beginPath();context.arc(0,-8,62,0,Math.PI*2);context.stroke();context.strokeStyle='rgba(227,255,252,.65)';context.lineWidth=2;context.beginPath();context.arc(0,-8,68,0,Math.PI*2);context.stroke();}
+  context.restore();
+}
 function changePlayerLane(direction){if(!player||!world.playing||world.paused)return false;const current=normalizeLane(player.lane);const next=Math.max(0,Math.min(LANE_BASELINES.length-1,current+Math.sign(direction)));if(next===current)return false;player.lane=next;player.scale=depthScale(next);player.y=laneY(next);hud.message.textContent=next===0?'Carril superior · profundidad lejana.':'Carril inferior · profundidad cercana.';sound.play([[440,0,.06],[587,.06,.09]],'sine','effects',.55);return true;}
 
 function movePlayer(){const speed=difficultyConfig().playerSpeed*(player.shield>0?1.08:1);if(world.keys.ArrowLeft)player.x-=speed;if(world.keys.ArrowRight)player.x+=speed;player.x=Math.max(105,Math.min(925,player.x));player.y=laneY(player.lane);}
