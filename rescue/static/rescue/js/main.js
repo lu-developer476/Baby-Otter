@@ -90,11 +90,13 @@ const difficultyConfig = () => difficultyLevels[world.difficulty] || difficultyL
 const isDefence = () => world.mode === 'Defensa de represa';
 const isFreeExplore = () => world.mode === 'Exploración libre';
 function updateBest(score = highScore()) { hud.best.textContent = `${score} puntos`; }
-function laneCenter(lane) { return lane === 0 ? 235 : 430; }
-function laneBounds(lane) { return lane === 0 ? {min:155,max:315} : {min:355,max:525}; }
-function depthScale(y) { const lane=y<335?0:1,bounds=laneBounds(lane); return .72+Math.max(0,Math.min(1,(y-bounds.min)/(bounds.max-bounds.min)))*.48; }
-function clampLaneDepth(y) { return Math.max(160,Math.min(520,y)); }
-function collisionRadius(a,b) { return (a.radius||0)*depthScale(a.y)+(b.radius||0)*depthScale(b.y); }
+const LANE_BASELINES=[330,490],LANE_SCALES=[.78,1.12];
+function normalizeLane(lane){return Math.max(0,Math.min(1,Math.round(Number(lane)||0)));}
+function laneCenter(lane){return LANE_BASELINES[normalizeLane(lane)];}
+function depthScale(lane){return LANE_SCALES[normalizeLane(lane)];}
+function laneY(lane){return laneCenter(lane)-10*depthScale(lane);}
+function applyLane(entity,lane){entity.lane=normalizeLane(lane);entity.scale=depthScale(entity.lane);entity.y=laneY(entity.lane);if(entity.baseRadius)entity.radius=entity.baseRadius*entity.scale;return entity;}
+function collisionRadius(a,b){if(a.lane!==b.lane)return 0;return ((a.radius||0)+(b.radius||0))*depthScale(a.lane);}
 
 function scenePalette() {
   return {
@@ -106,48 +108,39 @@ function scenePalette() {
   }[world.scene] || ['#ffc66e', '#ff9f75', '#42aeb8', '#438f77'];
 }
 
-function resetGame() {
-  const layouts = {
-    'Delta al atardecer': [[0,190,190],[1,250,395],[0,350,270],[1,410,475],[0,510,220],[1,570,430],[0,680,295],[1,735,385],[0,835,245],[1,875,490]],
-    'Laguna de juncos': [[1,180,460],[0,260,250],[1,350,390],[0,420,185],[1,515,485],[0,590,285],[1,680,410],[0,745,220],[1,830,500],[0,890,275]],
-    'Bosque inundado': [[0,175,285],[1,245,385],[0,345,205],[1,415,480],[0,510,300],[1,585,420],[0,675,235],[1,750,505],[0,845,275],[1,900,395]],
-    'Estuario nocturno': [[1,190,500],[0,260,185],[1,350,410],[0,430,285],[1,515,475],[0,590,220],[1,680,390],[0,750,305],[1,840,440],[0,900,175]],
-    'Cascada cristalina': [[0,180,200],[1,250,400],[0,350,300],[1,420,500],[0,510,175],[1,580,450],[0,675,275],[1,750,385],[0,840,230],[1,900,490]]
-  }[world.scene] || [[0,190,190],[1,250,395],[0,350,270],[1,410,475],[0,510,220],[1,570,430],[0,680,295],[1,735,385],[0,835,245],[1,875,490]];
-  player={lane:0,x:125,y:235,radius:25,health:difficultyConfig().startingHealth,collected:0,shells:0,score:0,invincible:0,shield:0};
-  home={x:900,y:335,radius:46};dam={x:92,y:335,health:100,maxHealth:100,branches:0};
-  trash=layouts.map(([lane,x,y],index)=>({lane,x,y,type:['can','bag','bottle'][index%3],radius:index%3===1?17:14,taken:false}));
-  shells=layouts.slice(0,5).map(([lane,x,y],index)=>({lane,x:x+(index%2?28:-28),y:clampLaneDepth(y+(index%2?18:-18)),radius:12,taken:false}));
-  const currentSets={
-    'Bosque inundado':[[0,420,260,62,.5,-.2],[1,690,445,62,-.35,.25]],
-    'Estuario nocturno':[[0,620,220,58,-.55,.12],[1,360,470,58,.45,-.18]],
-    'Cascada cristalina':[[0,500,285,65,.7,.12],[1,720,405,65,-.5,-.12]]
-  };
-  const chosenCurrents=currentSets[world.scene]||[[0,330,250,60,.45,-.12],[1,700,450,60,-.35,.16]];
-  currents=chosenCurrents.map(([lane,x,y,radius,dx,dy])=>({lane,x,y,radius,dx,dy}));
-  enemies=isDefence()||isFreeExplore()?[]:Array.from({length:difficultyConfig().enemyCount},(_,i)=>roamingEnemy(i));
-  bonuses=[];world.tick=0;world.level=1;world.spawn=0;world.playing=true;world.paused=false;
-  pauseButton.textContent='Ⅱ';pauseButton.setAttribute('aria-label','Pausar partida');pauseButton.setAttribute('aria-pressed','false');
-  const goals={'En equipo':'Reuní los residuos y avanzá hasta la madriguera.','Exploración libre':'Explorá los dos carriles horizontales y recogé lo que encuentres.','Defensa de represa':'Protegé la represa y reuní ramas.','Contrarreloj':'Tenés 90 segundos: reuní tantos residuos y conchas como puedas.','Rescate de fauna':'Reuní todos los residuos y las cinco conchas; después llegá a la madriguera.'};
-  hud.goal.textContent=goals[world.mode]||goals['En equipo'];
-  updateHud(isDefence()?'¡Dos carriles horizontales! Interceptá amenazas y reuní recursos.':goals[world.mode]);
+function resetGame(){
+ const layouts={
+ 'Delta al atardecer':[[0,170],[1,245],[0,340],[1,425],[0,520],[1,610],[0,700],[1,790],[0,875],[1,925]],
+ 'Laguna de juncos':[[1,160],[0,255],[1,350],[0,445],[1,535],[0,625],[1,715],[0,805],[1,885],[0,940]],
+ 'Bosque inundado':[[0,175],[1,260],[0,355],[1,445],[0,535],[1,625],[0,715],[1,805],[0,890],[1,945]],
+ 'Estuario nocturno':[[1,165],[0,255],[1,350],[0,445],[1,540],[0,635],[1,725],[0,815],[1,900],[0,950]],
+ 'Cascada cristalina':[[0,175],[1,265],[0,360],[1,450],[0,545],[1,635],[0,725],[1,815],[0,900],[1,950]]
+ }[world.scene]||[[0,170],[1,245],[0,340],[1,425],[0,520],[1,610],[0,700],[1,790],[0,875],[1,925]];
+ player=applyLane({x:125,radius:25,health:difficultyConfig().startingHealth,collected:0,shells:0,score:0,invincible:0,shield:0},0);
+ home={x:915,y:laneY(0),radius:46};dam={x:92,y:335,health:100,maxHealth:100,branches:0};
+ trash=layouts.map(([lane,x],i)=>applyLane({x,type:['can','bag','bottle'][i%3],baseRadius:i%3===1?17:14,radius:14,taken:false},lane));
+ shells=layouts.slice(0,5).map(([lane,x],i)=>applyLane({x:x+(i%2?25:-25),baseRadius:12,radius:12,taken:false},lane));
+ const sets={'Bosque inundado':[[0,420,62,.5],[1,690,62,-.35]],'Estuario nocturno':[[0,620,58,-.55],[1,360,58,.45]],'Cascada cristalina':[[0,500,65,.7],[1,720,65,-.5]]};
+ currents=(sets[world.scene]||[[0,330,60,.45],[1,700,60,-.35]]).map(([lane,x,radius,dx])=>applyLane({x,radius,dx,baseRadius:radius},lane));
+ enemies=isDefence()||isFreeExplore()?[]:Array.from({length:difficultyConfig().enemyCount},(_,i)=>roamingEnemy(i));
+ bonuses=[];world.tick=0;world.level=1;world.spawn=0;world.playing=true;world.paused=false;
+ pauseButton.textContent='Ⅱ';pauseButton.setAttribute('aria-label','Pausar partida');pauseButton.setAttribute('aria-pressed','false');
+ const goals={'En equipo':'Reuní los residuos y avanzá hasta la madriguera.','Exploración libre':'Explorá los dos carriles horizontales y recogé lo que encuentres.','Defensa de represa':'Protegé la represa y reuní ramas.','Contrarreloj':'Tenés 90 segundos: reuní tantos residuos y conchas como puedas.','Rescate de fauna':'Reuní todos los residuos y las cinco conchas; después llegá a la madriguera.'};
+ hud.goal.textContent=goals[world.mode]||goals['En equipo'];updateHud(isDefence()?'¡Dos carriles horizontales con distinta profundidad! Interceptá amenazas y reuní recursos.':goals[world.mode]);
 }
-
-function roamingEnemy(index) {
-  const kinds=world.scene==='Estuario nocturno'?['jellyfish','eel','gull','crab']:world.scene==='Bosque inundado'?['beaver','eel','crab','gull']:['gull','crab','eel','turtle'];
-  const kind=kinds[index%kinds.length],lane=index%2,bounds=laneBounds(lane),y=random(bounds.min+18,bounds.max-18),x=170+(index*137)%650;
-  return {lane,x,y,kind,radius:kind==='beaver'?25:kind==='jellyfish'?19:21,speed:random(.75,1.25)*difficultyBase(),direction:index%2?1:-1,wave:index*2};
+function roamingEnemy(index){
+ const kinds=world.scene==='Estuario nocturno'?['jellyfish','eel','gull','crab']:world.scene==='Bosque inundado'?['beaver','eel','crab','gull']:['gull','crab','eel','turtle'];
+ const kind=kinds[index%kinds.length],lane=index%2,x=170+(index*137)%650;
+ return applyLane({x,kind,baseRadius:kind==='beaver'?25:kind==='jellyfish'?19:21,radius:21,speed:random(.75,1.25)*difficultyBase(),direction:index%2?1:-1,wave:index*2},lane);
 }
-function spawnDefence() {
-  const level=1+Math.floor(world.tick/600);if(level>world.level){world.level=level;sound.play([[392,0,.12],[523,.13,.18]],'triangle');updateHud(`¡Oleada ${level}! Las amenazas avanzan por los dos carriles.`);}
-  const interval=Math.max(26,112-world.level*7-difficultyConfig().spawnReduction);
-  if(++world.spawn<interval)return;world.spawn=0;
-  const lane=Math.random()<.5?0:1,bounds=laneBounds(lane),y=random(bounds.min+18,bounds.max-18),x=1020,roll=Math.random();
-  if(roll<.22){bonuses.push({lane,x,y,kind:Math.random()<.5?'branch':'heart',radius:15,speed:2.1+world.level*.08});return;}
-  const kinds=['log','plastic','beaver','gull','eel'],kind=kinds[Math.floor(Math.random()*Math.min(kinds.length,2+Math.ceil(world.level/2)))];
-  enemies.push({lane,x,y,kind,radius:kind==='log'?25:21,speed:(1.55+world.level*.13)*difficultyBase(),direction:-1,wave:random(0,6),attacking:true});
+function spawnDefence(){
+ const level=1+Math.floor(world.tick/600);if(level>world.level){world.level=level;sound.play([[392,0,.12],[523,.13,.18]],'triangle');updateHud(`¡Oleada ${level}! Las amenazas avanzan por los dos carriles.`);}
+ const interval=Math.max(26,112-world.level*7-difficultyConfig().spawnReduction);if(++world.spawn<interval)return;world.spawn=0;
+ const lane=Math.random()<.5?0:1,x=1020,roll=Math.random();
+ if(roll<.22){bonuses.push(applyLane({x,kind:Math.random()<.5?'branch':'heart',radius:15,speed:2.1+world.level*.08},lane));return;}
+ const kinds=['log','plastic','beaver','gull','eel'],kind=kinds[Math.floor(Math.random()*Math.min(kinds.length,2+Math.ceil(world.level/2)))];
+ enemies.push(applyLane({x,kind,radius:kind==='log'?25:21,speed:(1.55+world.level*.13)*difficultyBase(),direction:-1,wave:random(0,6),attacking:true},lane));
 }
-
 function updateHud(message) {
   hud.trash.textContent = isDefence() ? `${dam.branches} ramas` : `${player.collected} / ${trash.length}`;
   hud.shells.textContent = isDefence() ? `${Math.ceil(dam.health)}%` : `${player.shells} / ${shells.length}`;
@@ -158,69 +151,56 @@ function updateHud(message) {
   if (message) hud.message.textContent = message;
 }
 
-function drawBackground() {
-  const [top,horizon,water,land]=scenePalette();context.clearRect(0,0,world.width,world.height);
-  const sky=context.createLinearGradient(0,0,0,140);sky.addColorStop(0,top);sky.addColorStop(1,horizon);context.fillStyle=sky;context.fillRect(0,0,world.width,140);
-  context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#ffd65b';context.beginPath();context.arc(world.scene==='Estuario nocturno'?790:820,55,world.scene==='Estuario nocturno'?24:34,0,Math.PI*2);context.fill();
-  const cloud=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='rgba(255,253,245,.92)';context.beginPath();context.arc(0,8,17,Math.PI,0);context.arc(18,0,22,Math.PI,0);context.arc(39,8,16,Math.PI,0);context.lineTo(55,16);context.lineTo(-17,16);context.closePath();context.fill();context.restore();};
-  if(world.scene!=='Estuario nocturno'){cloud(105,46,.9);cloud(635,83,.66);}else{context.fillStyle='rgba(255,255,230,.82)';for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);}
-  context.fillStyle='rgba(137,198,145,.5)';context.beginPath();context.moveTo(0,130);context.bezierCurveTo(150,90,280,125,430,112);context.bezierCurveTo(620,88,790,126,1000,105);context.lineTo(1000,150);context.lineTo(0,150);context.closePath();context.fill();
-  const bank=context.createLinearGradient(0,120,0,160);bank.addColorStop(0,land);bank.addColorStop(1,'rgba(91,151,102,.96)');context.fillStyle=bank;context.fillRect(0,135,1000,25);
-  const drawChannel=(y1,y2)=>{const g=context.createLinearGradient(0,y1,0,y2);g.addColorStop(0,'#8ce1e1');g.addColorStop(.2,water);g.addColorStop(.72,'#176f87');g.addColorStop(1,'#104d6a');context.fillStyle=g;context.fillRect(65,y1,870,y2-y1);context.fillStyle='rgba(237,255,244,.35)';context.fillRect(65,y1,870,4);context.fillRect(65,y2-4,870,4);};
-  // Two distinct horizontal waterways, each running left-to-right with its own depth gradient.
-  drawChannel(160,320);drawChannel(355,535);
-  context.fillStyle='rgba(91,151,102,.98)';context.fillRect(0,140,65,420);context.fillRect(935,140,65,420);
-  context.fillStyle='rgba(77,139,91,.98)';context.fillRect(65,320,870,35);
-  [260,740].forEach(x=>{context.fillStyle='rgba(115,190,156,.9)';context.beginPath();context.roundRect(x-34,316,68,43,14);context.fill();context.strokeStyle='rgba(215,255,235,.45)';context.lineWidth=3;context.beginPath();context.moveTo(x-24,337);context.lineTo(x+24,337);context.stroke();});
-  context.strokeStyle='rgba(237,255,244,.3)';context.lineWidth=3;[160,320,355,535].forEach(y=>{context.beginPath();context.moveTo(65,y);context.lineTo(935,y);context.stroke();});
-  const reeds=(x,y,flip=1)=>{context.save();context.translate(x,y);context.scale(flip,1);context.strokeStyle='rgba(55,137,88,.9)';context.lineWidth=4;context.lineCap='round';for(let i=0;i<3;i++){const dy=(i-1)*8;context.beginPath();context.moveTo(0,dy);context.quadraticCurveTo(-17,dy-8,-30-i*4,dy-5);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(-32-i*4,dy-5,8,4,-.12,0,Math.PI*2);context.fill();}context.restore();};
-  for(let x=110;x<930;x+=165){reeds(x,150,1);reeds(x,330,1);reeds(x,545,-1);}
-  const lily=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='#45a96f';context.beginPath();context.moveTo(0,0);context.arc(0,0,18,.28,Math.PI*2-.28);context.closePath();context.fill();context.fillStyle='#ff91a5';context.beginPath();context.arc(2,-3,5,0,Math.PI*2);context.fill();context.restore();};
-  lily(205,185,.72);lily(600,295,.62);lily(785,390,.72);lily(420,500,.68);
-  context.strokeStyle='rgba(220,255,250,.22)';context.lineWidth=2;for(let x=120;x<900;x+=115){context.beginPath();context.moveTo(x,215);context.quadraticCurveTo(x+35,205,x+68,215);context.stroke();context.beginPath();context.moveTo(x+28,430);context.quadraticCurveTo(x+62,420,x+96,430);context.stroke();}
-  if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;for(let x=90;x<930;x+=48){context.beginPath();context.moveTo(x,146);context.lineTo(x+10,122);context.moveTo(x+18,548);context.lineTo(x+30,525);context.stroke();}}
-  if(world.scene==='Cascada cristalina'){context.save();context.globalAlpha=.55;[0,1].forEach(lane=>{const cy=laneCenter(lane);context.strokeStyle='#eaffff';context.lineWidth=12;context.beginPath();context.moveTo(520,cy-45);context.bezierCurveTo(550,cy-20,550,cy+20,580,cy+45);context.stroke();});context.restore();}
-  if(world.scene==='Bosque inundado'){context.fillStyle='rgba(55,93,59,.7)';for(let x=120;x<930;x+=190){context.beginPath();context.arc(x,142,20,Math.PI,0);context.fill();}}
+function drawBackground(){
+ const [top,horizon,water,land]=scenePalette();context.clearRect(0,0,world.width,world.height);
+ const sky=context.createLinearGradient(0,0,0,165);sky.addColorStop(0,top);sky.addColorStop(1,horizon);context.fillStyle=sky;context.fillRect(0,0,1000,165);
+ context.fillStyle=world.scene==='Estuario nocturno'?'#f6e8af':'#ffd65b';context.beginPath();context.arc(world.scene==='Estuario nocturno'?790:820,55,world.scene==='Estuario nocturno'?24:34,0,Math.PI*2);context.fill();
+ const cloud=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='rgba(255,253,245,.92)';context.beginPath();context.arc(0,8,17,Math.PI,0);context.arc(18,0,22,Math.PI,0);context.arc(39,8,16,Math.PI,0);context.lineTo(55,16);context.lineTo(-17,16);context.closePath();context.fill();context.restore();};
+ if(world.scene!=='Estuario nocturno'){cloud(105,46,.9);cloud(635,83,.66);}else{context.fillStyle='rgba(255,255,230,.82)';for(let i=0;i<48;i++)context.fillRect((i*71)%990,10+(i*43)%115,2,2);}
+ context.fillStyle=land;context.beginPath();context.moveTo(0,135);context.bezierCurveTo(180,105,300,145,470,125);context.bezierCurveTo(660,105,830,140,1000,118);context.lineTo(1000,185);context.lineTo(0,185);context.closePath();context.fill();
+ const wg=context.createLinearGradient(0,175,0,560);wg.addColorStop(0,'#a2e7df');wg.addColorStop(.32,water);wg.addColorStop(.72,'#176f87');wg.addColorStop(1,'#104d6a');context.fillStyle=wg;context.fillRect(0,175,1000,385);
+ context.fillStyle='rgba(228,255,242,.3)';context.fillRect(0,177,1000,4);
+ context.strokeStyle='rgba(239,255,246,.2)';context.lineWidth=2;for(let x=35;x<980;x+=115){context.beginPath();context.moveTo(x,260);context.quadraticCurveTo(x+34,250,x+70,260);context.stroke();context.beginPath();context.moveTo(x+28,445);context.quadraticCurveTo(x+65,433,x+100,445);context.stroke();}
+ const reeds=(x,y,flip=1)=>{context.save();context.translate(x,y);context.scale(flip,1);context.strokeStyle='rgba(55,137,88,.9)';context.lineWidth=4;context.lineCap='round';for(let i=0;i<3;i++){const dy=(i-1)*8;context.beginPath();context.moveTo(0,dy);context.quadraticCurveTo(-17,dy-8,-30-i*4,dy-5);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(-32-i*4,dy-5,8,4,-.12,0,Math.PI*2);context.fill();}context.restore();};
+ for(let x=35;x<980;x+=155){reeds(x,180,1);reeds(x,550,-1);}
+ const lily=(x,y,s=1)=>{context.save();context.translate(x,y);context.scale(s,s);context.fillStyle='#45a96f';context.beginPath();context.moveTo(0,0);context.arc(0,0,18,.28,Math.PI*2-.28);context.closePath();context.fill();context.fillStyle='#ff91a5';context.beginPath();context.arc(2,-3,5,0,Math.PI*2);context.fill();context.restore();};
+ lily(205,245,.72);lily(600,410,.62);lily(785,295,.72);lily(420,520,.68);
+ [0,1].forEach(lane=>{const y=laneCenter(lane);context.strokeStyle=lane===0?'rgba(237,255,247,.16)':'rgba(4,48,61,.12)';context.lineWidth=lane===0?2:3;context.setLineDash([24,28]);context.beginPath();context.moveTo(35,y+5);context.lineTo(965,y+5);context.stroke();context.setLineDash([]);});
+ if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;for(let x=24;x<980;x+=48){context.beginPath();context.moveTo(x,180);context.lineTo(x+10,155);context.stroke();}}
+ if(world.scene==='Cascada cristalina'){context.save();context.globalAlpha=.48;context.strokeStyle='#eaffff';context.lineWidth=12;context.beginPath();context.moveTo(520,200);context.bezierCurveTo(550,300,550,400,580,540);context.stroke();context.restore();}
+ if(world.scene==='Bosque inundado'){context.fillStyle='rgba(55,93,59,.7)';for(let x=50;x<980;x+=190){context.beginPath();context.arc(x,145,20,Math.PI,0);context.fill();}}
 }
-function drawDam() {
-  context.save();context.translate(dam.x,dam.y);context.strokeStyle='#75523a';context.lineWidth=18;context.lineCap='round';
-  context.beginPath();context.moveTo(0,-190);context.lineTo(0,190);context.stroke();
-  context.strokeStyle='#bd8a58';context.lineWidth=5;context.beginPath();context.moveTo(-7,-184);context.lineTo(-7,184);context.stroke();
-  for(let y=-170;y<=170;y+=30){context.fillStyle='#d3a06a';context.fillRect(-13,y-4,26,8);}
-  context.fillStyle='#fff9ed';context.font='800 14px Nunito';context.textAlign='center';context.fillText(`REPRESA ${Math.ceil(dam.health)}%`,0,-205);context.restore();
+function drawDam(){
+ context.save();context.strokeStyle='#75523a';context.lineWidth=18;context.lineCap='round';context.beginPath();context.moveTo(dam.x,210);context.lineTo(dam.x,540);context.stroke();
+ context.strokeStyle='#bd8a58';context.lineWidth=5;context.beginPath();context.moveTo(dam.x-7,215);context.lineTo(dam.x-7,535);context.stroke();
+ for(let y=230;y<=525;y+=30){context.fillStyle='#d3a06a';context.fillRect(dam.x-13,y-4,26,8);}
+ context.fillStyle='#fff9ed';context.font='800 14px Nunito';context.textAlign='center';context.fillText(`REPRESA ${Math.ceil(dam.health)}%`,dam.x+60,198);context.restore();
 }
-function drawHome(){[0,1].forEach(lane=>{const y=laneCenter(lane);context.fillStyle='#5a402f';context.beginPath();context.arc(home.x,y,34,Math.PI/2,Math.PI*1.5);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(home.x+9,y,17,Math.PI/2,Math.PI*1.5);context.fill();});context.fillStyle='#fff9ed';context.textAlign='center';context.font='bold 16px Nunito';context.fillText('MADRIGUERA',home.x-4,145);}
-function drawTrash(i){ context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y)); if(i.type==='can'){context.fillStyle='#f8f5e8';context.fillRect(-9,-13,18,26);context.fillStyle='#f66d57';context.fillRect(-10,-12,20,5);} if(i.type==='bottle'){context.fillStyle='#d6f1e7';context.fillRect(-8,-10,16,24);context.fillRect(-4,-17,8,8);} if(i.type==='bag'||i.type==='plastic'){context.fillStyle='#8d7182';context.beginPath();context.arc(0,0,15,0,Math.PI*2);context.fill();}context.restore(); }
-function drawShell(i){context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y));context.fillStyle='#ffe6af';context.beginPath();context.arc(0,2,13,Math.PI,0);context.fill();context.strokeStyle='#e59768';context.lineWidth=2;for(let x=-8;x<=8;x+=8){context.beginPath();context.moveTo(0,1);context.lineTo(x,-10);context.stroke();}context.restore();}
-function drawEnemy(i){ context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y)); const bob=Math.sin(world.tick/12+i.wave)*4;
-  if(i.kind==='gull'){context.translate(0,bob);context.fillStyle='#f5f2e8';context.beginPath();context.ellipse(0,0,18,10,0,0,Math.PI*2);context.fill();context.strokeStyle='#5d5576';context.lineWidth=6;context.beginPath();context.moveTo(-4,0);context.lineTo(-22,-10);context.moveTo(4,0);context.lineTo(22,-10);context.stroke();context.fillStyle='#f6bc48';context.fillRect(16,-2,10,4);}
-  else if(i.kind==='crab'){context.fillStyle='#e96b52';context.beginPath();context.ellipse(0,2,21,14,0,0,Math.PI*2);context.fill();context.strokeStyle='#e96b52';context.lineWidth=4;for(let x=-14;x<=14;x+=9){context.beginPath();context.moveTo(x,8);context.lineTo(x+(x<0?-7:7),18);context.stroke();}}
-  else if(i.kind==='eel'){context.rotate(bob*.04);context.strokeStyle='#334c55';context.lineWidth=12;context.lineCap='round';context.beginPath();context.moveTo(-18,0);context.quadraticCurveTo(0,-15,19,1);context.stroke();context.fillStyle='#f7d85d';context.beginPath();context.arc(18,1,5,0,Math.PI*2);context.fill();}
-  else if(i.kind==='jellyfish'){context.fillStyle='#d98bc7';context.beginPath();context.arc(0,-4,16,Math.PI,0);context.fill();context.strokeStyle='#d98bc7';context.lineWidth=3;for(let x=-10;x<=10;x+=7){context.beginPath();context.moveTo(x,0);context.quadraticCurveTo(x+4,14,x,20);context.stroke();}}
-  else if(i.kind==='beaver'){context.fillStyle='#76503b';context.beginPath();context.ellipse(0,0,25,15,0,0,Math.PI*2);context.fill();context.fillStyle='#efc687';context.fillRect(16,-4,8,10);}
-  else {context.rotate(.25);context.strokeStyle='#795137';context.lineWidth=15;context.beginPath();context.moveTo(-25,0);context.lineTo(25,0);context.stroke();} context.restore(); }
-function drawBonus(i){context.save();context.translate(i.x,i.y);context.scale(depthScale(i.y),depthScale(i.y));context.fillStyle=i.kind==='branch'?'#745038':'#f66d57';context.beginPath();context.arc(0,0,16,0,Math.PI*2);context.fill();context.fillStyle='#fff9ed';context.font='bold 20px sans-serif';context.fillText(i.kind==='branch'?'➕':'♥',-10,7);context.restore();}
-function drawOtter(){const {x,y,radius}=player;context.save();context.translate(x,y);const scale=depthScale(y);context.scale(-scale,scale);if(player.invincible>0&&Math.floor(player.invincible/5)%2)context.globalAlpha=.45;context.fillStyle='#704a36';context.beginPath();context.ellipse(8,7,radius*1.35,radius*.78,0,0,Math.PI*2);context.fill();context.fillStyle='#8c6246';context.beginPath();context.arc(-13,-5,radius*.78,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(-22,-7,3.5,0,Math.PI*2);context.arc(-8,-7,3.5,0,Math.PI*2);context.fill();context.save();context.scale(-1,1);context.textAlign='center';context.textBaseline='bottom';context.font='800 15px Nunito';context.lineWidth=4;context.strokeStyle='#fff9ed';context.strokeText(world.otterName,0,-radius-12);context.fillStyle='#163e43';context.fillText(world.otterName,0,-radius-12);context.restore();if(player.shield>0){context.strokeStyle='#ffe476';context.lineWidth=4;context.beginPath();context.arc(0,0,42,0,Math.PI*2);context.stroke();}context.restore();}
-function movePlayer(){
-  const speed=difficultyConfig().playerSpeed*(player.shield>0?1.08:1);
-  if(world.keys.ArrowLeft)player.x-=speed;if(world.keys.ArrowRight)player.x+=speed;
-  if(world.keys.ArrowUp)player.y-=speed;if(world.keys.ArrowDown)player.y+=speed;
-  player.x=Math.max(105,Math.min(925,player.x));
-  const atShallowCrossing=(player.x>=226&&player.x<=294)||(player.x>=706&&player.x<=774);
-  if(!atShallowCrossing){if(player.lane===0)player.y=Math.max(160,Math.min(320,player.y));else player.y=Math.max(355,Math.min(520,player.y));}
-  else player.y=clampLaneDepth(player.y);
-  player.lane=player.y<337?0:1;
-}
+function drawHome(){[0,1].forEach(lane=>{const y=laneY(lane),scale=depthScale(lane);context.save();context.translate(home.x,y);context.scale(scale,scale);context.fillStyle='#5a402f';context.beginPath();context.ellipse(0,-3,30,23,0,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.ellipse(0,-3,17,13,0,0,Math.PI*2);context.fill();context.restore();});context.fillStyle='#fff9ed';context.textAlign='center';context.font='bold 16px Nunito';context.fillText('MADRIGUERA',home.x,205);}
+function drawTrash(i){const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);if(i.type==='can'){context.fillStyle='#f8f5e8';context.fillRect(-9,-13,18,26);context.fillStyle='#f66d57';context.fillRect(-10,-12,20,5);}if(i.type==='bottle'){context.fillStyle='#d6f1e7';context.fillRect(-8,-10,16,24);context.fillRect(-4,-17,8,8);}if(i.type==='bag'||i.type==='plastic'){context.fillStyle='#8d7182';context.beginPath();context.arc(0,0,15,0,Math.PI*2);context.fill();}context.restore();}
+function drawShell(i){const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);context.fillStyle='#ffe6af';context.beginPath();context.arc(0,2,13,Math.PI,0);context.fill();context.strokeStyle='#e59768';context.lineWidth=2;for(let x=-8;x<=8;x+=8){context.beginPath();context.moveTo(0,1);context.lineTo(x,-10);context.stroke();}context.restore();}
+function drawEnemy(i){const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);const bob=Math.sin(world.tick/12+i.wave)*4;
+ if(i.kind==='gull'){context.translate(0,bob);context.fillStyle='#f5f2e8';context.beginPath();context.ellipse(0,0,18,10,0,0,Math.PI*2);context.fill();context.strokeStyle='#5d5576';context.lineWidth=6;context.beginPath();context.moveTo(-4,0);context.lineTo(-22,-10);context.moveTo(4,0);context.lineTo(22,-10);context.stroke();context.fillStyle='#f6bc48';context.fillRect(16,-2,10,4);}
+ else if(i.kind==='crab'){context.fillStyle='#e96b52';context.beginPath();context.ellipse(0,2,21,14,0,0,Math.PI*2);context.fill();context.strokeStyle='#e96b52';context.lineWidth=4;for(let x=-14;x<=14;x+=9){context.beginPath();context.moveTo(x,8);context.lineTo(x+(x<0?-7:7),18);context.stroke();}}
+ else if(i.kind==='eel'){context.rotate(bob*.04);context.strokeStyle='#334c55';context.lineWidth=12;context.lineCap='round';context.beginPath();context.moveTo(-18,0);context.quadraticCurveTo(0,-15,19,1);context.stroke();context.fillStyle='#f7d85d';context.beginPath();context.arc(18,1,5,0,Math.PI*2);context.fill();}
+ else if(i.kind==='jellyfish'){context.fillStyle='#d98bc7';context.beginPath();context.arc(0,-4,16,Math.PI,0);context.fill();context.strokeStyle='#d98bc7';context.lineWidth=3;for(let x=-10;x<=10;x+=7){context.beginPath();context.moveTo(x,0);context.quadraticCurveTo(x+4,14,x,20);context.stroke();}}
+ else if(i.kind==='beaver'){context.fillStyle='#76503b';context.beginPath();context.ellipse(0,0,25,15,0,0,Math.PI*2);context.fill();context.fillStyle='#efc687';context.fillRect(16,-4,8,10);}
+ else{context.rotate(.25);context.strokeStyle='#795137';context.lineWidth=15;context.beginPath();context.moveTo(-25,0);context.lineTo(25,0);context.stroke();}context.restore();}
+function drawBonus(i){const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);context.fillStyle=i.kind==='branch'?'#745038':'#f66d57';context.beginPath();context.arc(0,0,16,0,Math.PI*2);context.fill();context.fillStyle='#fff9ed';context.font='bold 20px sans-serif';context.fillText(i.kind==='branch'?'➕':'♥',-10,7);context.restore();}
+function drawOtter(){const x=player.x,scale=depthScale(player.lane),y=laneY(player.lane);context.save();context.translate(x,y);context.scale(-scale,scale);if(player.invincible>0&&Math.floor(player.invincible/5)%2)context.globalAlpha=.45;context.fillStyle='#704a36';context.beginPath();context.ellipse(8,-7,player.radius*1.35,player.radius*.78,0,0,Math.PI*2);context.fill();context.fillStyle='#8c6246';context.beginPath();context.arc(-13,-18,player.radius*.78,0,Math.PI*2);context.fill();context.fillStyle='#162e30';context.beginPath();context.arc(-22,-20,3.5,0,Math.PI*2);context.arc(-8,-20,3.5,0,Math.PI*2);context.fill();context.save();context.scale(-1,1);context.textAlign='center';context.textBaseline='bottom';context.font='800 15px Nunito';context.lineWidth=4;context.strokeStyle='#fff9ed';context.strokeText(world.otterName,0,-player.radius-25);context.fillStyle='#163e43';context.fillText(world.otterName,0,-player.radius-25);context.restore();if(player.shield>0){context.strokeStyle='#ffe476';context.lineWidth=4;context.beginPath();context.arc(0,-8,42,0,Math.PI*2);context.stroke();}context.restore();}
+function changePlayerLane(direction){const next=normalizeLane(player.lane+Math.sign(direction));if(next===player.lane)return false;applyLane(player,next);sound.play([[440,0,.06],[587,.06,.09]],'sine','effects',.55);return true;}
+
+function movePlayer(){const speed=difficultyConfig().playerSpeed*(player.shield>0?1.08:1);if(world.keys.ArrowLeft)player.x-=speed;if(world.keys.ArrowRight)player.x+=speed;player.x=Math.max(105,Math.min(925,player.x));player.y=laneY(player.lane);}
 function hit(message){if(player.invincible>0||player.shield>0)return;player.health--;player.invincible=80;sound.play([[180,0,.17],[130,.1,.22]], 'sawtooth');updateHud(message);if(!player.health)endGame(`${world.otterName} necesita descansar. Usá Reiniciar para intentarlo de nuevo.`);}
 function endGame(message){if(!world.playing)return;world.playing=false;sound.stopMusic();const statsKey='otter-rescue-stats';let stats={games:0,trash:0,shells:0};try{stats={...stats,...JSON.parse(localStorage.getItem(statsKey)||'{}')};}catch{}stats.games++;stats.trash+=player.collected;stats.shells+=player.shells;localStorage.setItem(statsKey,JSON.stringify(stats));const best=Math.max(highScore(),player.score);localStorage.setItem('otter-rescue-high-score',best);updateBest(best);updateHud(message);}
 function finishMission(){const bonus=player.shells===shells.length?100:0;player.score+=bonus;sound.play([[523,0,.12],[659,.13,.12],[784,.26,.28]], 'triangle');hud.goal.textContent=bonus?'¡Colección completa! +100 puntos':'Volvé a explorar para encontrar las conchas';endGame(`¡Misión cumplida! ${bonus?'¡Bonus de exploradora!':`${world.otterName} volvió con su familia.`} 🦦`);}
 function updateExplore(){
   const level=1+Math.floor(world.tick/720);
   if(level>world.level){world.level=level;if(!isFreeExplore())enemies.push(roamingEnemy(enemies.length+level));sound.play([[330,0,.14],[440,.12,.16]], 'triangle');updateHud(`¡El humedal cambia! Nivel de desafío ${level}.`);}
-  currents.forEach(c=>{if(distance(player,c)<c.radius){player.x+=c.dx;player.y+=c.dy;}});
+  currents.forEach(c=>{if(c.lane===player.lane&&Math.abs(player.x-c.x)<c.radius){player.x+=c.dx;}});
   trash.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.collected++;player.score+=20;sound.play([[294,0,.09],[392,.08,.13]], 'sine');updateHud('¡Residuo rescatado! +20 puntos');}});
   shells.forEach(i=>{if(!i.taken&&distance(player,i)<player.radius+i.radius){i.taken=true;player.shells++;player.score+=15;sound.play([[659,0,.1],[880,.09,.16]], 'triangle');updateHud('¡Concha encontrada! +15 puntos');}});
-  enemies.forEach(i=>{const bounds=laneBounds(i.lane);i.y=Math.max(bounds.min+12,Math.min(bounds.max-12,i.y+Math.sin((world.tick+i.wave)/25)*.42));i.x+=Math.sin((world.tick+i.wave)/34)*.45;if(distance(player,i)<collisionRadius(player,i))hit('¡Un invasor te bloqueó el paso!');});
+  enemies.forEach(i=>{i.y=laneY(i.lane);i.x+=Math.sin((world.tick+i.wave)/34)*.45;if(i.lane===player.lane&&Math.abs(player.x-i.x)<collisionRadius(player,i)+12)hit('¡Un invasor te bloqueó el paso!');});
   const allTrash=player.collected===trash.length,allShells=player.shells===shells.length;
   const reachedHome=player.x>=home.x-player.radius-24;
   if(world.mode==='En equipo'&&allTrash&&reachedHome)finishMission();
@@ -229,19 +209,19 @@ function updateExplore(){
 function updateDefence(){
   spawnDefence();
   enemies.forEach(i=>{
-    i.x-=i.speed;i.y+=Math.sin((world.tick+i.wave)/22)*.35;
-    if(distance(player,i)<collisionRadius(player,i)){i.x=-100;player.score+=12;dam.branches++;sound.play([[440,0,.1],[587,.1,.14]],'square');updateHud('¡Atajaste una amenaza! +12 puntos');}
+    i.x-=i.speed;i.y=laneY(i.lane);
+    if(i.lane===player.lane&&Math.abs(player.x-i.x)<collisionRadius(player,i)+12){i.x=-100;player.score+=12;dam.branches++;sound.play([[440,0,.1],[587,.1,.14]],'square');updateHud('¡Atajaste una amenaza! +12 puntos');}
     if(i.x>-50&&i.x<dam.x+24){i.x=-100;dam.health-=i.kind==='beaver'?18:11;sound.play([[160,0,.2]],'sawtooth');updateHud('¡La represa recibió un golpe!');}
   });
   bonuses.forEach(i=>{
     i.x-=i.speed;
-    if(distance(player,i)<player.radius+i.radius){i.x=-100;if(i.kind==='branch'){dam.branches++;dam.health=Math.min(100,dam.health+12);player.score+=18;sound.play([[392,0,.1],[523,.1,.14]],'triangle');updateHud('¡Rama entregada! Represa reparada.');}else{player.health=Math.min(3,player.health+1);player.shield=220;sound.play([[523,0,.1],[659,.1,.16]],'sine');updateHud('¡Corazón de río! Escudo temporal.');}}
+    if(i.lane===player.lane&&Math.abs(player.x-i.x)<collisionRadius(player,i)+12){i.x=-100;if(i.kind==='branch'){dam.branches++;dam.health=Math.min(100,dam.health+12);player.score+=18;sound.play([[392,0,.1],[523,.1,.14]],'triangle');updateHud('¡Rama entregada! Represa reparada.');}else{player.health=Math.min(3,player.health+1);player.shield=220;sound.play([[523,0,.1],[659,.1,.16]],'sine');updateHud('¡Corazón de río! Escudo temporal.');}}
   });
   enemies=enemies.filter(i=>i.x>-60&&i.x<1080);bonuses=bonuses.filter(i=>i.x>-60&&i.x<1080);
   if(dam.health<=0)endGame('La represa cedió. Reuní ramas y atajá las amenazas antes de que lleguen al dique.');
 }
 function update(){if(!world.playing||world.paused)return;world.tick++;movePlayer();isDefence()?updateDefence():updateExplore();if(world.mode==='Contrarreloj'){const seconds=Math.max(0,90-Math.floor(world.tick/60));if(world.tick%30===0)hud.message.textContent=`Contrarreloj: ${seconds} s · residuos ${player.collected}/${trash.length} · conchas ${player.shells}/${shells.length}`;if(world.tick>=5400)endGame(`¡Tiempo! ${player.collected} residuos y ${player.shells} conchas reunidas.`);}if(player.invincible>0)player.invincible--;if(player.shield>0)player.shield--;}
-function render(){drawBackground();if(isDefence())drawDam();else{drawHome();trash.filter(i=>!i.taken).forEach(drawTrash);shells.filter(i=>!i.taken).forEach(drawShell);}bonuses.forEach(drawBonus);enemies.forEach(drawEnemy);drawOtter();}
+function render(){drawBackground();if(isDefence())drawDam();else drawHome();for(let lane=0;lane<2;lane++){if(!isDefence()){trash.filter(i=>!i.taken&&i.lane===lane).forEach(drawTrash);shells.filter(i=>!i.taken&&i.lane===lane).forEach(drawShell);}bonuses.filter(i=>i.lane===lane).forEach(drawBonus);enemies.filter(i=>i.lane===lane).forEach(drawEnemy);if(player.lane===lane)drawOtter();}}
 function loop(){render();update();animation=requestAnimationFrame(loop);} function beginGame(){sound.unlock();sound.play([[392,0,.1],[523,.1,.16]], 'triangle');cancelAnimationFrame(animation);resetGame();sound.sync();loop();}
 function togglePause(){if(!world.playing)return;world.paused=!world.paused;sound.sync();sound.play(world.paused?[[330,0,.12]]:[[440,0,.12]], 'sine');pauseButton.textContent=world.paused?'▶':'Ⅱ';pauseButton.setAttribute('aria-label',world.paused?'Reanudar partida':'Pausar partida');pauseButton.setAttribute('aria-pressed',String(world.paused));hud.message.textContent=world.paused?'Partida pausada.':'¡Seguimos!';}
 function clearMovement(){['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(k=>world.keys[k]=false);}
@@ -289,7 +269,7 @@ document.querySelectorAll('[data-open-modal]').forEach(b=>b.addEventListener('cl
 $('[data-close-modal]').addEventListener('click',()=>{modal.close();returnHomeView();});
 modal.addEventListener('click',e=>{if(e.target===modal){modal.close();returnHomeView();}});
 document.querySelectorAll('[data-home-view]').forEach(b=>b.addEventListener('click',e=>{if(gameView.hidden)return;e.preventDefault();returnHomeView();}));
-window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='p'&&!e.repeat){togglePause();e.preventDefault();return;}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k)){world.keys[k]=true;e.preventDefault();}});window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))world.keys[e.key]=false;});window.addEventListener('blur',clearMovement);
+window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='p'&&!e.repeat){togglePause();e.preventDefault();return;}if(k==='ArrowUp'&&!e.repeat){if(world.playing&&!world.paused)changePlayerLane(-1);e.preventDefault();return;}if(k==='ArrowDown'&&!e.repeat){if(world.playing&&!world.paused)changePlayerLane(1);e.preventDefault();return;}if(['ArrowLeft','ArrowRight'].includes(k)){world.keys[k]=true;e.preventDefault();}});window.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))world.keys[e.key]=false;});window.addEventListener('blur',clearMovement);
 
 pauseButton.addEventListener('click',togglePause);$('#restart-game').addEventListener('click',beginGame);$('#start-game').addEventListener('click',()=>{readyModal.close();beginGame();});gameForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(gameForm);world.otterName=String(f.get('otterName')||'').trim()||'Nala';localStorage.setItem('otter-rescue-name',world.otterName);otterNameInput.value=world.otterName;$('#game-title').textContent=`Guiá a ${world.otterName} a casa`;$('#ready-title').textContent=`${world.otterName}, ¡a jugar!`;world.mode=f.get('mode');world.difficulty=f.get('difficulty');world.scene=f.get('scene');const modeDescriptions={'En equipo':'Coordiná la limpieza y regresá a casa.','Exploración libre':'Sin amenazas ni presión: recorré los dos canales a tu ritmo.','Defensa de represa':'Interceptá las amenazas y reuní ramas para mantener la represa en pie.','Contrarreloj':'Tenés 90 segundos para reunir la mayor cantidad de residuos y conchas.','Rescate de fauna':'Reuní todos los residuos y las cinco conchas antes de regresar a casa.'};hud.summary.textContent=`${world.otterName} · ${world.mode} · ${world.scene} · Dificultad: ${world.difficulty}. ${modeDescriptions[world.mode]}`;$('#ready-mode-description').textContent=`${modeDescriptions[world.mode]} Escenario: ${world.scene}. Dificultad: ${world.difficulty}.`;game.hidden=false;modal.close();game.focus({preventScroll:true});resetGame();render();readyModal.showModal?.();});updateBest();
 soundToggle.addEventListener('click',()=>{sound.enabled=!sound.enabled;localStorage.setItem('otter-rescue-sound-enabled',sound.enabled);if(sound.enabled){sound.unlock();sound.play([[523,0,.1],[659,.1,.14]], 'triangle');}updateSoundControls();});
