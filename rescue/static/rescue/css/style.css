@@ -2444,3 +2444,11 @@ body.game-view-active > #game-view .keyboard-tip {
   padding: 0 10px !important;
   line-height: 1.2 !important;
 }
+
+
+/* December 17: remove the unused mission-log grid row and all bottom spacing under game copy. */
+body.game-view-active > #game-view .mission-log { display:none !important; }
+body.game-view-active > #game-view .game-dialog { padding-bottom:0 !important; row-gap:0 !important; }
+body.game-view-active > #game-view .game-status,
+body.game-view-active > #game-view .keyboard-tip { margin-bottom:0 !important; padding-bottom:0 !important; }
+body.game-view-active > #game-view .keyboard-tip { line-height:1.2 !important; }
