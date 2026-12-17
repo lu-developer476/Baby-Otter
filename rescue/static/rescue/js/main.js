@@ -197,13 +197,18 @@ function drawShell(i){const scale=depthScale(i.lane);context.save();context.tran
 function drawEnemy(i){
   const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);const bob=Math.sin(world.tick/12+i.wave)*3;
   if(i.kind==='gull'){
-    context.translate(0,bob);context.fillStyle='rgba(8,67,76,.13)';context.beginPath();context.ellipse(0,13,23,5,0,0,Math.PI*2);context.fill();
-    context.fillStyle='#f4f0e4';context.beginPath();context.ellipse(0,0,20,11,-.08,0,Math.PI*2);context.fill();
-    context.fillStyle='#fffdf5';context.beginPath();context.ellipse(-7,-4,10,6,-.25,0,Math.PI*2);context.fill();
-    context.strokeStyle='#d2d7d1';context.lineWidth=5;context.lineCap='round';context.beginPath();context.moveTo(-3,-2);context.quadraticCurveTo(-20,-22,-25,-9);context.moveTo(3,-2);context.quadraticCurveTo(18,-22,27,-11);context.stroke();
-    context.fillStyle='#f4bd4f';context.beginPath();context.moveTo(16,-3);context.lineTo(31,1);context.lineTo(16,4);context.closePath();context.fill();
-    context.fillStyle='#253342';context.beginPath();context.arc(13,-5,2,0,Math.PI*2);context.fill();
-    context.strokeStyle='#d39a4d';context.lineWidth=2;context.beginPath();context.moveTo(-5,9);context.lineTo(-8,18);context.moveTo(5,9);context.lineTo(3,18);context.stroke();
+    // A gull floating on the water: level body, folded wings, low head and submerged feet.
+    // Its Y coordinate is locked to the selected water lane; it never rises or dives.
+    const wake=context.createRadialGradient(0,12,3,0,12,38);wake.addColorStop(0,'rgba(225,255,247,.28)');wake.addColorStop(1,'rgba(225,255,247,0)');context.fillStyle=wake;context.beginPath();context.ellipse(0,13,38,13,0,0,Math.PI*2);context.fill();
+    context.strokeStyle='rgba(226,255,247,.62)';context.lineWidth=2;context.beginPath();context.ellipse(0,13,31,7,0,0,Math.PI*2);context.stroke();
+    const plumage=context.createLinearGradient(-5,-13,9,14);plumage.addColorStop(0,'#fffefa');plumage.addColorStop(.58,'#e9e8df');plumage.addColorStop(1,'#b9c9c6');context.fillStyle=plumage;context.beginPath();context.ellipse(0,1,23,13,-.04,0,Math.PI*2);context.fill();
+    context.fillStyle='#fffdf5';context.beginPath();context.ellipse(-8,-4,13,8,-.12,0,Math.PI*2);context.fill();
+    context.fillStyle='#d8ddd8';context.beginPath();context.ellipse(-1,5,17,7,.05,0,Math.PI*2);context.fill();
+    context.strokeStyle='rgba(155,169,164,.7)';context.lineWidth=2;context.beginPath();context.moveTo(-15,-2);context.quadraticCurveTo(-3,-8,10,-1);context.moveTo(-13,2);context.quadraticCurveTo(-1,-2,12,4);context.stroke();
+    context.fillStyle='#f4bd4f';context.beginPath();context.moveTo(16,-5);context.lineTo(29,-2);context.lineTo(17,1);context.closePath();context.fill();
+    context.fillStyle='#253342';context.beginPath();context.arc(13,-8,2.1,0,Math.PI*2);context.fill();context.fillStyle='rgba(255,255,255,.9)';context.beginPath();context.arc(12.4,-8.8,.7,0,Math.PI*2);context.fill();
+    context.strokeStyle='#d39a4d';context.lineWidth=2.4;context.lineCap='round';context.beginPath();context.moveTo(-7,11);context.lineTo(-10,17);context.moveTo(6,11);context.lineTo(8,17);context.stroke();
+    context.fillStyle='rgba(255,255,255,.55)';context.beginPath();context.ellipse(-16,12,8,2,-.18,0,Math.PI*2);context.ellipse(17,13,9,2,.12,0,Math.PI*2);context.fill();
   }else if(i.kind==='crab'){
     context.strokeStyle='#b84c47';context.lineWidth=4;context.lineCap='round';for(let side of [-1,1]){for(let n=0;n<3;n++){const x=side*(7+n*6);context.beginPath();context.moveTo(x,8);context.lineTo(x+side*(10+n*3),17);context.stroke();}context.beginPath();context.moveTo(side*14,-5);context.quadraticCurveTo(side*25,-20,side*31,-23);context.stroke();context.fillStyle='#f47b62';context.beginPath();context.arc(side*32,-24,7,0,Math.PI*2);context.fill();}
     const shell=context.createLinearGradient(-15,-14,15,18);shell.addColorStop(0,'#ffb47e');shell.addColorStop(.55,'#ed6d58');shell.addColorStop(1,'#b94e4c');context.fillStyle=shell;context.beginPath();context.ellipse(0,2,22,15,0,0,Math.PI*2);context.fill();
@@ -256,6 +261,10 @@ function drawOtter(){
   context.fillStyle='#8a6044';context.beginPath();context.ellipse(-5,15,13,7,-.15,0,Math.PI*2);context.ellipse(20,15,13,7,.15,0,Math.PI*2);context.fill();
   context.fillStyle='rgba(246,220,190,.7)';context.beginPath();context.ellipse(-8,14,5,2.3,-.15,0,Math.PI*2);context.ellipse(17,14,5,2.3,.15,0,Math.PI*2);context.fill();
   context.strokeStyle='rgba(221,255,246,.5)';context.lineWidth=2;context.beginPath();context.moveTo(-48,18);context.quadraticCurveTo(-24,23,0,19);context.moveTo(12,20);context.quadraticCurveTo(39,24,54,18);context.stroke();
+  // Fine fur strokes and layered highlights tie the in-game otter to the Hero illustration.
+  context.strokeStyle='rgba(255,230,205,.34)';context.lineWidth=1.5;context.lineCap='round';context.beginPath();for(let k=0;k<9;k++){const x=-39+k*8;context.moveTo(x,-24+Math.sin(k*.8)*2);context.quadraticCurveTo(x+3,-31+Math.sin(k)*2,x+7,-27+Math.sin(k*.7)*2);}context.stroke();
+  context.strokeStyle='rgba(255,247,229,.48)';context.lineWidth=2;context.beginPath();context.arc(-20,-27,25,3.8,5.5);context.stroke();
+  context.fillStyle='rgba(255,255,255,.2)';context.beginPath();context.ellipse(1,-16,20,4,-.12,0,Math.PI*2);context.fill();
   context.save();context.scale(-1,1);context.textAlign='center';context.textBaseline='bottom';context.font='800 17px Nunito';context.lineWidth=4;context.strokeStyle='#fff9ed';context.strokeText(world.otterName,0,-player.radius-60);context.fillStyle='#163e43';context.fillText(world.otterName,0,-player.radius-60);context.restore();
   if(player.shield>0){context.strokeStyle='rgba(255,232,142,.9)';context.lineWidth=4;context.beginPath();context.arc(0,-8,62,0,Math.PI*2);context.stroke();context.strokeStyle='rgba(227,255,252,.65)';context.lineWidth=2;context.beginPath();context.arc(0,-8,68,0,Math.PI*2);context.stroke();}
   context.restore();
@@ -272,7 +281,7 @@ function updateExplore(){
   currents.forEach(c=>{if(c.lane===player.lane&&Math.abs(player.x-c.x)<c.radius*depthScale(c.lane)){player.x+=c.dx;}});
   trash.forEach(i=>{if(!i.taken&&i.lane===player.lane&&Math.abs(player.x-i.x)<(player.radius+i.radius)*depthScale(player.lane)){i.taken=true;player.collected++;player.score+=20;sound.play([[294,0,.09],[392,.08,.13]], 'sine');updateHud('¡Residuo rescatado! +20 puntos');}});
   shells.forEach(i=>{if(!i.taken&&i.lane===player.lane&&Math.abs(player.x-i.x)<(player.radius+i.radius)*depthScale(player.lane)){i.taken=true;player.shells++;player.score+=15;sound.play([[659,0,.1],[880,.09,.16]], 'triangle');updateHud('¡Concha encontrada! +15 puntos');}});
-  enemies.forEach(i=>{i.y=laneY(i.lane);i.x+=Math.sin((world.tick+i.wave)/34)*.45;if(i.lane===player.lane&&Math.abs(player.x-i.x)<collisionRadius(player,i)+12)hit('¡Un invasor te bloqueó el paso!');});
+  enemies.forEach(i=>{i.y=laneY(i.lane);if(i.kind==='gull'){i.x+=Math.sin((world.tick+i.wave)/42)*.34;i.y=laneY(i.lane);}else{i.x+=Math.sin((world.tick+i.wave)/34)*.45;}if(i.lane===player.lane&&Math.abs(player.x-i.x)<collisionRadius(player,i)+12)hit(i.kind==='gull'?'¡La gaviota te cerró el paso desde el agua!':'¡Un invasor te bloqueó el paso!');});
   const allTrash=player.collected===trash.length,allShells=player.shells===shells.length;
   const reachedHome=player.x>=home.x-player.radius-24;
   if(world.mode==='En equipo'&&allTrash&&reachedHome)finishMission();
