@@ -191,6 +191,22 @@ function drawBackground() {
   context.beginPath();context.moveTo(1000,145);context.lineTo(918,145);context.bezierCurveTo(940,275,968,420,1000,560);context.closePath();context.fill();
   context.strokeStyle='rgba(237,255,244,.32)';context.lineWidth=5;
   context.beginPath();context.moveTo(0,151);context.bezierCurveTo(230,139,390,157,500,148);context.bezierCurveTo(690,139,830,154,1000,147);context.stroke();
+  // Hero-inspired wetland details: soft banks, reeds, lily pads and warm reflections.
+  context.fillStyle='rgba(126,190,137,.28)';
+  context.beginPath();context.moveTo(0,145);context.bezierCurveTo(85,108,155,119,235,148);context.lineTo(235,165);context.lineTo(0,165);context.closePath();context.fill();
+  context.beginPath();context.moveTo(1000,145);context.bezierCurveTo(915,108,845,119,765,148);context.lineTo(765,165);context.lineTo(1000,165);context.closePath();context.fill();
+  const drawReeds=(x,base,flip=1)=>{
+    context.save();context.translate(x,base);context.scale(flip,1);context.strokeStyle='rgba(55,137,88,.88)';context.lineWidth=4;context.lineCap='round';
+    for(let i=0;i<3;i++){const dx=(i-1)*9;context.beginPath();context.moveTo(dx,0);context.quadraticCurveTo(dx-8,-18,dx-4,-42-i*5);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(dx-4,-44-i*5,4,8,-.12,0,Math.PI*2);context.fill();}
+    context.restore();
+  };
+  drawReeds(28,157,1);drawReeds(972,157,-1);
+  const drawLily=(x,y,scale=1)=>{
+    context.save();context.translate(x,y);context.scale(scale,scale);context.fillStyle='#45a96f';context.beginPath();context.moveTo(0,0);context.arc(0,0,18,.28,Math.PI*2-.28);context.closePath();context.fill();
+    context.fillStyle='#ff91a5';context.beginPath();context.arc(2,-3,5,0,Math.PI*2);context.fill();context.restore();
+  };
+  drawLily(94,250,.8);drawLily(906,380,.72);
+  context.fillStyle='rgba(255,213,112,.12)';context.beginPath();context.ellipse(820,190,92,15,0,0,Math.PI*2);context.fill();
   const progress=y=>Math.max(0,Math.min(1,(y-145)/415));
   const spread=y=>40+progress(y)*210;
   const leftOuter=y=>500-spread(y)-82;
