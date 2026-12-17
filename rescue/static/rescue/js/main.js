@@ -116,7 +116,7 @@ function resetGame(){
  'Estuario nocturno':[[1,165],[0,255],[1,350],[0,445],[1,540],[0,635],[1,725],[0,815],[1,900],[0,950]],
  'Cascada cristalina':[[0,175],[1,265],[0,360],[1,450],[0,545],[1,635],[0,725],[1,815],[0,900],[1,950]]
  }[world.scene]||[[0,170],[1,245],[0,340],[1,425],[0,520],[1,610],[0,700],[1,790],[0,875],[1,925]];
- player=applyLane({x:125,radius:25,health:difficultyConfig().startingHealth,collected:0,shells:0,score:0,invincible:0,shield:0},0);
+ player=applyLane({x:125,radius:25,health:difficultyConfig().startingHealth,collected:0,shells:0,score:0,invincible:0,shield:0},1);
  home={x:915,y:laneY(0),radius:46};dam={x:92,y:335,health:100,maxHealth:100,branches:0};
  trash=layouts.map(([lane,x],i)=>applyLane({x,type:['can','bag','bottle'][i%3],baseRadius:i%3===1?17:14,radius:14,taken:false},lane));
  shells=layouts.slice(0,5).map(([lane,x],i)=>applyLane({x:x+(i%2?25:-25),baseRadius:12,radius:12,taken:false},lane));
