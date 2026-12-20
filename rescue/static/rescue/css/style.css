@@ -2466,3 +2466,20 @@ body.game-view-active>#game-view .canvas-frame canvas{width:100%;height:100%;max
 #river-game,#otter-canvas{filter:saturate(1.06) contrast(1.025);}
 .scene-wrap{isolation:isolate;box-shadow:inset 0 -34px 48px rgba(18,86,98,.12),0 18px 36px rgba(39,104,106,.08)}
 .scene-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 36%,rgba(15,88,105,.07));z-index:8}
+
+/* River halves: the whole 1000 x 560 world is always visible (no vertical cropping of the lanes). */
+body.game-view-active > #game-view .canvas-frame {
+  display: block !important;
+  height: auto !important;
+  overflow: visible !important;
+  aspect-ratio: 25 / 14 !important;
+}
+body.game-view-active > #game-view .canvas-frame canvas {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: 25 / 14 !important;
+  object-fit: contain !important;
+}
