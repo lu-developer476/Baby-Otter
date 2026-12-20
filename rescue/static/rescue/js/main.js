@@ -118,7 +118,7 @@ function resetGame(){
  'Cascada cristalina':[[0,175],[1,265],[0,360],[1,450],[0,545],[1,635],[0,725],[1,815],[0,900],[1,950]]
  }[world.scene]||[[0,170],[1,245],[0,340],[1,425],[0,520],[1,610],[0,700],[1,790],[0,875],[1,925]];
  player=applyLane({x:180,radius:25,health:difficultyConfig().startingHealth,collected:0,shells:0,score:0,invincible:0,shield:0},1);
- home={x:3400,y:laneY(0),radius:46};dam={x:92,y:335,health:100,maxHealth:100,branches:0};
+ home={x:900,y:WATER_SPLIT,radius:46};dam={x:92,y:335,health:100,maxHealth:100,branches:0};
  trash=layouts.map(([lane,x],i)=>applyLane({x:x*3+420,type:['can','bag','bottle'][i%3],baseRadius:i%3===1?17:14,radius:14,taken:false},lane));
  shells=layouts.slice(0,5).map(([lane,x],i)=>applyLane({x:x*3+420+(i%2?25:-25),baseRadius:12,radius:12,taken:false},lane));
  const sets={'Bosque inundado':[[0,420,62,.5],[1,690,62,.35]],'Estuario nocturno':[[0,620,58,.55],[1,360,58,.45]],'Cascada cristalina':[[0,500,65,.7],[1,720,65,.5]]};
@@ -303,16 +303,17 @@ function drawDam(){
  for(let y=230;y<=525;y+=30){context.fillStyle='#d3a06a';context.fillRect(dam.x-13,y-4,26,8);}
  context.fillStyle='#fff9ed';context.font='800 14px Nunito';context.textAlign='center';context.fillText(`REPRESA ${Math.ceil(dam.health)}%`,dam.x+60,198);context.restore();
 }
-function drawHome(){[0,1].forEach(lane=>{const y=laneY(lane),scale=depthScale(lane),t=world.tick*16.7;context.save();context.translate(home.x,y);context.scale(scale,scale);
+function drawHome(){const y=home.y,scale=1,t=world.tick*16.7;context.save();context.translate(home.x,y);context.scale(scale,scale);
   context.fillStyle='rgba(8,64,80,.22)';context.beginPath();context.ellipse(0,19,50,8,0,0,Math.PI*2);context.fill();
-  context.strokeStyle='rgba(236,255,250,.4)';context.lineWidth=1.6;context.beginPath();context.ellipse(0,19,52+Math.sin(t*.003+lane)*2,9,0,0,Math.PI*2);context.stroke();
+  context.strokeStyle='rgba(236,255,250,.4)';context.lineWidth=1.6;context.beginPath();context.ellipse(0,19,52+Math.sin(t*.003)*2,9,0,0,Math.PI*2);context.stroke();
   const mound=context.createLinearGradient(0,-34,0,20);mound.addColorStop(0,'#98704b');mound.addColorStop(1,'#4d3626');context.fillStyle=mound;context.beginPath();context.ellipse(0,8,46,34,0,Math.PI,Math.PI*2);context.closePath();context.fill();
   context.fillStyle='#4f3a2a';context.beginPath();context.ellipse(0,-3,30,23,0,0,Math.PI*2);context.fill();
   const inner=context.createRadialGradient(0,-1,2,0,-3,17);inner.addColorStop(0,'#2b4a47');inner.addColorStop(1,'#10252a');context.fillStyle=inner;context.beginPath();context.ellipse(0,-3,17,13,0,0,Math.PI*2);context.fill();
-  const glow=context.createRadialGradient(0,-2,1,0,-2,12);glow.addColorStop(0,`rgba(255,220,140,${(.34+Math.sin(t*.004+lane)*.08).toFixed(3)})`);glow.addColorStop(1,'rgba(255,220,140,0)');context.fillStyle=glow;context.beginPath();context.ellipse(0,-2,15,11,0,0,Math.PI*2);context.fill();
+  const glow=context.createRadialGradient(0,-2,1,0,-2,12);glow.addColorStop(0,'rgba(255,220,140,.34)');glow.addColorStop(1,'rgba(255,220,140,0)');context.fillStyle=glow;context.beginPath();context.ellipse(0,-2,15,11,0,0,Math.PI*2);context.fill();
   context.strokeStyle='#4f9a62';context.lineWidth=2.4;context.lineCap='round';for(let i=-4;i<=4;i++){const bx=i*8,by=-22+Math.abs(i)*3.6;context.beginPath();context.moveTo(bx,by);context.quadraticCurveTo(bx+i*.8,by-9,bx+i*1.3,by-13);context.stroke();}
   context.fillStyle='#b9b5a6';context.beginPath();context.ellipse(-30,12,7,4.5,.2,0,Math.PI*2);context.ellipse(32,13,6,4,-.2,0,Math.PI*2);context.fill();context.fillStyle='rgba(255,255,255,.3)';context.beginPath();context.ellipse(-32,10.5,3,1.5,0,0,Math.PI*2);context.fill();
-  context.restore();});context.fillStyle='#fff9ed';context.textAlign='center';context.font='bold 16px Nunito';context.fillText('MADRIGUERA',home.x,205);}
+  context.restore();
+}
 function drawTrash(i){const scale=depthScale(i.lane);context.save();context.translate(i.x,i.y);context.scale(scale,scale);context.fillStyle='rgba(8,64,80,.18)';context.beginPath();context.ellipse(0,15,14,4,0,0,Math.PI*2);context.fill();if(i.type==='can'){const cg=context.createLinearGradient(-9,0,9,0);cg.addColorStop(0,'#d9d6c8');cg.addColorStop(.4,'#fffdf2');cg.addColorStop(1,'#bdb9a8');context.fillStyle=cg;context.fillRect(-9,-13,18,26);context.fillStyle='#f66d57';context.fillRect(-10,-12,20,5);context.fillStyle='#c9ccc6';context.fillRect(-9,-14,18,2.5);context.fillStyle='rgba(255,255,255,.55)';context.fillRect(-5,-6,2.4,16);}if(i.type==='bottle'){const bg=context.createLinearGradient(-8,0,8,0);bg.addColorStop(0,'#aee0cf');bg.addColorStop(.45,'#e6f9f1');bg.addColorStop(1,'#92c9b8');context.fillStyle=bg;context.fillRect(-8,-10,16,24);context.fillRect(-4,-17,8,8);context.fillStyle='#4f8fd0';context.fillRect(-4.5,-19,9,3);context.fillStyle='rgba(255,255,255,.6)';context.fillRect(-5,-7,2.2,18);}if(i.type==='bag'||i.type==='plastic'){const pg=context.createRadialGradient(-5,-6,2,0,0,16);pg.addColorStop(0,'#b79ba9');pg.addColorStop(1,'#6e566a');context.fillStyle=pg;context.beginPath();context.arc(0,0,15,0,Math.PI*2);context.fill();context.strokeStyle='rgba(255,255,255,.35)';context.lineWidth=1.4;context.beginPath();context.moveTo(-7,-3);context.quadraticCurveTo(0,-9,7,-3);context.moveTo(-8,4);context.quadraticCurveTo(0,10,8,4);context.stroke();}context.restore();}
 function drawShell(i){const scale=depthScale(i.lane),tw=Math.max(0,Math.sin(world.tick*.06+i.x));context.save();context.translate(i.x,i.y);context.scale(scale,scale);context.fillStyle='rgba(8,64,80,.18)';context.beginPath();context.ellipse(0,5,14,4,0,0,Math.PI*2);context.fill();const sg=context.createLinearGradient(-13,-12,13,4);sg.addColorStop(0,'#fff4d6');sg.addColorStop(.55,'#ffd9a8');sg.addColorStop(1,'#f0a77d');context.fillStyle=sg;context.beginPath();context.arc(0,2,13,Math.PI,0);context.closePath();context.fill();context.strokeStyle='#d98a5f';context.lineWidth=1.8;context.lineCap='round';for(let x=-8;x<=8;x+=8){context.beginPath();context.moveTo(0,1);context.lineTo(x,-10);context.stroke();}context.fillStyle='rgba(255,255,255,.55)';context.beginPath();context.ellipse(-5,-6,3.5,1.7,-.6,0,Math.PI*2);context.fill();if(tw>.2){context.strokeStyle=`rgba(255,255,240,${.8*tw})`;context.lineWidth=1.4;const q=4+tw*3;context.beginPath();context.moveTo(10-q,-11);context.lineTo(10+q,-11);context.moveTo(10,-11-q);context.lineTo(10,-11+q);context.stroke();}context.restore();}
 function drawEnemy(i){
@@ -394,15 +395,15 @@ function drawOtter(){
   if(player.shield>0){context.strokeStyle='rgba(255,232,142,.9)';context.lineWidth=4;context.beginPath();context.arc(0,-8,62,0,Math.PI*2);context.stroke();context.strokeStyle='rgba(227,255,252,.65)';context.lineWidth=2;context.beginPath();context.arc(0,-8,68,0,Math.PI*2);context.stroke();}
   context.restore();
 }
-function changePlayerLane(direction){if(!player||!world.playing||world.paused)return false;const current=normalizeLane(player.lane);const next=Math.max(0,Math.min(LANE_BASELINES.length-1,current+Math.sign(direction)));if(next===current)return false;player.lane=next;player.scale=depthScale(next);player.y=laneY(next);hud.message.textContent=next===0?'Carril superior · profundidad lejana.':'Carril inferior · profundidad cercana.';sound.play([[440,0,.06],[587,.06,.09]],'sine','effects',.55);return true;}
+function changePlayerLane(direction){if(!player||!world.playing||world.paused)return false;const current=normalizeLane(player.lane);const next=Math.max(0,Math.min(LANE_BASELINES.length-1,current+Math.sign(direction)));if(next===current)return false;player.lane=next;player.scale=depthScale(next);player.y=laneY(next);hud.message.textContent='';sound.play([[440,0,.06],[587,.06,.09]],'sine','effects',.55);return true;}
 
-function movePlayer(){const speed=difficultyConfig().playerSpeed*(player.shield>0?1.08:1);if(world.keys.ArrowLeft)player.x-=speed;if(world.keys.ArrowRight)player.x+=speed;player.x=Math.max(105,Math.min(420,player.x));player.y=laneY(player.lane);}
+function movePlayer(){const speed=difficultyConfig().playerSpeed*(player.shield>0?1.08:1);if(world.keys.ArrowLeft)player.x-=speed;if(world.keys.ArrowRight)player.x+=speed;player.x=Math.max(105,Math.min(870,player.x));player.y=laneY(player.lane);}
 function hit(message){if(player.invincible>0||player.shield>0)return;player.health--;player.invincible=80;sound.play([[180,0,.17],[130,.1,.22]], 'sawtooth');updateHud(message);if(!player.health)endGame(`${world.otterName} necesita descansar. Usá Reiniciar para intentarlo de nuevo.`);}
 function endGame(message){if(!world.playing)return;world.playing=false;sound.stopMusic();const statsKey='otter-rescue-stats';let stats={games:0,trash:0,shells:0};try{stats={...stats,...JSON.parse(localStorage.getItem(statsKey)||'{}')};}catch{}stats.games++;stats.trash+=player.collected;stats.shells+=player.shells;localStorage.setItem(statsKey,JSON.stringify(stats));const best=Math.max(highScore(),player.score);localStorage.setItem('otter-rescue-high-score',best);updateBest(best);updateHud(message);}
 function finishMission(){const bonus=player.shells===shells.length?100:0;player.score+=bonus;sound.play([[523,0,.12],[659,.13,.12],[784,.26,.28]], 'triangle');hud.goal.textContent=bonus?'¡Colección completa! +100 puntos':'Volvé a explorar para encontrar las conchas';endGame(`¡Misión cumplida! ${bonus?'¡Bonus de exploradora!':`${world.otterName} volvió con su familia.`} 🦦`);}
 const SCROLL_SPEED=2.4;
 // Dino-run style: the whole river, debris and the madriguera slide left while the otter advances.
-function scrollWorld(){const step=home.x>player.x+player.radius+24?SCROLL_SPEED*difficultyConfig().playerSpeed/4.2:0;if(!step)return;world.scroll+=step;[...trash,...shells,...enemies,...bonuses,...currents].forEach(o=>{o.x-=step;});home.x-=step;}
+function scrollWorld(){const step=world.keys.ArrowRight&&home.x>player.x+player.radius+24?SCROLL_SPEED*difficultyConfig().playerSpeed/4.2:0;if(!step)return;world.scroll+=step;[...trash,...shells,...enemies,...bonuses,...currents].forEach(o=>{o.x-=step;});}
 function updateExplore(){
   scrollWorld();
   const level=1+Math.floor(world.tick/720);
@@ -435,25 +436,15 @@ function drawLanes(){
   const active=player?player.lane:-1;
   const halves=[[WATER_TOP,WATER_SPLIT],[WATER_SPLIT,WATER_BOTTOM]];
   halves.forEach(([top,bottom],lane)=>{
-    const y=laneY(lane),centre=laneCenter(lane);
     context.save();
-    // Each half is one water lane: lighter far away, deeper and greener up close.
     const g=context.createLinearGradient(0,top,0,bottom);
     g.addColorStop(0,lane===0?'rgba(214,255,248,.10)':'rgba(6,50,78,.12)');
     g.addColorStop(1,lane===0?'rgba(120,230,215,.03)':'rgba(4,38,66,.26)');
     context.fillStyle=g;context.fillRect(0,top,1000,bottom-top);
     if(lane===active){context.fillStyle='rgba(255,255,240,.10)';context.fillRect(0,top,1000,bottom-top);}
-    // Dashed centre line of the lane (the nutria swims along it).
-    context.setLineDash([16,12]);context.strokeStyle='rgba(240,255,250,.5)';context.lineWidth=2;
-    context.beginPath();context.moveTo(0,centre);context.lineTo(1000,centre);context.stroke();
-    context.setLineDash([]);
-    // Label sits at the top of its own half so it never covers the otter.
-    context.fillStyle='rgba(255,250,235,.9)';context.font='800 13px Nunito';context.textAlign='left';
-    context.fillText(lane===0?'CARRIL SUPERIOR · LEJOS':'CARRIL INFERIOR · CERCA',14,top+18);
     context.restore();
   });
-  // Divider between the two halves of the river.
-  context.save();context.strokeStyle='rgba(240,255,250,.42)';context.lineWidth=3;
+  context.save();context.strokeStyle='rgba(240,255,250,.24)';context.lineWidth=2;
   context.beginPath();context.moveTo(0,WATER_SPLIT);context.lineTo(1000,WATER_SPLIT);context.stroke();context.restore();
 }
 function render(){drawBackground();drawLanes();if(isDefence())drawDam();else drawHome();for(let lane=0;lane<2;lane++){if(!isDefence()){trash.filter(i=>!i.taken&&i.lane===lane).forEach(drawTrash);shells.filter(i=>!i.taken&&i.lane===lane).forEach(drawShell);}bonuses.filter(i=>i.lane===lane).forEach(drawBonus);enemies.filter(i=>i.lane===lane).forEach(drawEnemy);}drawOtter();}
