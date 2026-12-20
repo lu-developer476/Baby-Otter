@@ -403,7 +403,7 @@ function endGame(message){if(!world.playing)return;world.playing=false;sound.sto
 function finishMission(){const bonus=player.shells===shells.length?100:0;player.score+=bonus;sound.play([[523,0,.12],[659,.13,.12],[784,.26,.28]], 'triangle');hud.goal.textContent=bonus?'¡Colección completa! +100 puntos':'Volvé a explorar para encontrar las conchas';endGame(`¡Misión cumplida! ${bonus?'¡Bonus de exploradora!':`${world.otterName} volvió con su familia.`} 🦦`);}
 const SCROLL_SPEED=2.4;
 // Dino-run style: the whole river, debris and the madriguera slide left while the otter advances.
-function scrollWorld(){const step=world.keys.ArrowRight&&home.x>player.x+player.radius+24?SCROLL_SPEED*difficultyConfig().playerSpeed/4.2:0;if(!step)return;world.scroll+=step;[...trash,...shells,...enemies,...bonuses,...currents].forEach(o=>{o.x-=step;});}
+function scrollWorld(){const needsItems=world.mode==='Rescate de fauna'?(player.collected<trash.length||player.shells<shells.length):player.collected<trash.length;const step=world.keys.ArrowRight&&(home.x>player.x+player.radius+24||needsItems)?SCROLL_SPEED*difficultyConfig().playerSpeed/4.2:0;if(!step)return;world.scroll+=step;[...trash,...shells,...enemies,...bonuses,...currents].forEach(o=>{o.x-=step;});}
 function updateExplore(){
   scrollWorld();
   const level=1+Math.floor(world.tick/720);
