@@ -111,16 +111,16 @@ function scenePalette() {
 
 function resetGame(){
  const layouts={
- 'Delta al atardecer':[[0,170],[1,245],[0,340],[1,425],[0,520],[1,610],[0,700],[1,790],[0,875],[1,925]],
- 'Laguna de juncos':[[1,160],[0,255],[1,350],[0,445],[1,535],[0,625],[1,715],[0,805],[1,885],[0,940]],
- 'Bosque inundado':[[0,175],[1,260],[0,355],[1,445],[0,535],[1,625],[0,715],[1,805],[0,890],[1,945]],
- 'Estuario nocturno':[[1,165],[0,255],[1,350],[0,445],[1,540],[0,635],[1,725],[0,815],[1,900],[0,950]],
- 'Cascada cristalina':[[0,175],[1,265],[0,360],[1,450],[0,545],[1,635],[0,725],[1,815],[0,900],[1,950]]
- }[world.scene]||[[0,170],[1,245],[0,340],[1,425],[0,520],[1,610],[0,700],[1,790],[0,875],[1,925]];
+  'Delta al atardecer':[[0,235],[1,295],[0,355],[1,415],[0,475],[1,535],[0,595],[1,655],[0,715],[1,775]],
+  'Laguna de juncos':[[1,235],[0,295],[1,355],[0,415],[1,475],[0,535],[1,595],[0,655],[1,715],[0,775]],
+  'Bosque inundado':[[0,235],[1,295],[0,355],[1,415],[0,475],[1,535],[0,595],[1,655],[0,715],[1,775]],
+  'Estuario nocturno':[[1,235],[0,295],[1,355],[0,415],[1,475],[0,535],[1,595],[0,655],[1,715],[0,775]],
+  'Cascada cristalina':[[0,235],[1,295],[0,355],[1,415],[0,475],[1,535],[0,595],[1,655],[0,715],[1,775]]
+ }[world.scene]||[[0,235],[1,295],[0,355],[1,415],[0,475],[1,535],[0,595],[1,655],[0,715],[1,775]];
  player=applyLane({x:180,radius:25,health:difficultyConfig().startingHealth,collected:0,shells:0,score:0,invincible:0,shield:0},1);
  home={x:900,y:WATER_SPLIT,radius:46};dam={x:92,y:335,health:100,maxHealth:100,branches:0};
- trash=layouts.map(([lane,x],i)=>applyLane({x:x*3+420,type:['can','bag','bottle'][i%3],baseRadius:i%3===1?17:14,radius:14,taken:false},lane));
- shells=layouts.slice(0,5).map(([lane,x],i)=>applyLane({x:x*3+420+(i%2?25:-25),baseRadius:12,radius:12,taken:false},lane));
+ trash=layouts.map(([lane,x],i)=>applyLane({x,type:['can','bag','bottle'][i%3],baseRadius:i%3===1?17:14,radius:14,taken:false},lane));
+ shells=layouts.filter((_,i)=>i%2===0).map(([lane,x],i)=>applyLane({x:x+(i%2?22:-22),baseRadius:12,radius:12,taken:false},lane));
  const sets={'Bosque inundado':[[0,420,62,.5],[1,690,62,.35]],'Estuario nocturno':[[0,620,58,.55],[1,360,58,.45]],'Cascada cristalina':[[0,500,65,.7],[1,720,65,.5]]};
  currents=(sets[world.scene]||[[0,330,60,.45],[1,700,60,.35]]).map(([lane,x,radius,dx])=>applyLane({x,radius,dx,baseRadius:radius},lane));
  enemies=isDefence()||isFreeExplore()?[]:Array.from({length:difficultyConfig().enemyCount},(_,i)=>roamingEnemy(i));
@@ -401,17 +401,13 @@ function movePlayer(){const speed=difficultyConfig().playerSpeed*(player.shield>
 function hit(message){if(player.invincible>0||player.shield>0)return;player.health--;player.invincible=80;sound.play([[180,0,.17],[130,.1,.22]], 'sawtooth');updateHud(message);if(!player.health)endGame(`${world.otterName} necesita descansar. Usá Reiniciar para intentarlo de nuevo.`);}
 function endGame(message){if(!world.playing)return;world.playing=false;sound.stopMusic();const statsKey='otter-rescue-stats';let stats={games:0,trash:0,shells:0};try{stats={...stats,...JSON.parse(localStorage.getItem(statsKey)||'{}')};}catch{}stats.games++;stats.trash+=player.collected;stats.shells+=player.shells;localStorage.setItem(statsKey,JSON.stringify(stats));const best=Math.max(highScore(),player.score);localStorage.setItem('otter-rescue-high-score',best);updateBest(best);updateHud(message);}
 function finishMission(){const bonus=player.shells===shells.length?100:0;player.score+=bonus;sound.play([[523,0,.12],[659,.13,.12],[784,.26,.28]], 'triangle');hud.goal.textContent=bonus?'¡Colección completa! +100 puntos':'Volvé a explorar para encontrar las conchas';endGame(`¡Misión cumplida! ${bonus?'¡Bonus de exploradora!':`${world.otterName} volvió con su familia.`} 🦦`);}
-const SCROLL_SPEED=2.4;
-// Dino-run style: the whole river, debris and the madriguera slide left while the otter advances.
-function scrollWorld(){const needsItems=world.mode==='Rescate de fauna'?(player.collected<trash.length||player.shells<shells.length):player.collected<trash.length;const step=world.keys.ArrowRight&&(home.x>player.x+player.radius+24||needsItems)?SCROLL_SPEED*difficultyConfig().playerSpeed/4.2:0;if(!step)return;world.scroll+=step;[...trash,...shells,...enemies,...bonuses,...currents].forEach(o=>{o.x-=step;});}
 function updateExplore(){
-  scrollWorld();
   const level=1+Math.floor(world.tick/720);
   if(level>world.level){world.level=level;if(!isFreeExplore())enemies.push(roamingEnemy(enemies.length+level));sound.play([[330,0,.14],[440,.12,.16]], 'triangle');updateHud(`¡El humedal cambia! Nivel de desafío ${level}.`);}
   currents.forEach(c=>{if(c.lane===player.lane&&Math.abs(player.x-c.x)<c.radius*depthScale(c.lane)){player.x+=c.dx;}});
   trash.forEach(i=>{if(!i.taken&&i.lane===player.lane&&Math.abs(player.x-i.x)<(player.radius+i.radius)*depthScale(player.lane)){i.taken=true;player.collected++;player.score+=20;sound.play([[294,0,.09],[392,.08,.13]], 'sine');updateHud('¡Residuo rescatado! +20 puntos');}});
   shells.forEach(i=>{if(!i.taken&&i.lane===player.lane&&Math.abs(player.x-i.x)<(player.radius+i.radius)*depthScale(player.lane)){i.taken=true;player.shells++;player.score+=15;sound.play([[659,0,.1],[880,.09,.16]], 'triangle');updateHud('¡Concha encontrada! +15 puntos');}});
-  enemies.forEach(i=>{i.y=laneY(i.lane);if(i.kind==='gull'){i.x+=Math.sin((world.tick+i.wave)/42)*.34;i.y=laneY(i.lane);}else{i.x+=Math.sin((world.tick+i.wave)/34)*.45;}if(i.lane===player.lane&&Math.abs(player.x-i.x)<collisionRadius(player,i)+12)hit(i.kind==='gull'?'¡La gaviota te cerró el paso desde el agua!':'¡Un invasor te bloqueó el paso!');});
+  enemies.forEach(i=>{i.x-=i.speed*.65;i.y=laneY(i.lane);if(i.kind!=='gull')i.y+=Math.sin((world.tick+i.wave)/34)*.45;if(i.lane===player.lane&&Math.abs(player.x-i.x)<collisionRadius(player,i)+12)hit(i.kind==='gull'?'¡La gaviota te cerró el paso desde el agua!':'¡Un invasor te bloqueó el paso!');});enemies=enemies.filter(i=>i.x>-80);
   const allTrash=player.collected===trash.length,allShells=player.shells===shells.length;
   const reachedHome=player.x>=home.x-player.radius-24;
   if(world.mode==='En equipo'&&allTrash&&reachedHome)finishMission();
