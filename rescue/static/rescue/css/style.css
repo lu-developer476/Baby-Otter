@@ -2607,75 +2607,6 @@ dialog.ready-modal .primary {
 }
 
 
-/* Baby Otter navbar restored to its original pre-Paper-Duck layout. */
-body > .navbar {
-  height:88px !important;
-  min-height:88px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  padding:12px clamp(22px,6vw,94px) !important;
-  position:relative !important;
-  z-index:5 !important;
-  max-width:none !important;
-  width:100% !important;
-  margin:0 auto !important;
-}
-body > .navbar .brand {
-  display:flex !important;
-  align-items:center !important;
-  gap:9px !important;
-  color:var(--ink) !important;
-  font:400 18px/.75 'Baloo 2',sans-serif !important;
-  text-decoration:none !important;
-  letter-spacing:normal !important;
-}
-body > .navbar .brand b { font-size:25px !important; }
-body > .navbar .brand-mark {
-  display:grid !important;
-  place-items:center !important;
-  width:47px !important;
-  height:47px !important;
-  border-radius:16px !important;
-  background:var(--yellow) !important;
-  font-size:28px !important;
-  transform:rotate(-6deg) !important;
-}
-body > .navbar nav {
-  display:flex !important;
-  align-items:center !important;
-  gap:24px !important;
-}
-body > .navbar nav a {
-  color:var(--ink) !important;
-  font:800 16px Nunito,sans-serif !important;
-  text-decoration:none !important;
-  padding:10px !important;
-}
-body > .navbar nav a:hover { color:var(--coral) !important; }
-body > .navbar .nav-play {
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  gap:0 !important;
-  background:var(--coral) !important;
-  color:#fff !important;
-  border:0 !important;
-  border-radius:999px !important;
-  padding:13px 18px !important;
-  font:800 15px Nunito,sans-serif !important;
-  box-shadow:0 5px 0 #d34f42 !important;
-  transition:transform .2s,box-shadow .2s !important;
-}
-body > .navbar .nav-play span {
-  margin-left:8px !important;
-  font:800 20px/1 Nunito,sans-serif !important;
-}
-body > .navbar .nav-play:hover {
-  transform:translateY(2px) !important;
-  box-shadow:0 3px 0 #d34f42 !important;
-}
-
 /* Gameplay sizing matches Lost Duck: same header slot and full 25:14 canvas fit. */
 html:has(body.game-view-active) {
   height:100% !important;
@@ -2689,7 +2620,7 @@ body.game-view-active {
   min-height:0 !important;
   overflow:hidden !important;
 }
-body.game-view-active > .navbar {
+body.game-view-active > .topbar {
   flex:0 0 84px !important;
   height:84px !important;
   min-height:84px !important;
@@ -2847,7 +2778,7 @@ body.game-view-active > .site-copyright {
 body.game-view-active > .site-copyright span { font-size:12px !important; }
 
 @media(max-height:650px) {
-  body.game-view-active > .navbar {
+  body.game-view-active > .topbar {
     flex-basis:84px !important;
     height:84px !important;
     min-height:84px !important;
