@@ -90,7 +90,8 @@ const difficultyConfig = () => difficultyLevels[world.difficulty] || difficultyL
 const isDefence = () => world.mode === 'Defensa de represa';
 const isFreeExplore = () => world.mode === 'Exploración libre';
 function updateBest(score = highScore()) { hud.best.textContent = `${score} puntos`; }
-const LANE_BASELINES=[262,412],LANE_SCALES=[.82,1.18];
+const LANE_BASELINES=[252,458],LANE_SCALES=[.82,1.18];
+const WATER_TOP=150,WATER_SPLIT=355,WATER_BOTTOM=560;
 function normalizeLane(lane){return Math.max(0,Math.min(1,Math.round(Number(lane)||0)));}
 function laneCenter(lane){return LANE_BASELINES[normalizeLane(lane)];}
 function depthScale(lane){return LANE_SCALES[normalizeLane(lane)];}
@@ -282,7 +283,6 @@ function drawBackground(){
   const reeds=(x,y,flip=1,s=1)=>{context.save();context.translate(x,y);context.rotate(wind*.045*flip);context.scale(flip*s,s);context.strokeStyle='rgba(47,124,83,.94)';context.lineWidth=4;context.lineCap='round';for(let i=0;i<4;i++){const dx=(i-1.5)*8;context.beginPath();context.moveTo(dx,0);context.quadraticCurveTo(dx-12,-18,dx-8,-43-i%2*9);context.stroke();context.fillStyle='#9b7650';context.beginPath();context.ellipse(dx-8,-45-i%2*9,4,9,-.12,0,Math.PI*2);context.fill();context.fillStyle='rgba(255,230,190,.3)';context.beginPath();context.ellipse(dx-9,-47-i%2*9,1.2,5,-.12,0,Math.PI*2);context.fill();}context.restore();};
   const lily=(x,y,s=1,ph=0)=>{context.save();context.translate(x,y+Math.sin(t*.0017+ph)*1.4);context.scale(s,s);context.fillStyle='rgba(8,88,89,.18)';context.beginPath();context.ellipse(0,6,25,9,0,0,Math.PI*2);context.fill();context.fillStyle='#287f58';context.beginPath();context.ellipse(0,3,22,12,-.12,0,Math.PI*2);context.fill();context.fillStyle='#50b77b';context.beginPath();context.moveTo(0,0);context.arc(0,0,19,.28,Math.PI*2-.28);context.closePath();context.fill();context.strokeStyle='rgba(27,113,74,.6)';context.lineWidth=1.5;context.beginPath();context.moveTo(0,0);context.lineTo(0,-17);context.stroke();for(let i=0;i<6;i++){const a=i*Math.PI/3;context.fillStyle=i%2?'#ff9db3':'#fff0d6';context.beginPath();context.ellipse(Math.cos(a)*6,Math.sin(a)*6-4,4,8,a,0,Math.PI*2);context.fill();}context.fillStyle='#efbb4e';context.beginPath();context.arc(0,-4,3.5,0,Math.PI*2);context.fill();context.restore();};
   lily(205,245,.62,0);lily(785,295,.72,1.7);lily(420,520,.58,3.1);lily(640,215,.45,4.2);lily(95,330,.5,2.2);
-  if(world.scene==='Laguna de juncos'){context.strokeStyle='#356e4d';context.lineWidth=4;context.lineCap='round';for(let x=24;x<980;x+=48){context.beginPath();context.moveTo(x,180);context.quadraticCurveTo(x+12+wind*3,167,x+10+wind*4,147);context.stroke();}}
   // Foreground shelf, underwater silhouettes and sunlit glints.
   const foreground=context.createLinearGradient(0,360,0,560);foreground.addColorStop(0,'rgba(10,91,111,0)');foreground.addColorStop(.58,'rgba(8,72,96,.12)');foreground.addColorStop(1,'rgba(5,43,69,.34)');context.fillStyle=foreground;context.fillRect(0,360,1000,200);
   for(let i=0;i<6;i++){const x=72+i*174,y=500+(i%2)*27;context.fillStyle='rgba(12,66,75,.18)';context.beginPath();context.ellipse(x,y,35+(i%3)*9,8,Math.sin(i)*.12,0,Math.PI*2);context.fill();context.strokeStyle='rgba(197,244,230,.14)';context.lineWidth=2;context.beginPath();context.ellipse(x+18,y-13,27,4,-.08,0,Math.PI*2);context.stroke();}
@@ -396,9 +396,9 @@ function movePlayer(){const speed=difficultyConfig().playerSpeed*(player.shield>
 function hit(message){if(player.invincible>0||player.shield>0)return;player.health--;player.invincible=80;sound.play([[180,0,.17],[130,.1,.22]], 'sawtooth');updateHud(message);if(!player.health)endGame(`${world.otterName} necesita descansar. Usá Reiniciar para intentarlo de nuevo.`);}
 function endGame(message){if(!world.playing)return;world.playing=false;sound.stopMusic();const statsKey='otter-rescue-stats';let stats={games:0,trash:0,shells:0};try{stats={...stats,...JSON.parse(localStorage.getItem(statsKey)||'{}')};}catch{}stats.games++;stats.trash+=player.collected;stats.shells+=player.shells;localStorage.setItem(statsKey,JSON.stringify(stats));const best=Math.max(highScore(),player.score);localStorage.setItem('otter-rescue-high-score',best);updateBest(best);updateHud(message);}
 function finishMission(){const bonus=player.shells===shells.length?100:0;player.score+=bonus;sound.play([[523,0,.12],[659,.13,.12],[784,.26,.28]], 'triangle');hud.goal.textContent=bonus?'¡Colección completa! +100 puntos':'Volvé a explorar para encontrar las conchas';endGame(`¡Misión cumplida! ${bonus?'¡Bonus de exploradora!':`${world.otterName} volvió con su familia.`} 🦦`);}
-const SCROLL_SPEED=1.6;
+const SCROLL_SPEED=2.4;
 // Dino-run style: the whole river, debris and the madriguera slide left while the otter advances.
-function scrollWorld(){const step=home.x>player.x+player.radius+24?SCROLL_SPEED:0;if(!step)return;world.scroll+=step;[...trash,...shells,...enemies,...bonuses,...currents].forEach(o=>{o.x-=step;});home.x-=step;}
+function scrollWorld(){const step=home.x>player.x+player.radius+24?SCROLL_SPEED*difficultyConfig().playerSpeed/4.2:0;if(!step)return;world.scroll+=step;[...trash,...shells,...enemies,...bonuses,...currents].forEach(o=>{o.x-=step;});home.x-=step;}
 function updateExplore(){
   scrollWorld();
   const level=1+Math.floor(world.tick/720);
@@ -429,18 +429,28 @@ function updateDefence(){
 function update(){if(!world.playing||world.paused)return;world.tick++;movePlayer();isDefence()?updateDefence():updateExplore();if(world.mode==='Contrarreloj'){const seconds=Math.max(0,90-Math.floor(world.tick/60));if(world.tick%30===0)hud.message.textContent=`Contrarreloj: ${seconds} s · residuos ${player.collected}/${trash.length} · conchas ${player.shells}/${shells.length}`;if(world.tick>=5400)endGame(`¡Tiempo! ${player.collected} residuos y ${player.shells} conchas reunidas.`);}if(player.invincible>0)player.invincible--;if(player.shield>0)player.shield--;}
 function drawLanes(){
   const active=player?player.lane:-1;
-  LANE_BASELINES.forEach((_,lane)=>{
-    const s=depthScale(lane),y=laneY(lane),half=17*s;
+  const halves=[[WATER_TOP,WATER_SPLIT],[WATER_SPLIT,WATER_BOTTOM]];
+  halves.forEach(([top,bottom],lane)=>{
+    const y=laneY(lane),centre=laneCenter(lane);
     context.save();
-    context.fillStyle=lane===active?'rgba(255,255,240,.16)':'rgba(255,255,240,.07)';
-    context.fillRect(0,y-half,1000,half*2);
+    // Each half is one water lane: lighter far away, deeper and greener up close.
+    const g=context.createLinearGradient(0,top,0,bottom);
+    g.addColorStop(0,lane===0?'rgba(214,255,248,.10)':'rgba(6,50,78,.12)');
+    g.addColorStop(1,lane===0?'rgba(120,230,215,.03)':'rgba(4,38,66,.26)');
+    context.fillStyle=g;context.fillRect(0,top,1000,bottom-top);
+    if(lane===active){context.fillStyle='rgba(255,255,240,.10)';context.fillRect(0,top,1000,bottom-top);}
+    // Dashed centre line of the lane (the nutria swims along it).
     context.setLineDash([16,12]);context.strokeStyle='rgba(240,255,250,.5)';context.lineWidth=2;
-    context.beginPath();context.moveTo(0,y-half);context.lineTo(1000,y-half);context.moveTo(0,y+half);context.lineTo(1000,y+half);context.stroke();
+    context.beginPath();context.moveTo(0,centre);context.lineTo(1000,centre);context.stroke();
     context.setLineDash([]);
+    // Label sits at the top of its own half so it never covers the otter.
     context.fillStyle='rgba(255,250,235,.9)';context.font='800 13px Nunito';context.textAlign='left';
-    context.fillText(lane===0?'CARRIL SUPERIOR · LEJOS':'CARRIL INFERIOR · CERCA',14,y-half-5);
+    context.fillText(lane===0?'CARRIL SUPERIOR · LEJOS':'CARRIL INFERIOR · CERCA',14,top+18);
     context.restore();
   });
+  // Divider between the two halves of the river.
+  context.save();context.strokeStyle='rgba(240,255,250,.42)';context.lineWidth=3;
+  context.beginPath();context.moveTo(0,WATER_SPLIT);context.lineTo(1000,WATER_SPLIT);context.stroke();context.restore();
 }
 function render(){drawBackground();drawLanes();if(isDefence())drawDam();else drawHome();for(let lane=0;lane<2;lane++){if(!isDefence()){trash.filter(i=>!i.taken&&i.lane===lane).forEach(drawTrash);shells.filter(i=>!i.taken&&i.lane===lane).forEach(drawShell);}bonuses.filter(i=>i.lane===lane).forEach(drawBonus);enemies.filter(i=>i.lane===lane).forEach(drawEnemy);}drawOtter();}
 function loop(){render();update();animation=requestAnimationFrame(loop);} function beginGame(){sound.unlock();sound.play([[392,0,.1],[523,.1,.16]], 'triangle');cancelAnimationFrame(animation);resetGame();sound.sync();loop();}
