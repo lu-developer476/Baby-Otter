@@ -2504,3 +2504,103 @@ body.game-view-active>#game-view .mission-log{display:none!important}
 body.game-view-active>.site-copyright{display:flex!important;flex:0 0 42px!important;align-items:center!important;justify-content:center!important;width:100%!important;height:42px!important;min-height:42px!important;margin:0!important;padding:5px 10px!important;overflow:hidden!important}
 body.game-view-active>.site-copyright span{font-size:11px!important}
 @media(max-height:650px){body.game-view-active>.topbar{flex-basis:64px!important;height:64px!important;min-height:64px!important}body.game-view-active>#game-view>.game-screen{padding-top:6px!important;padding-bottom:4px!important}body.game-view-active>#game-view .game-hud{min-height:30px!important;padding-bottom:4px!important}body.game-view-active>#game-view .game-status,body.game-view-active>#game-view .keyboard-tip{font-size:10px!important;margin-top:2px!important}}
+
+
+/* 20 Dec 2026: final Baby Otter modal parity, stable-world motion and full-canvas frame. */
+dialog.ready-modal {
+  width:min(560px,calc(100vw - 40px)) !important;
+  max-width:560px !important;
+  height:min(520px,calc(100dvh - 40px)) !important;
+  max-height:calc(100dvh - 40px) !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  margin:auto !important;
+  padding:24px 38px !important;
+  overflow:hidden !important;
+}
+dialog.ready-modal[open] {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+dialog.ready-modal .ready-icon {
+  flex:0 0 63px !important;
+  width:63px !important;
+  height:63px !important;
+  margin:0 auto 7px !important;
+}
+dialog.ready-modal > .eyebrow {
+  flex:0 0 auto !important;
+  margin:0 0 5px !important;
+}
+dialog.ready-modal > h2 {
+  flex:0 0 auto !important;
+  margin:0 0 7px !important;
+}
+dialog.ready-modal > p:not(.eyebrow) {
+  flex:0 0 auto !important;
+  width:100% !important;
+  margin:0 !important;
+  font-size:14px !important;
+  line-height:1.32 !important;
+  text-align:center !important;
+}
+dialog.ready-modal > ul {
+  flex:0 0 auto !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:12px 0 14px !important;
+  padding-left:22px !important;
+  font-size:13.5px !important;
+  line-height:1.32 !important;
+  text-align:left !important;
+}
+dialog.ready-modal > ul li + li { margin-top:5px !important; }
+dialog.ready-modal > button {
+  flex:0 0 auto !important;
+  min-height:42px !important;
+}
+
+body.game-view-active > #game-view > .game-screen {
+  grid-template-columns:minmax(0,1fr) !important;
+  grid-template-rows:auto minmax(0,1fr) auto auto !important;
+}
+body.game-view-active > #game-view .canvas-frame {
+  display:grid !important;
+  place-items:center !important;
+  justify-self:center !important;
+  align-self:center !important;
+  width:min(100%,1000px,calc((100dvh - 280px)*25/14)) !important;
+  height:auto !important;
+  max-height:calc(100dvh - 280px) !important;
+  aspect-ratio:25/14 !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+  border:4px solid #fff !important;
+  border-radius:18px !important;
+  background:#4fbfd1 !important;
+}
+body.game-view-active > #game-view .canvas-frame canvas {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:none !important;
+  max-height:none !important;
+  aspect-ratio:25/14 !important;
+  object-fit:fill !important;
+  border-radius:0 !important;
+}
+@media(max-height:650px) {
+  body.game-view-active > #game-view .canvas-frame {
+    width:min(100%,1000px,calc((100dvh - 245px)*25/14)) !important;
+    max-height:calc(100dvh - 245px) !important;
+  }
+  dialog.ready-modal { padding:18px 30px !important; }
+}
