@@ -120,8 +120,8 @@ function resetGame(){
  home={x:915,y:laneY(0),radius:46};dam={x:92,y:335,health:100,maxHealth:100,branches:0};
  trash=layouts.map(([lane,x],i)=>applyLane({x,type:['can','bag','bottle'][i%3],baseRadius:i%3===1?17:14,radius:14,taken:false},lane));
  shells=layouts.slice(0,5).map(([lane,x],i)=>applyLane({x:x+(i%2?25:-25),baseRadius:12,radius:12,taken:false},lane));
- const sets={'Bosque inundado':[[0,420,62,.5],[1,690,62,-.35]],'Estuario nocturno':[[0,620,58,-.55],[1,360,58,.45]],'Cascada cristalina':[[0,500,65,.7],[1,720,65,-.5]]};
- currents=(sets[world.scene]||[[0,330,60,.45],[1,700,60,-.35]]).map(([lane,x,radius,dx])=>applyLane({x,radius,dx,baseRadius:radius},lane));
+ const sets={'Bosque inundado':[[0,420,62,.5],[1,690,62,.35]],'Estuario nocturno':[[0,620,58,.55],[1,360,58,.45]],'Cascada cristalina':[[0,500,65,.7],[1,720,65,.5]]};
+ currents=(sets[world.scene]||[[0,330,60,.45],[1,700,60,.35]]).map(([lane,x,radius,dx])=>applyLane({x,radius,dx,baseRadius:radius},lane));
  enemies=isDefence()||isFreeExplore()?[]:Array.from({length:difficultyConfig().enemyCount},(_,i)=>roamingEnemy(i));
  bonuses=[];world.tick=0;world.level=1;world.spawn=0;world.playing=true;world.paused=false;
  pauseButton.textContent='Ⅱ';pauseButton.setAttribute('aria-label','Pausar partida');pauseButton.setAttribute('aria-pressed','false');
@@ -269,12 +269,16 @@ function drawBackground(){
   }
   // Warm sunbeams on the bright scenes.
   if(kind==='day'||kind==='forest'||kind==='falls'){for(let i=0;i<4;i++){const bx=560-i*120+Math.sin(t*.0004+i)*20,rg=context.createLinearGradient(sx,sy,bx,340);rg.addColorStop(0,'rgba(255,248,210,.11)');rg.addColorStop(1,'rgba(255,248,210,0)');context.fillStyle=rg;context.beginPath();context.moveTo(sx-6,sy);context.lineTo(sx+6,sy);context.lineTo(bx+46,340);context.lineTo(bx-46,340);context.closePath();context.fill();}}
-  // Wave rows and soft reflections.
+  // Wave rows flow from left to right, so the whole basin looks carried by the current.
   for(let row=0;row<9;row++){
-    const y=218+row*38,depth=(y-218)/342,span=130+depth*690,phase=world.tick*.012+row*.8;
-    context.strokeStyle='rgba(231,255,247,'+(.07+depth*.09)+')';context.lineWidth=1.5+depth;
-    context.beginPath();context.moveTo(500-span/2,y+Math.sin(phase)*3);context.bezierCurveTo(500-span*.2,y-8,500+span*.2,y+8,500+span/2,y+Math.sin(phase+1)*3);context.stroke();
-    context.strokeStyle='rgba(10,79,101,'+(.035+depth*.04)+')';context.lineWidth=5+depth*5;context.beginPath();context.moveTo(500-span*.42,y+13);context.quadraticCurveTo(500,y+18,500+span*.42,y+13);context.stroke();
+    const y=218+row*38,depth=(y-218)/342,span=130+depth*690,phase=world.tick*.012+row*.8,speed=.45+depth*.6;
+    const flow=(world.tick*speed+row*117)%1000;
+    for(const cx of [flow-1000,flow,flow+1000]){
+      context.strokeStyle='rgba(231,255,247,'+(.07+depth*.09)+')';context.lineWidth=1.5+depth;
+      context.beginPath();context.moveTo(cx-span/2,y+Math.sin(phase)*3);context.bezierCurveTo(cx-span*.2,y-8,cx+span*.2,y+8,cx+span/2,y+Math.sin(phase+1)*3);context.stroke();
+      context.strokeStyle='rgba(10,79,101,'+(.035+depth*.04)+')';context.lineWidth=5+depth*5;
+      context.beginPath();context.moveTo(cx-span*.42,y+13);context.quadraticCurveTo(cx,y+18,cx+span*.42,y+13);context.stroke();
+    }
   }
   context.fillStyle='rgba(235,255,249,.24)';[[290,247,56,7,-.08],[735,330,74,8,.06],[430,465,82,9,-.04]].forEach(([ex,ey,rx,ry,rot])=>{context.beginPath();context.ellipse(ex,ey,rx,ry,rot,0,Math.PI*2);context.fill();});
   // Mist for the quiet scenes.
@@ -325,9 +329,17 @@ function drawEnemy(i){
     const shell=context.createLinearGradient(-15,-14,15,18);shell.addColorStop(0,'#ffb47e');shell.addColorStop(.55,'#ed6d58');shell.addColorStop(1,'#b94e4c');context.fillStyle=shell;context.beginPath();context.ellipse(0,2,22,15,0,0,Math.PI*2);context.fill();
     context.fillStyle='#fff';context.beginPath();context.arc(-7,-12,4,0,Math.PI*2);context.arc(7,-12,4,0,Math.PI*2);context.fill();context.fillStyle='#283745';context.beginPath();context.arc(-7,-12,1.8,0,Math.PI*2);context.arc(7,-12,1.8,0,Math.PI*2);context.fill();
   }else if(i.kind==='eel'){
-    context.lineCap='round';context.strokeStyle='rgba(17,60,65,.16)';context.lineWidth=16;context.beginPath();context.moveTo(-25,6);context.quadraticCurveTo(-3,-13,13,4);context.quadraticCurveTo(25,17,35,0);context.stroke();
-    const g=context.createLinearGradient(0,-12,0,13);g.addColorStop(0,'#92c6a2');g.addColorStop(.5,'#3b8c83');g.addColorStop(1,'#245b61');context.strokeStyle=g;context.lineWidth=12;context.beginPath();context.moveTo(-25,2);context.quadraticCurveTo(-3,-17,13,0);context.quadraticCurveTo(25,15,35,-4);context.stroke();
-    context.fillStyle='#f7d85d';context.beginPath();context.arc(-25,2,7,0,Math.PI*2);context.fill();context.fillStyle='#263a45';context.beginPath();context.arc(-27,0,1.8,0,Math.PI*2);context.fill();
+    // Snake: a banded body that ripples and tapers toward the tail, a head facing its direction of travel and a flicking forked tongue.
+    if(i.direction<0)context.scale(-1,1);
+    const pts=[];for(let n=0;n<=20;n++){const u=n/20;pts.push([-34+u*58,Math.sin(world.tick*.12+i.wave-u*6)*(2+u*5),u]);}
+    context.lineCap='round';context.lineJoin='round';
+    context.strokeStyle='rgba(17,60,65,.18)';context.lineWidth=15;context.beginPath();pts.forEach(([x,y],n)=>n?context.lineTo(x,y+2.5):context.moveTo(x,y+2.5));context.stroke();
+    for(let n=1;n<pts.length;n++){const [ax,ay,au]=pts[n-1],[bx,by]=pts[n];context.strokeStyle=(n%4===0)?'#e5cf5a':(n%2?'#3b8c63':'#2f7454');context.lineWidth=3+au*9;context.beginPath();context.moveTo(ax,ay);context.lineTo(bx,by);context.stroke();}
+    const [hx,hy]=pts[pts.length-1];
+    context.fillStyle='#2f7454';context.beginPath();context.ellipse(hx+3,hy,9,7.5,0,0,Math.PI*2);context.fill();
+    context.fillStyle='#e5cf5a';context.beginPath();context.arc(hx+5,hy-3.5,3,0,Math.PI*2);context.fill();
+    context.fillStyle='#1d2a2a';context.beginPath();context.ellipse(hx+6,hy-3.5,.9,2.4,0,0,Math.PI*2);context.fill();
+    if(Math.sin(world.tick*.2+i.wave)>.55){context.strokeStyle='#e0455a';context.lineWidth=1.6;context.beginPath();context.moveTo(hx+11,hy);context.lineTo(hx+19,hy);context.moveTo(hx+19,hy);context.lineTo(hx+23,hy-3);context.moveTo(hx+19,hy);context.lineTo(hx+23,hy+3);context.stroke();}
   }else if(i.kind==='jellyfish'){
     const jg=context.createRadialGradient(0,-2,2,0,-2,34);jg.addColorStop(0,'rgba(255,190,235,.34)');jg.addColorStop(1,'rgba(255,190,235,0)');context.fillStyle=jg;context.fillRect(-34,-36,68,72);
     const g=context.createLinearGradient(0,-22,0,20);g.addColorStop(0,'rgba(255,209,235,.94)');g.addColorStop(1,'rgba(166,111,187,.72)');context.fillStyle=g;context.beginPath();context.arc(0,-4,18,Math.PI,0);context.quadraticCurveTo(19,13,10,7);context.quadraticCurveTo(0,17,-8,7);context.quadraticCurveTo(-18,14,-18,-4);context.fill();
@@ -419,7 +431,22 @@ function updateDefence(){
   if(dam.health<=0)endGame('La represa cedió. Reuní ramas y atajá las amenazas antes de que lleguen al dique.');
 }
 function update(){if(!world.playing||world.paused)return;world.tick++;movePlayer();isDefence()?updateDefence():updateExplore();if(world.mode==='Contrarreloj'){const seconds=Math.max(0,90-Math.floor(world.tick/60));if(world.tick%30===0)hud.message.textContent=`Contrarreloj: ${seconds} s · residuos ${player.collected}/${trash.length} · conchas ${player.shells}/${shells.length}`;if(world.tick>=5400)endGame(`¡Tiempo! ${player.collected} residuos y ${player.shells} conchas reunidas.`);}if(player.invincible>0)player.invincible--;if(player.shield>0)player.shield--;}
-function render(){drawBackground();if(isDefence())drawDam();else drawHome();for(let lane=0;lane<2;lane++){if(!isDefence()){trash.filter(i=>!i.taken&&i.lane===lane).forEach(drawTrash);shells.filter(i=>!i.taken&&i.lane===lane).forEach(drawShell);}bonuses.filter(i=>i.lane===lane).forEach(drawBonus);enemies.filter(i=>i.lane===lane).forEach(drawEnemy);}drawOtter();}
+function drawLanes(){
+  const active=player?player.lane:-1;
+  LANE_BASELINES.forEach((_,lane)=>{
+    const s=depthScale(lane),y=laneY(lane),half=17*s;
+    context.save();
+    context.fillStyle=lane===active?'rgba(255,255,240,.16)':'rgba(255,255,240,.07)';
+    context.fillRect(0,y-half,1000,half*2);
+    context.setLineDash([16,12]);context.strokeStyle='rgba(240,255,250,.5)';context.lineWidth=2;
+    context.beginPath();context.moveTo(0,y-half);context.lineTo(1000,y-half);context.moveTo(0,y+half);context.lineTo(1000,y+half);context.stroke();
+    context.setLineDash([]);
+    context.fillStyle='rgba(255,250,235,.9)';context.font='800 13px Nunito';context.textAlign='left';
+    context.fillText(lane===0?'CARRIL SUPERIOR · LEJOS':'CARRIL INFERIOR · CERCA',14,y-half-5);
+    context.restore();
+  });
+}
+function render(){drawBackground();drawLanes();if(isDefence())drawDam();else drawHome();for(let lane=0;lane<2;lane++){if(!isDefence()){trash.filter(i=>!i.taken&&i.lane===lane).forEach(drawTrash);shells.filter(i=>!i.taken&&i.lane===lane).forEach(drawShell);}bonuses.filter(i=>i.lane===lane).forEach(drawBonus);enemies.filter(i=>i.lane===lane).forEach(drawEnemy);}drawOtter();}
 function loop(){render();update();animation=requestAnimationFrame(loop);} function beginGame(){sound.unlock();sound.play([[392,0,.1],[523,.1,.16]], 'triangle');cancelAnimationFrame(animation);resetGame();sound.sync();loop();}
 function togglePause(){if(!world.playing)return;world.paused=!world.paused;sound.sync();sound.play(world.paused?[[330,0,.12]]:[[440,0,.12]], 'sine');pauseButton.textContent=world.paused?'▶':'Ⅱ';pauseButton.setAttribute('aria-label',world.paused?'Reanudar partida':'Pausar partida');pauseButton.setAttribute('aria-pressed',String(world.paused));hud.message.textContent=world.paused?'Partida pausada.':'¡Seguimos!';}
 function clearMovement(){['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(k=>world.keys[k]=false);}
