@@ -2605,3 +2605,255 @@ dialog.ready-modal .primary {
   box-shadow: 0 4px 0 #e5ae27 !important;
   cursor: pointer !important;
 }
+
+
+/* Baby Otter navbar restored to its original pre-Paper-Duck layout. */
+body > .navbar {
+  height:88px !important;
+  min-height:88px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  padding:12px clamp(22px,6vw,94px) !important;
+  position:relative !important;
+  z-index:5 !important;
+  max-width:none !important;
+  width:100% !important;
+  margin:0 auto !important;
+}
+body > .navbar .brand {
+  display:flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  color:var(--ink) !important;
+  font:400 18px/.75 'Baloo 2',sans-serif !important;
+  text-decoration:none !important;
+  letter-spacing:normal !important;
+}
+body > .navbar .brand b { font-size:25px !important; }
+body > .navbar .brand-mark {
+  display:grid !important;
+  place-items:center !important;
+  width:47px !important;
+  height:47px !important;
+  border-radius:16px !important;
+  background:var(--yellow) !important;
+  font-size:28px !important;
+  transform:rotate(-6deg) !important;
+}
+body > .navbar nav {
+  display:flex !important;
+  align-items:center !important;
+  gap:24px !important;
+}
+body > .navbar nav a {
+  color:var(--ink) !important;
+  font:800 16px Nunito,sans-serif !important;
+  text-decoration:none !important;
+  padding:10px !important;
+}
+body > .navbar nav a:hover { color:var(--coral) !important; }
+body > .navbar .nav-play {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:0 !important;
+  background:var(--coral) !important;
+  color:#fff !important;
+  border:0 !important;
+  border-radius:999px !important;
+  padding:13px 18px !important;
+  font:800 15px Nunito,sans-serif !important;
+  box-shadow:0 5px 0 #d34f42 !important;
+  transition:transform .2s,box-shadow .2s !important;
+}
+body > .navbar .nav-play span {
+  margin-left:8px !important;
+  font:800 20px/1 Nunito,sans-serif !important;
+}
+body > .navbar .nav-play:hover {
+  transform:translateY(2px) !important;
+  box-shadow:0 3px 0 #d34f42 !important;
+}
+
+/* Gameplay sizing matches Lost Duck: same header slot and full 25:14 canvas fit. */
+html:has(body.game-view-active) {
+  height:100% !important;
+  overflow:hidden !important;
+}
+body.game-view-active {
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  height:100dvh !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+body.game-view-active > .navbar {
+  flex:0 0 84px !important;
+  height:84px !important;
+  min-height:84px !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 auto !important;
+  padding:0 clamp(22px,6vw,94px) !important;
+}
+body.game-view-active > #game-view:not([hidden]) {
+  display:flex !important;
+  flex:1 1 auto !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  height:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:8px clamp(10px,2vw,24px) !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+}
+body.game-view-active > #game-view .game-screen {
+  display:flex !important;
+  flex:0 1 1160px !important;
+  align-items:stretch !important;
+  justify-content:center !important;
+  width:min(100%,1160px) !important;
+  height:min(100%,900px) !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-height:900px !important;
+  margin:0 auto !important;
+  box-sizing:border-box !important;
+}
+body.game-view-active > #game-view .game-dialog {
+  position:relative !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  grid-template-rows:42px minmax(0,1fr) min-content min-content !important;
+  row-gap:0 !important;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:12px 18px 8px !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  border-radius:26px !important;
+  background:#143c61 !important;
+  box-shadow:0 12px 28px rgba(17,55,79,.2) !important;
+}
+body.game-view-active > #game-view .game-heading,
+body.game-view-active > #game-view .sound-settings,
+body.game-view-active > #game-view .mission-log {
+  display:none !important;
+}
+body.game-view-active > #game-view .game-hud {
+  display:flex !important;
+  grid-row:1 !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  min-width:0 !important;
+  min-height:34px !important;
+  margin:0 !important;
+  padding:3px 46px 9px 2px !important;
+  color:#fff7e7 !important;
+  font-size:clamp(12px,1vw,16px) !important;
+  font-weight:900 !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+}
+body.game-view-active > #game-view .canvas-frame {
+  display:grid !important;
+  grid-row:2 !important;
+  place-items:center !important;
+  align-self:stretch !important;
+  justify-self:stretch !important;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  border:4px solid #fff !important;
+  border-radius:18px !important;
+  background:#4fbfd1 !important;
+  box-shadow:0 5px 0 rgba(5,22,36,.16) !important;
+}
+body.game-view-active > #game-view .canvas-frame canvas,
+body.game-view-active > #game-view #otter-canvas {
+  display:block !important;
+  align-self:center !important;
+  justify-self:center !important;
+  width:auto !important;
+  height:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  aspect-ratio:25 / 14 !important;
+  object-fit:contain !important;
+  border-radius:13px !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+body.game-view-active > #game-view .game-status {
+  grid-row:3 !important;
+  align-self:center !important;
+  width:100% !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  line-height:1.2 !important;
+  text-align:center !important;
+}
+body.game-view-active > #game-view .keyboard-tip {
+  grid-row:4 !important;
+  align-self:center !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 10px !important;
+  color:#c6e9e8 !important;
+  font-size:clamp(10px,.9vw,12px) !important;
+  font-weight:800 !important;
+  line-height:1.3 !important;
+  text-align:center !important;
+  white-space:normal !important;
+  overflow:hidden !important;
+}
+body.game-view-active > .site-copyright {
+  display:flex !important;
+  flex:0 0 42px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  min-height:42px !important;
+  margin:0 auto !important;
+  padding:7px 12px !important;
+  box-sizing:border-box !important;
+}
+body.game-view-active > .site-copyright span { font-size:12px !important; }
+
+@media(max-height:650px) {
+  body.game-view-active > .navbar {
+    flex-basis:84px !important;
+    height:84px !important;
+    min-height:84px !important;
+  }
+  body.game-view-active > #game-view .game-hud {
+    min-height:30px !important;
+    padding-bottom:4px !important;
+  }
+}
